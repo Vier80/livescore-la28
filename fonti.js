@@ -322,7 +322,6 @@ const FONTI = (() => {
   return {iso, piu, J, anni, ritmo, statoPonte, giorno: {
     'Calcio (ESPN)': calcio,
     'Basket FIBA (ESPN)': semplice('basketball/fiba', 'Basketball', 'FIBA World Cup', true),
-    'WNBA (ESPN)': semplice('basketball/wnba', 'Basketball', 'WNBA'),
     'World Baseball Classic (ESPN)': semplice('baseball/world-baseball-classic', 'Baseball', 'World Baseball Classic', true), 'MLB (ESPN)': semplice('baseball/mlb', 'Baseball', 'MLB'),
     'Lacrosse PLL (ESPN)': semplice('lacrosse/pll', 'Lacrosse', 'Premier Lacrosse League'), 'Lacrosse NLL (ESPN)': semplice('lacrosse/nll', 'Lacrosse', 'National Lacrosse League'),
     'Golf (ESPN)': golf, 'Cricket (ESPN)': cricket, 'Rugby a 7 (World Rugby)': rugby7, 'Pallavolo (FIVB)': volley, 'Beach volley (FIVB)': beach,
