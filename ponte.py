@@ -326,6 +326,8 @@ def main():
     eventi = {k: getattr(fonti[k][0], "eventi", eventi_altre)(c) for k, c in cal.items() if c is not None}
     vecchi = [e for e in dati.get("eventi", []) if e.get("f") not in eventi]
     dati["eventi"] = sorted(vecchi + [{**e, "f": k} for k, l in eventi.items() for e in l], key=lambda e: e["da"])
+    # il sito WBSC a volte rifiuta il calendario: valgono i tornei gia' letti nei lanci precedenti
+    if cal.get("Softball e baseball") is None: cal["Softball e baseball"] = [e for e in dati["eventi"] if e.get("f") == "Softball e baseball"]
     cal = {k: c or [] for k, c in cal.items()}
     prossima, in_volo, uscito, nuove, sporco = {k: 0 for k in fonti}, {}, 0, [], True
 
