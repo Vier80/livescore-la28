@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>LA28 Livescore</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ff6a3d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Livescore">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff6a3d'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1310);--piano:light-dark(#fff3ec,#281c17);--ink:light-dark(#241510,#fbeee7);--soft:light-dark(#75594d,#c3a598);--line:light-dark(#f1dcd0,#3d2c25);--sole:#ff6a3d;--su-sole:#241510;--live:light-dark(#c4003f,#ff6f95);--q:light-dark(#1d3fc4,#a5b7ff);--q-bg:light-dark(#e6ebff,#232d5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}
+a{color:inherit}:focus-visible{outline:3px solid var(--q);outline-offset:2px}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,env(safe-area-inset-left,0px))}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{background:var(--sole);color:var(--su-sole)}
+.testa{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:end;padding-block:18px 10px}
+.testa h1{font-size:clamp(34px,5vw,50px)}
+.testa p{margin:0;font-weight:500}.testa .conto{margin-left:auto;text-align:right}
+.testa .conto b{font:700 28px/1 "Barlow Condensed",sans-serif}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav button{flex:none;border:0;background:none;padding:10px 16px;min-height:44px;font-weight:600;border-radius:10px 10px 0 0}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+
+.corpo{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;padding-block:18px 48px}
+aside{position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);overflow-y:auto}
+aside button{display:flex;width:100%;gap:8px;align-items:center;border:0;background:none;text-align:left;padding:6px 10px;border-radius:8px;min-height:34px}
+aside button:hover{background:var(--piano)}aside button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+aside i{margin-left:auto;font-style:normal;font-size:14px;color:var(--soft)}aside i.l{color:var(--live);font-weight:700}aside [aria-pressed=true] i{color:inherit}
+#scegli{display:none}
+.barra{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.barra select,.barra input,.barra button{border:1px solid var(--line);background:var(--bg);border-radius:10px;min-height:44px;padding:8px 14px}
+.barra input[type=search]{flex:1 1 170px}
+.barra button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.giorni{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;padding-bottom:4px}
+.giorni button,.giorni label{flex:none;border:0;background:var(--piano);border-radius:10px;padding:6px 12px;min-height:52px;text-align:center;line-height:1.2;font-size:15px}
+.giorni b{display:block;font:700 20px/1 "Barlow Condensed",sans-serif}
+.giorni button[aria-pressed=true]{background:var(--sole);color:var(--su-sole)}
+.giorni input{border:0;background:none;min-height:40px;font-size:16px}
+
+section{margin-bottom:26px}
+section>h2{font-size:27px;padding-bottom:6px;border-bottom:3px solid var(--ink)}
+.comp{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;background:var(--piano);padding:7px 10px;font-weight:600;font-size:15px}
+.q{background:var(--q-bg);color:var(--q);border-radius:6px;padding:1px 8px;font-size:14px;font-weight:700;white-space:nowrap}
+.r{border-bottom:1px solid var(--line);display:grid;grid-template-columns:36px 62px minmax(0,1fr);align-items:center;gap:6px;padding:7px 4px}
+.r .st{width:36px;height:44px;border:0;background:none;font-size:20px;color:var(--soft);padding:0}.r .st[aria-pressed=true]{color:var(--sole)}
+.quando{font-size:14px;color:var(--soft);line-height:1.2}
+.live .quando{color:var(--live);font-weight:700}
+.apri{border:0;background:none;text-align:left;padding:0;width:100%;min-height:44px;display:block}
+.sq{display:flex;gap:8px;align-items:baseline}.sq .n{flex:1;overflow-wrap:anywhere}.sq.v .n,.sq.v b{font-weight:700}
+.sq small{color:var(--soft);font-size:14px;font-variant-numeric:tabular-nums}.sq small span{display:inline-block;min-width:1.7em;text-align:right}
+.sq b{min-width:1.9em;text-align:right;font-weight:600;font-size:17px;font-variant-numeric:tabular-nums}
+.live .sq b{color:var(--live)}
+.turno{font-size:14px;color:var(--soft)}
+.flash{animation:f 2.4s}@keyframes f{0%,60%{background:color-mix(in srgb,var(--live) 22%,transparent)}}
+.dett{grid-column:3;padding:4px 0 8px;font-size:15px}.dett p{margin:4px 0}
+ol.cl{list-style:none;margin:4px 0;padding:0}
+ol.cl li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:8px;padding:4px 0;border-bottom:1px solid var(--line)}ol.cl li:last-child{border:0}
+ol.cl li:first-child{font-weight:700}ol.cl span:last-child{font-variant-numeric:tabular-nums}
+.tutti{border:0;background:none;text-decoration:underline;min-height:44px;padding:4px 10px;font-weight:600}
+.ev{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:10px;padding:9px 4px;border-bottom:1px solid var(--line);align-items:center}
+.ev time{font-weight:600;font-size:15px}.ev p{margin:0}.ev p+p{font-size:14px;color:var(--soft)}
+.ev.ora time{color:var(--live)}
+details{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:10px 4px;min-height:44px;font-weight:600}
+summary small{color:var(--soft);font-weight:400;font-size:14px;display:block}
+details h3{font-size:19px;margin:12px 0 4px}details>div{padding:0 4px 14px}
+.inc{padding:5px 0;border-bottom:1px solid var(--line)}
+.vuoto{background:var(--piano);border-radius:12px;padding:18px;margin-bottom:20px}.vuoto p{margin:4px 0 0}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.err{color:var(--live)}footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+footer .w{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding-block:16px}footer img{height:30px;background:#fff;border-radius:6px;padding:4px}
+@media(max-width:900px){.corpo{grid-template-columns:minmax(0,1fr)}aside{display:none}#scegli{display:block;flex:1 1 100%}.testa .conto{margin:0;text-align:left}.conto br{display:none}.testa .conto b{font-size:22px}#filtri{flex:1 1 100%;flex-wrap:nowrap!important;overflow-x:auto}#filtri button{flex:none}}
+@media(max-width:520px){.r{grid-template-columns:28px 50px minmax(0,1fr)}.r .st{width:28px}.dett{grid-column:1/-1}.ev{grid-template-columns:78px minmax(0,1fr)}.ev .q{grid-column:2;justify-self:start}th:nth-child(4),td:nth-child(4),table:not(:has(th)) td:nth-child(3){display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="w">
+    <div class="testa"><div><h1>LA28 Livescore</h1><p id="polso">Carico le gare di oggi…</p></div><p class="conto"><b id="mancano"></b> <br>al via dei Giochi</p></div>
+    <nav role="tablist" id="viste">
+      <button role="tab" data-v="oggi">Gare</button><button role="tab" data-v="calendario">Calendario</button><button role="tab" data-v="risultati">Risultati</button><button role="tab" data-v="copertura">Sport e fonti</button>
+    </nav>
+  </div>
+</header>
+<div class="w corpo">
+  <aside id="lato" aria-label="Sport"></aside>
+  <main>
+    <div class="barra"><select id="scegli" aria-label="Sport"></select><input id="cerca" type="search" placeholder="Cerca atleta, squadra, torneo" aria-label="Cerca"><span id="filtri" class="barra" style="margin:0"></span></div>
+    <div id="giorni" class="giorni"></div>
+    <div id="vista" aria-live="off"></div>
+  </main>
+</div>
+<footer><div class="w"><span>Orari del tuo dispositivo. Punteggi: ESPN, World Rugby, FIVB, IJF, BWF, WTT, FIE, World Taekwondo, UWW, World Archery, World Rowing, UCI. Qualificazioni: Totallympics. Ogni torneo porta il link alla sua fonte.</span><img src="logo.png" alt="VIERSTATICS powered by CLAUDE" onerror="this.remove()"></div></footer>
+<script src="fonti.js"></script>
+<script>
+{
+/* ============ Le 50 discipline di LA28 seguite (tennis escluso), in ordine alfabetico ============
+   nome | nomi nel calendario qualificazioni | copertura: D diretta, G risultati dai siti ufficiali, C calendario | sito ufficiale */
+const SPORT = `3x3 Basketball||C|https://fiba3x3.com
+Archery||DG|https://www.worldarchery.sport
+Artistic Gymnastics||MG|https://www.gymnastics.sport
+Artistic Swimming||PG|https://www.worldaquatics.com
+Athletics||A|https://worldathletics.org
+Badminton||DG|https://bwfbadminton.com
+Baseball||D|https://www.wbsc.org
+Basketball||D|https://www.fiba.basketball
+Beach Volleyball||DG|https://www.volleyballworld.com
+BMX Freestyle||U|https://www.uci.org
+BMX Racing||UG|https://www.uci.org
+Boxing||C|https://worldboxing.org
+Canoe Slalom||G|https://www.canoeicf.com
+Canoe Sprint||C|https://www.canoeicf.com
+Coastal Rowing||DG|https://worldrowing.com
+Cricket||D|https://www.icc-cricket.com
+Diving||PG|https://www.worldaquatics.com
+Equestrian||G|https://www.fei.org
+Fencing||PG|https://fie.org
+Flag Football||C|https://www.americanfootball.sport
+Football||D|https://www.fifa.com
+Golf||D|https://www.igfgolf.org
+Handball||P|https://www.ihf.info
+Hockey||P|https://www.fih.hockey
+Judo||DG|https://www.ijf.org
+Lacrosse||D|https://worldlacrosse.sport
+Modern Pentathlon||G|https://www.uipmworld.org
+Mountain Bike||UG|https://www.uci.org
+Open Water Swimming||PG|https://www.worldaquatics.com
+Rhythmic Gymnastics||MG|https://www.gymnastics.sport
+Road Cycling||UG|https://www.uci.org
+Rowing||DG|https://worldrowing.com
+Rugby Sevens||D|https://www.world.rugby/sevens
+Sailing||G|https://www.sailing.org
+Shooting||G|https://www.issf-sports.org
+Skateboarding||C|https://www.worldskate.org
+Softball||P|https://www.wbsc.org
+Sport Climbing||G|https://ifsc.results.info
+Squash||DG|https://www.psasquashtour.com
+Surfing||G|https://isasurf.org
+Swimming||PG|https://www.worldaquatics.com
+Table Tennis||DG|https://www.worldtabletennis.com
+Taekwondo||PG|https://www.worldtaekwondo.org
+Track Cycling|Cycling Track|UG|https://www.uci.org
+Trampoline||MG|https://www.gymnastics.sport
+Triathlon||G|https://triathlon.org
+Volleyball||D|https://www.volleyballworld.com
+Water Polo||PG|https://www.worldaquatics.com
+Weightlifting||G|https://iwf.sport
+Wrestling||PG|https://uww.org`.split('\n').map(r => { const [n, alt, c, u] = r.split('|'); return {n, alt, c, u}; });
+const NOC = Object.fromEntries('AFGAF,ALBAL,ALGDZ,ANDAD,ANGAO,ANTAG,ARGAR,ARMAM,ARUAW,ASAAS,AUSAU,AUTAT,AZEAZ,BAHBS,BANBD,BARBB,BDIBI,BELBE,BENBJ,BERBM,BHUBT,BIHBA,BIZBZ,BLRBY,BOLBO,BOTBW,BRABR,BRNBH,BRUBN,BULBG,BURBF,CAFCF,CAMKH,CANCA,CAYKY,CGOCG,CHATD,CHICL,CHNCN,CIVCI,CMRCM,CODCD,COKCK,COLCO,COMKM,CPVCV,CRCCR,CROHR,CUBCU,CYPCY,CZECZ,DENDK,DJIDJ,DMADM,DOMDO,ECUEC,EGYEG,ERIER,ESASV,ESPES,ESTEE,ETHET,FIJFJ,FINFI,FRAFR,FSMFM,GABGA,GAMGM,GBRGB,GREGR,ENGGB,SCOGB,WALGB,SINSG,TRTTT,GBSGW,GEOGE,GEQGQ,GERDE,GHAGH,GRNGD,GUAGT,GUIGN,GUMGU,GUYGY,HAIHT,HKGHK,HONHN,HUNHU,INAID,INDIN,IRIIR,IRLIE,IRQIQ,ISLIS,ISRIL,ISVVI,ITAIT,IVBVG,JAMJM,JORJO,JPNJP,KAZKZ,KENKE,KGZKG,KIRKI,KORKR,KOSXK,KSASA,KUWKW,LAOLA,LATLV,LBALY,LBNLB,LBRLR,LCALC,LESLS,LIELI,LTULT,LUXLU,MACMO,MADMG,MARMA,MASMY,MAWMW,MDAMD,MDVMV,MEXMX,MGLMN,MHLMH,MKDMK,MLIML,MLTMT,MNEME,MONMC,MOZMZ,MRIMU,MTNMR,MYAMM,NAMNA,NCANI,NEDNL,NEPNP,NGRNG,NIGNE,NORNO,NRUNR,NZLNZ,OMAOM,PAKPK,PANPA,PARPY,PERPE,PHIPH,PLEPS,PLWPW,PNGPG,POLPL,PORPT,PRKKP,PURPR,QATQA,ROURO,RSAZA,RUSRU,RWARW,SAMWS,SENSN,SEYSC,SGPSG,SKNKN,SLESL,SLOSI,SMRSM,SOLSB,SOMSO,SRBRS,SRILK,SSDSS,STPST,SUDSD,SUICH,SURSR,SVKSK,SWESE,SWZSZ,SYRSY,TANTZ,TGATO,THATH,TJKTJ,TKMTM,TLSTL,TOGTG,TPETW,TTOTT,TUNTN,TURTR,TUVTV,UAEAE,UGAUG,UKRUA,URUUY,USAUS,UZBUZ,VANVU,VENVE,VIEVN,VINVC,YEMYE,ZAMZM,ZIMZW'.split(',').map(x => [x.slice(0, 3), x.slice(3)]));
+const {iso, piu, J} = FONTI, $ = i => document.getElementById(i);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const link = u => /^https?:\/\//.test(u || '') ? u : '';
+const bandiera = n => { const c = NOC[n]; return c ? String.fromCodePoint(...[...c].map(x => 127397 + x.charCodeAt(0))) + ' ' : ''; };
+const conNoc = (n, noc) => bandiera(noc) + esc(n) + (noc && noc !== n && !NOC[noc] ? ` (${esc(noc)})` : '');
+const leggi = (k, d) => { try { return JSON.parse(localStorage.getItem('ls28-' + k)) ?? d; } catch { return d; } };
+const salva = (k, v) => { try { localStorage.setItem('ls28-' + k, JSON.stringify(v)); } catch {} };
+const oggi = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
+const fData = (s, o) => new Date(s + 'T12:00').toLocaleDateString('it-IT', o);
+const ore = t => new Date(t).toLocaleTimeString('it-IT', {hour: '2-digit', minute: '2-digit'});
+const senza = s => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+const S = {vista: 'oggi', giorno: oggi(), sport: leggi('sport', ''), filtro: 'tutte', testo: '', aperti: new Set(), interi: new Set()};
+const preferiti = new Set(leggi('pref', []));
+const giornate = {}, salute = {}, prima = {}, cambiati = new Set();   // giornate[aaaa-mm-gg] = {fonte: {t, gare}}
+let calendario = [], daDefinire = [], risultati = {}, aggiornatoRis = '', oggiVisto = iso(oggi());
+
+/* ---------------- dati: gare del giorno ---------------- */
+async function carica(k, d, forza) {
+  const g = iso(d), box = giornate[g] ||= {}, x = box[k];
+  if (x && (x.corso || !forza)) return;
+  box[k] = {...x, corso: true};
+  try {
+    const gare = await FONTI.giorno[k](d);
+    for (const e of gare) {
+      const s = e.a ? e.a.s + '|' + e.b.s : '';
+      if (e.id in prima && prima[e.id] !== s && e.stato === 'live') { cambiati.add(e.id); setTimeout(() => cambiati.delete(e.id), 2400); }
+      prima[e.id] = s;
+      const v = x?.gare?.find(o => o.id === e.id); if (v?.righe?.length && !e.righe?.length) e.righe = v.righe;
+    }
+    box[k] = {t: Date.now(), gare}; salute[k] = {ok: true, t: Date.now(), n: gare.length};
+  } catch (e) { box[k] = {t: Date.now(), gare: x?.gare || [], errore: e.message}; salute[k] = {ok: false, t: Date.now(), e: e.message}; }
+  if (g === iso(S.giorno)) disegnaPresto();
+}
+const caricaGiorno = (d, forza) => Object.keys(FONTI.giorno).forEach(k => carica(k, d, forza));
+// chi ha gare in corso si rilegge ogni 10-45 secondi (FONTI.ritmo), chi sta per cominciare ogni 45, gli altri ogni 10 minuti
+function battito() {
+  if (document.hidden) return;
+  const g = iso(oggi());
+  if (g !== oggiVisto) { if (iso(S.giorno) === oggiVisto) S.giorno = oggi(); oggiVisto = g; }
+  for (const k in FONTI.giorno) {
+    const x = giornate[g]?.[k]; if (!x) { carica(k, oggi()); continue; }
+    const viva = (x.gare || []).some(e => e.stato === 'live') || /ponte/.test(k) && FONTI.statoPonte()?.vivo;
+    const vicina = (x.gare || []).some(e => e.oraSede && e.stato === 'pre' || e.stato === 'oggi' || e.stato === 'pre' && e.t && !e.morto && e.t < Date.now() + 6e5 && e.t > Date.now() - 36e5);
+    const ogni = viva || k === 'Ciclismo (UCI)' && vicina ? FONTI.ritmo[k] || 15 : vicina ? 45 : /ponte/.test(k) ? 120 : 600;
+    if (!x.corso && Date.now() - x.t > ogni * 1000 * (x.errore ? 2 : 1)) carica(k, oggi(), true);
+  }
+  polso();
+}
+const gareDi = d => Object.values(giornate[iso(d)] || {}).flatMap(x => x.gare || []);
+
+/* ---------------- dati: calendario ---------------- */
+const parole = s => new Set(senza(s).split(/[^a-z0-9]+/).filter(p => p.length > 3 && !/^(20\d\d|world|championships?|event|mens?|womens?|senior)$/.test(p)));
+const genere = s => /women|femm|donne/i.test(s) ? 'W' : /\bmen/i.test(s) ? 'M' : '';
+const dist = (a, b) => Math.abs(Date.parse(a) - Date.parse(b)) / 864e5;
+function stessoEvento(a, b) {
+  if (a.sport !== b.sport || dist(a.da, b.da) > 2 || dist(a.a, b.a) > 3) return false;
+  const g = genere(a.n), h = genere(b.n); if (g && h && g !== h) return false;
+  const q = parole(b.n + ' ' + b.sede); if ([...parole(a.n + ' ' + a.sede)].some(p => q.has(p))) return true;
+  return /world/i.test(a.n) && /world/i.test(b.n) && /champ/i.test(a.n) && /champ/i.test(b.n);
+}
+function aggiungi(lista) {
+  for (const e of lista) {
+    if (!e.da || !e.a) { daDefinire.push(e); continue; }
+    const v = calendario.find(x => stessoEvento(x, e));
+    if (v) { v.q ||= e.q; v.posti ||= e.posti; v.url ||= e.url; v.sede ||= e.sede; v.noc ||= e.noc; } else calendario.push(e);
+  }
+  calendario.sort((a, b) => a.da.localeCompare(b.da) || a.a.localeCompare(b.a));
+}
+async function caricaCalendario() {
+  const [c, m] = await Promise.allSettled([J('calendario.json'), J('maggiori.json')]);
+  if (c.value) aggiungi(c.value.eventi.filter(e => e.sport !== 'Tennis').map(e => ({sport: SPORT.find(s => s.alt === e.sport)?.n || e.sport, n: e.evento, da: e.inizio, a: e.fine || e.inizio, quando: e.anno + ', data da definire', sede: e.sede || '', noc: e.paese || '', q: true, posti: e.quota || 0, url: e.fonte_date || e.tracker || e.discussione || ''})));
+  if (m.value) aggiungi(m.value.eventi.map(([sport, n, da, a, sede, noc, quando, q, url]) => ({sport, n, da, a, sede, noc, quando, q: !!q, url})));
+  salute['Calendario qualificazioni'] = {ok: !!c.value, t: Date.now(), n: c.value?.eventi.length, e: c.reason?.message};
+  salute['Grandi eventi'] = {ok: !!m.value, t: Date.now(), n: m.value?.eventi.length, e: m.reason?.message};
+  disegna();
+  const a0 = new Date().getFullYear();
+  await Promise.all([a0, a0 + 1].flatMap(a => Object.keys(FONTI.anni).map(async k => {
+    const chiave = 'anno-' + k + a, v = leggi(chiave, null); let l = v && Date.now() - v.t < 432e5 ? v.l : null, nome = `Calendario ${a}: ${k}`;
+    if (!l) try { l = await FONTI.anni[k](String(a)); salva(chiave, {t: Date.now(), l}); } catch (e) { l = v?.l || []; salute[nome] = {ok: false, t: Date.now(), e: e.message}; }
+    salute[nome] ||= {ok: true, t: Date.now(), n: l.length};
+    aggiungi(l.map(e => ({...e})));
+  })));
+  disegna();
+}
+
+/* ---------------- filtri ---------------- */
+const italia = s => /\b(ITA|Ital(y|ia|ie))\b/.test(s);
+function passa(testo, sport, q, ita, id) {
+  if (S.sport && sport !== S.sport && sport !== 'Multisport') return false;
+  if (S.testo && !senza(testo).includes(senza(S.testo))) return false;
+  return S.filtro === 'q' ? q : S.filtro === 'ita' ? ita : S.filtro === 'pref' ? preferiti.has(id) || preferiti.has('s:' + sport) : true;
+}
+const testoGara = e => [e.sport, e.comp, e.nome, e.turno, e.a?.n, e.a?.noc, e.b?.n, e.b?.noc, ...(e.righe || []).flatMap(r => [r[1], r[2]])].join(' ');
+const garaQ = e => e.q || calendario.some(c => c.q && c.sport === e.sport && c.da <= iso(S.giorno) && c.a >= iso(S.giorno) && [...parole(c.n)].some(p => parole(e.comp).has(p)));
+const gareFiltrate = () => gareDi(S.giorno).filter(e => (S.filtro !== 'live' || e.stato === 'live') && passa(testoGara(e), e.sport, S.filtro === 'q' && garaQ(e), italia(testoGara(e)), e.id));
+const evFiltrati = l => l.filter(e => passa([e.sport, e.n, e.sede, e.noc].join(' '), e.sport, e.q, italia(e.noc + ' ' + e.n + ' ' + e.sede), 'c:' + e.n));
+
+/* ---------------- pezzi di pagina ---------------- */
+const posti = e => e.q ? `<span class="q">${e.posti ? e.posti + (e.posti === 1 ? ' posto LA28' : ' posti LA28') : 'Qualifica LA28'}</span>` : '<span></span>';
+function quandoEv(e) {
+  const o = {day: 'numeric', month: 'short'}; if (e.da === e.a) return fData(e.da, o);
+  return e.da.slice(0, 7) === e.a.slice(0, 7) ? +e.da.slice(8) + '–' + fData(e.a, o) : fData(e.da, o) + ' – ' + fData(e.a, o);
+}
+function rigaEv(e, giorno) {
+  const u = link(e.url) || SPORT.find(s => s.n === e.sport)?.u, corso = e.da && e.da <= iso(oggi()) && e.a >= iso(oggi());
+  const n = giorno ? Math.round(dist(giorno, e.da)) + 1 : 0, tot = e.da ? Math.round(dist(e.a, e.da)) + 1 : 0;
+  return `<div class="ev${corso ? ' ora' : ''}"><time>${giorno ? (tot > 1 ? `Giorno ${n} di ${tot}` : 'Oggi') : e.da ? quandoEv(e) : esc(e.quando)}</time><div><p>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(e.n)}</a>` : esc(e.n)}</p><p>${esc(e.sport === 'Multisport' ? 'Più sport' : e.sport)}${e.sede || NOC[e.noc] ? ' · ' + bandiera(e.noc) + esc(e.sede && !/^TB[DC]$/.test(e.sede) ? e.sede : e.noc) : ''}</p></div>${posti(e)}</div>`;
+}
+const classifica = r => `<ol class="cl">${r.map(([p, n, noc, v]) => `<li><span>${esc(p)}</span><span>${conNoc(n, noc)}</span><span>${esc(v)}</span></li>`).join('')}</ol>`;
+function rigaGara(e) {
+  const ap = S.aperti.has(e.id), live = e.stato === 'live';
+  const quando = live ? esc(e.dett || 'Live') : e.stato === 'post' ? (e.morto ? esc(e.dett) : 'Finita') + (e.t && !e.senzaOra && !e.piuGiorni ? '<br>' + ore(e.t) : '') : e.stato === 'oggi' ? 'Oggi' : e.t && !e.piuGiorni && !e.senzaOra ? ore(e.t) : 'In programma';
+  const lato = x => `<div class="sq${x.w ? ' v' : ''}"><span class="n">${conNoc(x.n, x.noc)}</span>${x.l?.length ? `<small>${x.l.slice(0, 9).map(v => `<span>${esc(v)}</span>`).join('')}</small>` : ''}<b>${esc(x.s)}</b></div>`;
+  const testa = e.righe?.[0], corpo = e.a ? (e.turno ? `<div class="turno">${esc(e.turno)}</div>` : '') + lato(e.a) + lato(e.b)
+    : `<div class="sq"><span class="n"><b style="text-align:left">${esc(e.nome)}</b></span></div><div class="turno">${testa ? (live ? 'In testa: ' : '1. ') + conNoc(testa[1], testa[2]) + ' ' + esc(testa[3]) : e.carica && e.stato !== 'pre' ? 'Apri per la classifica' : esc(e.turno)}</div>`;
+  return `<div class="r${live ? ' live' : ''}${cambiati.has(e.id) ? ' flash' : ''}"><button class="st" data-pref="${esc(e.id)}" aria-pressed="${preferiti.has(e.id)}" aria-label="Preferita">${preferiti.has(e.id) ? '★' : '☆'}</button><div class="quando">${quando}</div><button class="apri" data-apri="${esc(e.id)}" aria-expanded="${ap}">${corpo}</button>${ap ? `<div class="dett">${e.righe?.length ? classifica(e.righe) : e.leggo ? '<p>Carico la classifica…</p>' : e.a ? '' : `<p>${e.vuota ? 'Classifica non ancora pubblicata.' : 'Nessuna classifica per ora.'}</p>`}${e.giorni ? '<p>Gara di un evento su più giorni: la federazione non indica il giorno esatto.</p>' : ''}${e.nota ? `<p>Punteggio: ${esc(e.nota)}</p>` : ''}${e.sede ? `<p>${esc(e.sede)}</p>` : ''}${e.oraSede ? '<p>Orario della città di gara.</p>' : ''}${link(e.url) ? `<p><a href="${esc(e.url)}" target="_blank" rel="noopener">Apri sul sito della fonte</a></p>` : ''}</div>` : ''}</div>`;
+}
+const ordine = {live: 0, oggi: 1, pre: 2, post: 3};
+
+/* ---------------- viste ---------------- */
+const viste = {
+  oggi() {
+    const g = iso(S.giorno), gare = gareFiltrate(), corso = evFiltrati(calendario.filter(e => e.da <= g && e.a >= g));
+    const attesa = Object.keys(FONTI.giorno).some(k => !giornate[g]?.[k]?.t);
+    let h = '';
+    const gruppi = Map.groupBy ? Map.groupBy(gare, e => e.sport) : gare.reduce((m, e) => m.set(e.sport, [...(m.get(e.sport) || []), e]), new Map());
+    const viva = l => l.some(e => e.stato === 'live') ? 0 : 1;
+    for (const [sport, l] of [...gruppi].sort((a, b) => viva(a[1]) - viva(b[1]) || a[0].localeCompare(b[0]))) {
+      const comp = new Map(); l.forEach(e => comp.set(e.comp, [...(comp.get(e.comp) || []), e]));
+      h += `<section><h2>${esc(sport)}</h2>`;
+      for (const [c, x] of [...comp].sort((a, b) => viva(a[1]) - viva(b[1]) || a[0].localeCompare(b[0]))) {
+        x.sort((a, b) => ordine[a.stato] - ordine[b.stato] || (a.stato === 'post' && a.molti ? !!b.finale - !!a.finale : 0) || (a.stato === 'post' && a.molti ? b.t - a.t : a.t - b.t));
+        const chiave = sport + c, tanti = x.length > 14 && x.some(e => e.molti) && !S.interi.has(chiave) && !S.testo;
+        const vedi = tanti ? [...x.filter(e => e.stato === 'live'), ...x.filter(e => e.stato === 'pre').slice(0, 8), ...x.filter(e => e.stato === 'post' && e.finale)] : x;
+        const righe = vedi.length ? vedi : x.slice(0, 12);
+        h += `<div class="comp"><span>${esc(c)}</span>${garaQ(x[0]) ? '<span class="q">Qualifica LA28</span>' : ''}</div>${righe.map(rigaGara).join('')}${righe.length < x.length ? `<button class="tutti" data-interi="${esc(chiave)}">Mostra tutte le ${x.length} gare</button>` : ''}`;
+      }
+      h += '</section>';
+    }
+    if (!gare.length) h += `<div class="vuoto"><b>${attesa ? 'Sto leggendo le fonti…' : S.filtro === 'live' ? 'Nessuna gara in diretta in questo momento.' : 'Nessuna gara con punteggio per questa scelta.'}</b>${attesa ? '' : '<p>Cambia giorno o sport, oppure guarda i prossimi appuntamenti qui sotto.</p>'}</div>`;
+    if (corso.length && S.filtro !== 'live') h += `<section><h2>Tornei in corso</h2>${corso.map(e => rigaEv(e, g)).join('')}</section>`;
+    if (gare.length < 6 || S.sport) { const p = evFiltrati(calendario.filter(e => e.da > g)).slice(0, 8); if (p.length) h += `<section><h2>Prossimi appuntamenti</h2>${p.map(e => rigaEv(e)).join('')}</section>`; }
+    if (S.sport && risultati[S.sport]?.length) h += `<section><h2>Ultimi risultati</h2>${risultati[S.sport].slice(0, 2).map(t => torneo(S.sport, t)).join('')}</section>`;
+    return h;
+  },
+  calendario() {
+    const l = evFiltrati(calendario.filter(e => e.a >= iso(oggi()))), t = evFiltrati(daDefinire); let h = '', mese = '';
+    for (const e of l) { const m = e.da < iso(oggi()) ? 'In corso' : fData(e.da, {month: 'long', year: 'numeric'}); if (m !== mese) { h += (mese ? '</section>' : '') + `<section><h2>${m[0].toUpperCase() + m.slice(1)}</h2>`; mese = m; } h += rigaEv(e); }
+    if (mese) h += '</section>';
+    if (t.length) h += `<details><summary>${t.length} eventi con data da definire</summary><div>${t.map(e => rigaEv(e)).join('')}</div></details>`;
+    return h || '<div class="vuoto"><b>Nessun evento per questa scelta.</b></div>';
+  },
+  risultati() {
+    const l = Object.entries(risultati).flatMap(([s, x]) => x.map(t => [s, t])).filter(([s, t]) => { const x = JSON.stringify(t); return passa(s + ' ' + t.t + ' ' + x, s, /qualif/i.test(t.l), /"ITA"/.test(x), 't:' + t.t); }).sort((a, b) => b[1].a.localeCompare(a[1].a));
+    const senzaDati = S.sport && !risultati[S.sport] ? `<div class="vuoto"><b>Nessun archivio risultati per ${esc(S.sport)}.</b><p>${/[DPMAU]/.test(SPORT.find(s => s.n === S.sport)?.c) ? 'I risultati si vedono in Gare, scegliendo il giorno.' : 'Per ora i risultati sono sul sito ufficiale: <a href="' + SPORT.find(s => s.n === S.sport)?.u + '" target="_blank" rel="noopener">aprilo</a>.'}</p></div>` : '';
+    return senzaDati || (l.length ? `<section><h2>Ultimi tornei di ogni sport</h2>${l.map(([s, t]) => torneo(s, t)).join('')}</section>` : '<div class="vuoto"><b>Nessun torneo per questa scelta.</b><p>La raccolta dai siti ufficiali gira due volte al giorno.</p></div>');
+  },
+  copertura() {
+    const T = c => c.includes('D') ? ['In diretta', '15–45 secondi'] : c.includes('P') ? ['In diretta dal sito ufficiale', '1–2 minuti'] : c.includes('M') ? ['Mondiali in diretta, altre gare a fine torneo', '1–2 minuti'] : c === 'A' ? ['Risultati ufficiali prova per prova', 'appena pubblicati'] : c.includes('U') ? ['Classifiche appena pubblicate', 'fine gara'] : c === 'G' ? ['Risultati a fine torneo', 'due volte al giorno'] : ['Solo calendario e sito ufficiale', '–'];
+    const ora = t => t ? ore(t) : '', p0 = FONTI.statoPonte();
+    const conta = f => SPORT.filter(s => f(s.c)).length;
+    return `<section><h2>Le ${SPORT.length} discipline</h2><p>${conta(c => /[DPM]/.test(c))} con punteggi in diretta, ${conta(c => /[AU]/.test(c))} con classifiche appena pubblicate, ${conta(c => c === 'G')} con risultati a fine torneo, ${conta(c => c === 'C')} senza punteggi.</p><table><thead><tr><th>Disciplina</th><th>Che cosa vedi</th><th>Ritardo</th><th>Prossimo evento</th></tr></thead><tbody>${SPORT.filter(s => !S.sport || s.n === S.sport).map(s => { const p = calendario.find(e => e.sport === s.n && e.a >= iso(oggi())); return `<tr><td><a href="${s.u}" target="_blank" rel="noopener">${s.n}</a></td><td>${T(s.c)[0]}</td><td>${T(s.c)[1]}</td><td>${p ? esc(p.n) + ', ' + quandoEv(p) : ''}</td></tr>`; }).join('')}</tbody></table></section>
+    <section><h2>Stato delle fonti</h2><table><tbody>${Object.entries(salute).map(([k, v]) => `<tr><td>${esc(k)}</td><td${v.ok ? '' : ' class="err"'}>${v.ok ? 'Funziona' : 'Non risponde: ' + esc(v.e)}</td><td>${v.n ?? ''} ${v.ok ? 'voci, ' : ''}${ora(v.t)}</td></tr>`).join('')}</tbody></table>${p0 ? `<p>Ponte: ultima pubblicazione ${esc(new Date(p0.t).toLocaleString('it-IT', {dateStyle: 'medium', timeStyle: 'medium'}))}${p0.vivo ? ', sta seguendo gare adesso' : ', nessuna gara da seguire'}${p0.errori.length ? '. Siti che non rispondono: ' + esc(p0.errori.join('; ')) : ''}.</p>` : ''}<p>Risultati raccolti dai siti ufficiali: ${esc(aggiornatoRis ? new Date(aggiornatoRis).toLocaleString('it-IT', {dateStyle: 'medium', timeStyle: 'short'}) : 'file non letto')}</p></section>`;
+  },
+};
+function torneo(s, t) {
+  const id = 't:' + s + t.t + t.a, ap = S.aperti.has(id);
+  const inc = ([turno, a, na, b, nb, p, w]) => `<div class="inc"><div class="turno">${esc(turno)}</div><div class="sq${w === 1 ? ' v' : ''}"><span class="n">${conNoc(a, na)}</span></div><div class="sq${w === 2 ? ' v' : ''}"><span class="n">${conNoc(b, nb)}</span></div><div class="turno">${esc(p)}</div></div>`;
+  return `<details data-id="${esc(id)}"${ap ? ' open' : ''}><summary>${esc(t.t)}<small>${esc(s)} · ${quandoEv(t)} ${t.a.slice(0, 4)}${t.l ? ' · ' + esc(t.l) : ''}</small></summary>${ap ? `<div>${t.g.map(([n, k, r]) => `<h3>${esc(n)}</h3>${k === 'm' ? r.map(inc).join('') : classifica(r)}`).join('')}${link(t.f) ? `<p><a href="${esc(t.f)}" target="_blank" rel="noopener">Fonte</a></p>` : ''}</div>` : ''}</details>`;
+}
+
+/* ---------------- disegno ---------------- */
+function polso() {
+  const g = gareDi(oggi()), n = g.filter(e => e.stato === 'live').length, x = Object.values(giornate[iso(oggi())] || {}).map(v => v.t || 0);
+  $('polso').textContent = `${n === 1 ? '1 gara in diretta' : n + ' gare in diretta'}, ${g.length} oggi` + (x.length ? ` · letto alle ${new Date(Math.max(...x) || Date.now()).toLocaleTimeString('it-IT')}` : '');
+  $('mancano').textContent = Math.max(0, Math.ceil((Date.parse('2028-07-15T00:00Z') - Date.now()) / 864e5)) + ' giorni';
+}
+function disegna() {
+  polso();
+  document.querySelectorAll('#viste button').forEach(b => b.setAttribute('aria-selected', b.dataset.v === S.vista));
+  const g = gareDi(S.giorno), n = s => g.filter(e => (!s || e.sport === s) && e.stato === 'live').length, tot = s => g.filter(e => !s || e.sport === s).length;
+  const voce = (s, t) => { const l = n(s), k = tot(s); return `<button data-s="${s}" aria-pressed="${S.sport === s}">${t}${l ? `<i class="l">${l} live</i>` : k ? `<i>${k}</i>` : ''}</button>`; };
+  const alto = $('lato').scrollTop; $('lato').innerHTML = voce('', 'Tutti gli sport') + SPORT.map(s => voce(s.n, s.n)).join(''); $('lato').scrollTop = alto;
+  if (document.activeElement !== $('scegli')) $('scegli').innerHTML = `<option value="">Tutti gli sport</option>` + SPORT.map(s => `<option${S.sport === s.n ? ' selected' : ''} value="${s.n}">${s.n}${n(s.n) ? ' · ' + n(s.n) + ' live' : tot(s.n) ? ' · ' + tot(s.n) : ''}</option>`).join('');
+  const F = [['tutte', 'Tutto'], ...(S.vista === 'oggi' ? [['live', 'In diretta']] : []), ['q', 'Qualifica LA28'], ['ita', 'Italia'], ...(S.vista === 'oggi' ? [['pref', '★']] : [])];
+  if (!F.some(f => f[0] === S.filtro)) S.filtro = 'tutte';
+  $('filtri').innerHTML = S.vista === 'copertura' ? '' : F.map(([k, t]) => `<button data-f="${k}" aria-pressed="${S.filtro === k}"${k === 'pref' ? ' aria-label="Preferite"' : ''}>${t}</button>`).join('');
+  $('cerca').hidden = S.vista === 'copertura'; $('giorni').hidden = S.vista !== 'oggi'; $('giorni').style.display = S.vista === 'oggi' ? '' : 'none';
+  if (S.vista === 'oggi' && document.activeElement?.id !== 'quale') {
+    const s = $('giorni').scrollLeft, gg = [-3, -2, -1, 0, 1, 2, 3].map(i => piu(oggi(), i)), fuori = !gg.some(d => +d === +S.giorno);
+    $('giorni').innerHTML = gg.map((d, i) => `<button data-g="${iso(d)}" aria-pressed="${+d === +S.giorno}">${i === 3 ? 'Oggi' : d.toLocaleDateString('it-IT', {weekday: 'short'})}<b>${d.getDate()}/${d.getMonth() + 1}</b></button>`).join('') + `<label style="${fuori ? 'background:var(--sole);color:var(--su-sole)' : ''}"><input type="date" id="quale" aria-label="Scegli un giorno" value="${iso(S.giorno)}"></label>`;
+    $('giorni').scrollLeft = s;
+  }
+  const fuoco = document.activeElement?.dataset?.apri || document.activeElement?.dataset?.pref;
+  $('vista').innerHTML = viste[S.vista]();
+  if (fuoco) $('vista').querySelector(`[data-apri="${CSS.escape(fuoco)}"]`)?.focus({preventScroll: true});
+}
+let timer; const disegnaPresto = () => { clearTimeout(timer); timer = setTimeout(disegna, 120); };
+function vai(v) { S.vista = viste[v] ? v : 'oggi'; history.replaceState(null, '', '#' + S.vista); disegna(); scrollTo(0, 0); }
+
+/* ---------------- comandi ---------------- */
+document.addEventListener('click', async ev => {
+  const b = ev.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.v) vai(d.v);
+  else if ('s' in d) { S.sport = d.s; salva('sport', d.s); disegna(); scrollTo(0, 0); }
+  else if (d.f) { S.filtro = d.f; disegna(); }
+  else if (d.g) { const [a, m, g] = d.g.split('-'); S.giorno = new Date(a, m - 1, g); caricaGiorno(S.giorno); disegna(); }
+  else if (d.pref) { preferiti.has(d.pref) ? preferiti.delete(d.pref) : preferiti.add(d.pref); salva('pref', [...preferiti].slice(-300)); disegna(); }
+  else if (d.interi) { S.interi.add(d.interi); disegna(); }
+  else if (d.apri) {
+    const id = d.apri, e = gareDi(S.giorno).find(x => x.id === id);
+    if (S.aperti.has(id)) S.aperti.delete(id); else S.aperti.add(id);
+    if (e?.carica && S.aperti.has(id) && !e.righe?.length && !e.leggo) {
+      e.leggo = true; disegna();
+      try { e.righe = await e.carica(); e.vuota = !e.righe.length; } catch { e.vuota = true; } e.leggo = false;
+    }
+    disegna();
+  }
+});
+$('vista').addEventListener('click', ev => { const s = ev.target.closest('summary'), d = s?.parentElement; if (!d?.dataset.id) return; ev.preventDefault(); S.aperti.has(d.dataset.id) ? S.aperti.delete(d.dataset.id) : S.aperti.add(d.dataset.id); disegna(); });
+$('scegli').addEventListener('change', e => { S.sport = e.target.value; salva('sport', S.sport); e.target.blur(); disegna(); });
+$('cerca').addEventListener('input', e => { S.testo = e.target.value.trim(); disegnaPresto(); });
+$('giorni').addEventListener('change', e => { if (e.target.id === 'quale' && e.target.value) { const [a, m, g] = e.target.value.split('-'); S.giorno = new Date(a, m - 1, g); e.target.blur(); caricaGiorno(S.giorno); disegna(); } });
+addEventListener('hashchange', () => vai(location.hash.slice(1)));
+document.addEventListener('visibilitychange', battito);
+
+/* ---------------- via ---------------- */
+if (!SPORT.some(s => s.n === S.sport)) S.sport = '';
+if (viste[location.hash.slice(1)]) S.vista = location.hash.slice(1);
+disegna(); caricaGiorno(oggi()); caricaCalendario();
+J('risultati.json').then(j => { risultati = j.risultati; aggiornatoRis = j.aggiornato; (j.errori || []).forEach(x => { const [k, e] = x.split(': '); salute['Risultati ' + k] = {ok: false, t: Date.parse(j.aggiornato), e}; }); disegna(); }).catch(e => { salute['Risultati dai siti ufficiali'] = {ok: false, t: Date.now(), e: e.message}; });
+setInterval(battito, 3000);
+}
+</script>
+</body>
+</html>

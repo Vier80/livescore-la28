@@ -1,0 +1,38 @@
+name: Ponte live
+
+# Ogni mezz'ora controlla se ci sono gare. Se non ce ne sono finisce in un minuto; se ce ne sono,
+# resta acceso e rilegge ogni sito ogni 30-150 secondi. Pubblica ponte.json nel ramo «live».
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "11,41 * * * *"
+
+permissions:
+  contents: write
+
+concurrency:            # mai due ponti insieme: il secondo aspetta
+  group: ponte
+  cancel-in-progress: false
+
+jobs:
+  ponte:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests beautifulsoup4 playwright
+      - run: playwright install --with-deps chromium > /dev/null
+      - name: Prepara il ramo live
+        run: |
+          git config --global user.name "ponte-livescore"
+          git config --global user.email "ponte-livescore@users.noreply.github.com"
+          if git ls-remote --exit-code origin live > /dev/null; then
+            git fetch -q --depth 1 origin live:live && git worktree add -q live live
+          else
+            git worktree add -q --detach live && cd live && git checkout -q --orphan live && git rm -rfq .
+          fi
+      - name: Leggi le gare
+        run: python -u ponte.py --uscita live/ponte.json --dopo pubblica.sh

@@ -1,0 +1,42 @@
+name: Risultati dai siti ufficiali
+
+on:
+  workflow_dispatch:
+    inputs:
+      sport:
+        description: "Vuoto = tutti. Oppure uno o più lettori, es: judo mtb gym"
+        default: ""
+  schedule:
+    - cron: "23 4,20 * * *"        # due volte al giorno
+
+permissions:
+  contents: write
+
+concurrency:
+  group: risultati
+  cancel-in-progress: false
+
+jobs:
+  raccogli:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests beautifulsoup4 lxml pdfplumber playwright
+      - run: playwright install --with-deps chromium > /dev/null
+      - name: Leggi i siti
+        env:
+          SPORT: ${{ inputs.sport }}
+        run: python -u raccogli.py $SPORT
+      - name: Pubblica
+        run: |
+          git config user.name "livescore-la28"
+          git config user.email "livescore-la28@users.noreply.github.com"
+          git add risultati.json
+          if git diff --cached --quiet; then echo "Nessuna novità"; exit 0; fi
+          git commit -m "Risultati $(date +%F)"
+          git pull --rebase -X theirs origin main
+          git push
