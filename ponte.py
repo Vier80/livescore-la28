@@ -315,7 +315,7 @@ def main():
 
     def calendario(k):
         try: x = fonti[k][0].calendario(); print(f"{k}: {len(x)} gare in calendario"); return x
-        except Exception as e: errori[k] = f"calendario non letto ({type(e).__name__})"; print(f"{k}: {errori[k]}", str(e)[:200]); return None
+        except Exception as e: errori[k] = f"calendario non letto ({type(e).__name__})"; print(f"{k}: {errori[k]}", str(e)[:600]); return None
 
     def lettura(k, ev):
         t0 = time.time()

@@ -318,7 +318,9 @@ class Atletica:
         for k in self.CATEGORIE:
             salto = 0
             while salto < 300:
-                j = scarica(self.SITO + "/api/competitions", params={"toggle": "all", "today": oggi().isoformat(), "from": (oggi() - timedelta(days=5)).isoformat(), "to": f"{oggi().year + 1}-12-31", "top": 50, "skip": salto, "rankingCategoryId": k}).json()
+                j = scarica(self.SITO + "/api/competitions", params={"toggle": "all", "today": oggi().isoformat(), "from": (oggi() - timedelta(days=5)).isoformat(), "to": f"{oggi().year + 1}-12-31", "top": 50, "skip": salto, "rankingCategoryId": k})
+                if "json" not in j.headers.get("content-type", ""): raise ValueError(f"risposta {j.status_code} {j.headers.get('content-type')} da {j.url[:60]}: {pulisci(re.sub('<[^>]+>', ' ', j.text))[:300]} | {j.headers.get('server')} {j.headers.get('x-amzn-waf-action')}")
+                j = j.json()
                 for c in j.get("documents") or []:
                     v = c.get("Venue") or {}
                     if GIOVANI.sub("", c["Name"]) != c["Name"] and not re.search(r"indoor", c["Name"], re.I): continue
