@@ -2,8 +2,8 @@
 """Ponte di LA28 Livescore: i siti ufficiali che non si lasciano leggere dal browser.
 
 Scherma (FIE), taekwondo (World Taekwondo) e lotta (UWW) sono qui; sport acquatici, hockey, pallamano,
-softball, ginnastica e atletica in altre.py. Se adesso non ci sono gare si ferma subito; se ce ne sono,
-ogni fonte viene riletta con il suo ritmo (30-150 secondi) finché le gare finiscono o scade DURATA.
+softball e ginnastica in altre.py. Se adesso non ci sono gare si ferma subito; se ce ne sono,
+ogni fonte viene riletta con il suo ritmo (30-60 secondi) finché le gare finiscono o scade DURATA.
 
 GitHub tiene ferma per 5 minuti la copia di ogni file già scaricato. Per non aspettare, ogni
 pubblicazione esce anche con un nome nuovo, il numero del mezzo minuto (v/59512345.json): la pagina

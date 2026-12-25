@@ -1,4 +1,4 @@
-"""Fonti ufficiali aggiunte al ponte: World Aquatics, FIH, IHF, WBSC, World Gymnastics, World Athletics.
+"""Fonti ufficiali aggiunte al ponte: World Aquatics, FIH, IHF, WBSC, World Gymnastics.
 
 Ogni fonte e' una classe con tre cose:
   calendario()      -> tornei [{sport, n, da, a, sede, noc, url, ...}] (letti una volta per lancio)
@@ -306,88 +306,5 @@ class Ginnastica:
         return [classifica(f"g{e['id']}-{link.split('=')[-1]}", sport, e["n"], chi + titolo, righe, st, self.LIVE + link, finale="Final" in titolo, g=giorno)]
 
 
-# ------------------------------------------------------------------ World Athletics: risultati ufficiali prova per prova
-class Atletica:
-    SITO = "https://www.worldathletics.org/en"
-    CATEGORIE = {4: "OW", 11: "DF", 5: "GW", 6: "GL", 1: "A"}      # Mondiali e Giochi, finali, Diamond League, maratone major, meeting Gold
-
-    def __init__(self): self.azione = None; self.chiuse = {}
-
-    def calendario(self):
-        fuori = {}
-        for k in self.CATEGORIE:
-            salto = 0
-            while salto < 300:
-                j = scarica(self.SITO + "/api/competitions", params={"toggle": "all", "today": oggi().isoformat(), "from": (oggi() - timedelta(days=5)).isoformat(), "to": f"{oggi().year + 1}-12-31", "top": 50, "skip": salto, "rankingCategoryId": k}).json()
-                for c in j.get("documents") or []:
-                    v = c.get("Venue") or {}
-                    if GIOVANI.sub("", c["Name"]) != c["Name"] and not re.search(r"indoor", c["Name"], re.I): continue
-                    fuori[c["Id"]] = {"sport": "Athletics", "n": pulisci(c["Name"]), "da": c["ISOStartDate"], "a": c["ISOEndDate"], "sede": pulisci(v.get("Name")).split(",")[-1].strip(), "noc": v.get("CountryCode") or "", "url": f"{self.SITO}/competitions/calendar-results/results/{c['Id']}", "id": c["Id"], "cat": k}
-                salto += 50
-                if salto >= (j.get("count") or 0): break
-                time.sleep(.5)
-        return list(fuori.values())
-
-    def attive(self, ev):
-        """Oggi, piu' ieri: i risultati ufficiali possono arrivare dopo."""
-        ieri = (oggi() - timedelta(days=1)).isoformat()
-        return [e for e in ev if e["da"] <= oggi().isoformat() and e["a"] >= ieri and self.chiuse.get(e["id"], 0) < 6 and (e["a"] >= oggi().isoformat() or adesso().hour < 12)]
-
-    @staticmethod
-    def oggetto(testo, chiave):
-        i = testo.find(chiave)
-        if i < 0: return None
-        i += len(chiave)
-        try: return json.JSONDecoder().raw_decode(testo, i)[0]
-        except ValueError: return None
-
-    @staticmethod
-    def flusso(html): return "".join(json.loads(x) for x in re.findall(r'self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)', html))
-
-    def giornata(self, e, n, html):
-        """La pagina da' solo il primo giorno: gli altri si chiedono come fa il menu «Day» del sito."""
-        import requests
-        if not self.azione:
-            for js in dict.fromkeys(re.findall(r'src="(/en/_next/[^"]+\.js[^"]*)"', html)):
-                r = scarica("https://www.worldathletics.org" + js); m = re.search(r'createServerReference\)?\("([0-9a-f]{20,})"[^()]*?"getCompetitionResultsView"', r.text if r is not None else "")
-                if m: self.azione = m[1]; break
-        if not self.azione: return None
-        r = requests.post(e["url"], data=json.dumps([int(e["id"]), n]), headers={**ponte.TESTATA, "next-action": self.azione, "accept": "text/x-component", "content-type": "text/plain;charset=UTF-8"}, timeout=30)
-        if r.status_code != 200 or '"groups"' not in r.text: self.azione = None; return None
-        r.encoding = "utf-8"
-        return self.oggetto(r.text, "\n1:")
-
-    def leggi(self, ev):
-        fuori = []
-        for e in ev:
-            r = scarica(e["url"])
-            if r is None: continue
-            vista = self.oggetto(self.flusso(r.text), '"initialView":') or {}
-            giorni = [d["value"] for d in vista.get("dayOptions") or []] or ["1"]
-            da = date.fromisoformat(e["da"])
-            for d in giorni:
-                g = (da + timedelta(days=int(d) - 1)).isoformat()
-                if abs((date.fromisoformat(g) - oggi()).days) > 1: continue
-                v = vista if d == str(vista.get("selectedDay") or "1") else self.giornata(e, int(d), r.text)
-                if v: fuori += self.prove(e, d, g, v)
-            time.sleep(.5)
-        return fuori
-
-    def prove(self, e, d, g, vista):
-        fuori = []
-        for gr in vista.get("groups") or []:
-            if not isinstance(gr, dict) or re.search(r"national|U20|U18|under|para|T\d\d|promo|B race|extra", gr.get("heading") or "", re.I): continue
-            for disc in gr.get("disciplines") or []:
-                for n, p in enumerate(disc.get("races") or []):
-                    righe = []
-                    for r in p.get("rows") or []:
-                        a = r.get("athlete") or {}; chi = pulisci(f"{a.get('lastName') or ''} {a.get('firstName') or ''}")
-                        if r.get("result"): righe.append([str(r.get("rank") or "").rstrip("."), chi, a.get("nationalityCode") or "", r["result"]])
-                    if not righe: continue
-                    batt = f" {p['heatNumber']}" if p.get("heatNumber") else ""
-                    fuori.append(classifica(f"x{e['id']}-{d}-{disc.get('id')}-{p.get('roundLabel')}{n}".replace(" ", ""), "Athletics", e["n"], p.get("disciplineName") or "", righe[:10], "post", e["url"], turno=pulisci((p.get("roundLabel") or "").capitalize() + batt), finale=(p.get("roundLabel") or "").upper() == "FINAL", g=g))
-        return fuori
-
-
 # nome -> (lettore, ogni quanti secondi si rilegge)
-FONTI = {"Sport acquatici": (Acqua, 30), "Hockey": (Hockey, 30), "Pallamano": (Pallamano, 30), "Softball e baseball": (Diamante, 45), "Ginnastica": (Ginnastica, 60), "Atletica": (Atletica, 150)}
+FONTI = {"Sport acquatici": (Acqua, 30), "Hockey": (Hockey, 30), "Pallamano": (Pallamano, 30), "Softball e baseball": (Diamante, 45), "Ginnastica": (Ginnastica, 60)}

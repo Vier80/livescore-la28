@@ -1,7 +1,7 @@
 name: Ponte live
 
 # Ogni mezz'ora controlla se ci sono gare. Se non ce ne sono finisce in un minuto; se ce ne sono,
-# resta acceso e rilegge ogni sito ogni 30-150 secondi. Pubblica ponte.json nel ramo «live».
+# resta acceso e rilegge ogni sito ogni 30-60 secondi. Pubblica ponte.json nel ramo «live».
 on:
   workflow_dispatch:
   schedule:
