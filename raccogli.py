@@ -168,7 +168,11 @@ def leggi_vela(dal):
 
 
 # ------------------------------------------------------------------ federazioni con dati aperti
-def j(url, **p): return ponte.scarica(url, params=p or None).json()
+def j(url, **p):
+    r = ponte.scarica(url, params=p or None)
+    if r is None: raise RuntimeError(f"404 {url[:90]}")
+    try: return json.loads(r.content.decode("utf-8-sig"))
+    except ValueError: raise RuntimeError(f"non JSON da {url[:70]}: {r.status_code} {r.headers.get('content-type')} {r.text[:150]!r}")
 
 
 def leggi_judo(dal):
