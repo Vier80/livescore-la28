@@ -32,7 +32,7 @@ SPORT = {
     "bmx": ("BMX Racing", "r", ["Gender"], "Corridore", "Tempo"),
     "canoe": ("Canoe Slalom", "r", ["Specialità", "Gender"], "Atleta", "Tempo"),
     "climbing": ("Sport Climbing", "r", ["Disciplina", "Gender"], "Player", "Score"),
-    "diving": ("Diving", "r", ["Specialità", "Gender"], "Atleta", "Finale punti"),
+    "diving": ("Diving", "r", ["Prova"], "Atleta", "Risultato"),
     "equestrian": ("Equestrian", "r", ["Disciplina", "Tipo", "Prova"], "Cavaliere", "Punteggio"),
     "gym": ("Artistic Gymnastics", "r", ["Specialità", "Gender"], "Ginnasta", "Finale punti"),
     "mtb": ("Mountain Bike", "r", ["Gender"], "Corridore", "Tempo"),
@@ -131,6 +131,7 @@ def da_lettore(nome, dal):
         file = [f for f in c.rglob("prova_*.csv")]
         if not file: raise RuntimeError(f"nessun CSV (codice {r.returncode}): {(r.stdout + r.stderr)[-400:]}")
         with open(file[0], encoding="utf-8-sig", newline="") as f: righe = list(csv.DictReader(f, delimiter=";"))
+        if not righe: print(f"  {nome}: nessuna riga. {r.stdout[:700]} ... {r.stdout[-1500:]}")
         if nome == "weightlifting":
             for x in righe: x["fonte"] = f"https://iwf.sport/results/results-by-events/?event_id={x['event_id']}"
         return righe
@@ -212,8 +213,13 @@ def leggi_tennistavolo(dal):
     buoni = [e for e in j(A + "websitestaticapifiles/general/wtt_upcoming_only_events_list.json") if dal <= e["endDateTime"][:10] and e["startDateTime"][:10] <= OGGI.isoformat()
              and (e.get("tournamentCategoryId") in (64, 65, 35, 34, 75) or re.search(r"world|olympic|continental", e["eventName"], re.I)) and not re.search(r"youth|feeder|veteran|master|para|junior", e["eventName"], re.I)]
     for e in sorted(buoni, key=lambda e: e["endDateTime"], reverse=True)[:TORNEI + 2]:
-        r = ponte.scarica(f"{A}websitearchivedresults/{e['eventId']}/officialresult/officialresult.json") or ponte.scarica(f"{A}websitecacheddata/{e['eventId']}/officialresult/officialresult_top10.json")
-        for x in (r.json() if r is not None else []):
+        dati = []
+        for u in (f"websitearchivedresults/{e['eventId']}/officialresult/officialresult.json", f"websitecacheddata/{e['eventId']}/officialresult/officialresult.json", f"websitecacheddata/{e['eventId']}/officialresult/officialresult_top10.json"):
+            r = ponte.scarica(A + u)
+            if r is None: continue
+            try: dati = json.loads(r.content.decode("utf-8-sig")); break
+            except ValueError: print(f"  tennistavolo {e['eventName'].strip()}: {u.split('/')[0]} non da' dati ({r.headers.get('content-type')}, {len(r.content)} byte)")
+        for x in dati or []:
             c, doc = x.get("match_card") or {}, x.get("documentCode") or ""
             k = c.get("competitiors") or []
             if len(k) != 2 or "SINGLES" not in doc and "DOUBLES" not in doc and "TEAM" not in doc: continue
@@ -309,7 +315,7 @@ def leggi_acqua(cod):
     return leggi
 
 
-DIRETTI = {"ritmica": leggi_ritmica, "nuoto": leggi_acqua("SW"), "fondo": leggi_acqua("OW"), "sincro": leggi_acqua("SY"), "pallanuoto": leggi_acqua("WP"), "squash": leggi_squash, "vela": leggi_vela, "judo": leggi_judo, "badminton": leggi_badminton, "tennistavolo": leggi_tennistavolo, "scherma": leggi_scherma, "taekwondo": leggi_taekwondo, "wrestling": leggi_lotta}
+DIRETTI = {"diving": leggi_acqua("DV"), "ritmica": leggi_ritmica, "nuoto": leggi_acqua("SW"), "fondo": leggi_acqua("OW"), "sincro": leggi_acqua("SY"), "pallanuoto": leggi_acqua("WP"), "squash": leggi_squash, "vela": leggi_vela, "judo": leggi_judo, "badminton": leggi_badminton, "tennistavolo": leggi_tennistavolo, "scherma": leggi_scherma, "taekwondo": leggi_taekwondo, "wrestling": leggi_lotta}
 
 
 def uno(nome, prima):
