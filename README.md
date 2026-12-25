@@ -9,6 +9,7 @@ Usa solo fonti pubbliche in rete: ogni torneo e ogni evento porta il link alla s
 | `ponte.py`, `altre.py`, `pubblica.sh` | durante le gare leggono i siti ufficiali chiusi al browser: scherma, taekwondo, lotta, sport acquatici, hockey, pallamano, softball, ginnastica (ramo `live`) |
 | `raccogli.py`, `lettori/` → `risultati.json` | ultimi tornei di ogni sport, dai siti ufficiali, due volte al giorno |
 | `calendario.json` | qualificazioni LA28 (Totallympics; date corrette dalla fonte ufficiale dove indicato) |
+| `icone/`, `app.webmanifest` | icona e dati per salvarla nel Dock o sul telefono |
 | `maggiori.json` | altri grandi eventi, con fonte: si modifica a mano |
 
 I lettori in `lettori/` girano sempre in modalità prova: leggono i siti e non scrivono da nessuna parte.
