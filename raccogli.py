@@ -127,7 +127,7 @@ def da_lettore(nome, dal):
         if nome == "weightlifting":      # i risultati IWF in forma di tabella stanno nell'archivio pubblico OpenWeightlifting
             subprocess.run("git clone -q --depth 1 --filter=blob:none --sparse --branch development https://github.com/euanwm/OpenWeightlifting.git fonte && cd fonte && git sparse-checkout set event_data/IWF", shell=True, cwd=c, check=True, timeout=600)
         amb = {k: v for k, v in os.environ.items() if "TOKEN" not in k and "NOTION" not in k} | {"DRY_RUN": "true", "DATA_INIZIO": dal, "PYTHONUNBUFFERED": "1"}
-        r = subprocess.run([sys.executable, "leggi.py"], cwd=c, env=amb, capture_output=True, text=True, timeout=45 * 60)
+        r = subprocess.run([sys.executable, "leggi.py"], cwd=c, env=amb, capture_output=True, text=True, timeout=240 if nome == "canoe" else 45 * 60)      # il server ICF spesso non risponde a GitHub
         file = [f for f in c.rglob("prova_*.csv")]
         if not file: raise RuntimeError(f"nessun CSV (codice {r.returncode}): {(r.stdout + r.stderr)[-400:]}")
         with open(file[0], encoding="utf-8-sig", newline="") as f: righe = list(csv.DictReader(f, delimiter=";"))

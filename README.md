@@ -24,4 +24,4 @@ I lettori in `lettori/` girano sempre in modalità prova: leggono i siti e non s
 - Il ponte parte alle :11 e alle :41: l'inizio di una gara può comparire in ritardo.
 
 ## Senza punteggi
-Atletica (il sito World Athletics oppone una verifica anti-bot ai server), boxe (sito live ufficiale xboxing.world, non verificato), 3x3 (l'API FIBA vieta la lettura automatica), canoa velocità, flag football, skateboard: solo calendario e sito ufficiale.
+Atletica (il sito World Athletics oppone una verifica anti-bot ai server), boxe (sito live ufficiale xboxing.world, non verificato), 3x3 (l'API FIBA vieta la lettura automatica), canoa slalom (il server ICF non risponde a GitHub), canoa velocità, flag football, skateboard: solo calendario e sito ufficiale.

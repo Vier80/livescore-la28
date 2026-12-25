@@ -23,7 +23,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -q requests beautifulsoup4 playwright
+      - run: pip install -q requests beautifulsoup4 playwright brotli
       - run: playwright install --with-deps chromium > /dev/null
       - name: Prepara il ramo live
         run: |

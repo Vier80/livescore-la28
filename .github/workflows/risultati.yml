@@ -22,10 +22,12 @@ jobs:
     timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main            # l'ultima versione, anche se il lancio era in coda
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -q requests beautifulsoup4 lxml pdfplumber playwright
+      - run: pip install -q requests beautifulsoup4 lxml pdfplumber playwright brotli
       - run: playwright install --with-deps chromium > /dev/null
       - name: Leggi i siti
         env:
