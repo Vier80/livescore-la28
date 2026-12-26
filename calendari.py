@@ -143,14 +143,15 @@ def calcio(giorni=200):
 
 
 def cricket(giorni=200):
-    partite, persi = {}, 0
-    for n in range(giorni):
-        g = OGGI + timedelta(days=n)
+    partite, persi, giri = {}, [], [OGGI + timedelta(days=n) for n in range(giorni)]
+    for i, g in enumerate(giri):
         try: d = json_di("https://site.web.api.espn.com/apis/v2/scoreboard/header", sport="cricket", dates=f"{g:%Y%m%d}")
         except requests.RequestException:      # un giorno illeggibile non fa perdere gli altri
-            persi += 1
-            if persi > 20: raise
-            print(f"     cricket {g}: giorno non letto"); continue
+            persi.append(g)
+            if len(persi) > 45: raise
+            if i < giorni: giri.append(g)      # si riprova una volta in fondo al giro
+            else: print(f"     cricket {g}: giorno non letto")
+            continue
         for s in d.get("sports") or []:
             for l in s.get("leagues") or []:
                 for e in l.get("events") or []:
