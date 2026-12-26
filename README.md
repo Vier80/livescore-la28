@@ -31,5 +31,10 @@ Negli sport di squadra non ci sono competizioni di club: calcio con l'elenco `CA
 Ogni 12 ore il ponte riprova la fonte (`SONDE` in `altre.py`) e scrive l'esito nella pagina «Sport e fonti»:
 - atletica: World Athletics chiede una verifica anti-bot; se smette, i risultati si attivano da soli;
 - canoa slalom e velocità: il server ICF non risponde a GitHub; per lo slalom il lettore c'è già e viene riprovato due volte al giorno;
-- boxe (xboxing.world) e 3x3 (FIBA vieta la lettura automatica): se la fonte si apre va scritto il lettore.
+- boxe (xboxing.world): il lettore è pronto, ma il servizio rifiuta le richieste che non vengono dal suo sito (403). Si riprova ogni 12 ore; se apre, gli incontri si attivano da soli.
+- 3x3 (FIBA vieta la lettura automatica): se la fonte si apre va scritto il lettore.
+
+## Calendari
+- `calendari.py` legge ogni giorno i calendari delle federazioni e scrive `federazioni.json`. Se una fonte non risponde restano gli eventi del giorno prima.
+- `maggiori.json` contiene gli eventi inseriti a mano, ciascuno con la sua fonte: atletica, surf, canoa, flag football, sollevamento pesi, taekwondo, boxe. Non si aggiornano da soli.
 Flag football e skateboard non hanno una fonte ufficiale leggibile da riprovare.

@@ -506,7 +506,14 @@ def prova_3x3():
     return (False, "FIBA vieta la lettura automatica dei dati") if vieta or r is None else (True, "FIBA non vieta piu' la lettura: va scritto il lettore")
 
 
-SONDE = {"Athletics": prova_atletica, "Canoe Slalom": prova_icf, "Canoe Sprint": prova_icf, "3x3 Basketball": prova_3x3}
+def prova_boxe():
+    """Il servizio risultati di World Boxing accetta solo le richieste del proprio sito: finche' rifiuta, niente punteggi."""
+    import requests
+    r = requests.get(Boxe.API + "list", params={"page": 1, "page_size": 1}, headers=ponte.TESTATA, timeout=30)
+    return (True, "World Boxing ha aperto i dati: gli incontri si attivano da soli") if r.ok else (False, f"World Boxing rifiuta le richieste esterne al suo sito ({r.status_code})")
+
+
+SONDE = {"Athletics": prova_atletica, "Boxing": prova_boxe, "Canoe Slalom": prova_icf, "Canoe Sprint": prova_icf, "3x3 Basketball": prova_3x3}
 
 
 def sonda(prima):

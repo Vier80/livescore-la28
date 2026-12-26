@@ -102,7 +102,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-conten
   </main>
 </div>
 <footer><div class="w"><span>Orari del tuo dispositivo. Punteggi: ESPN, World Rugby, FIVB, IJF, BWF, WTT, FIE, World Taekwondo, UWW, World Archery, World Rowing, UCI. Qualificazioni: Totallympics. Ogni torneo porta il link alla sua fonte.</span><img src="logo.png" alt="VIERSTATICS powered by CLAUDE" onerror="this.remove()"></div></footer>
-<script src="fonti.js?v=3"></script>
+<script src="fonti.js?v=4"></script>
 <script>try{Object.keys(localStorage).filter(k=>k.startsWith('ls28-anno'+'-')).forEach(k=>localStorage.removeItem(k))}catch{}</script>
 <script>
 {
@@ -119,7 +119,7 @@ Basketball||D|https://www.fiba.basketball
 Beach Volleyball||DG|https://www.volleyballworld.com
 BMX Freestyle||U|https://www.uci.org
 BMX Racing||UG|https://www.uci.org
-Boxing||P|https://worldboxing.org
+Boxing||C|https://worldboxing.org
 Canoe Slalom||C|https://www.canoeicf.com
 Canoe Sprint||C|https://www.canoeicf.com
 Coastal Rowing||DG|https://worldrowing.com
@@ -323,7 +323,7 @@ const viste = {
   },
   copertura() {
     const T = c => c.includes('D') ? ['In diretta', '15–45 secondi'] : c.includes('P') ? ['In diretta dal sito ufficiale', '1–2 minuti'] : c.includes('M') ? ['Mondiali in diretta, altre gare a fine torneo', '1–2 minuti'] : c === 'A' ? ['Risultati ufficiali prova per prova', 'appena pubblicati'] : c.includes('U') ? ['Classifiche appena pubblicate', 'fine gara'] : c === 'G' ? ['Risultati a fine torneo', 'due volte al giorno'] : ['Solo calendario e sito ufficiale', '–'];
-    const ora = t => t ? ore(t) : '', p0 = FONTI.statoPonte(), cod = s => s.n === 'Athletics' && p0?.sonde?.Athletics?.ok ? 'A' : s.c;
+    const ora = t => t ? ore(t) : '', p0 = FONTI.statoPonte(), cod = s => s.n === 'Athletics' && p0?.sonde?.Athletics?.ok ? 'A' : s.n === 'Boxing' && p0?.sonde?.Boxing?.ok ? 'P' : s.c;
     const conta = f => SPORT.filter(s => f(cod(s))).length;
     return `<section><h2>Le ${SPORT.length} discipline</h2><p>${conta(c => /[DPM]/.test(c))} con punteggi in diretta, ${conta(c => /[AU]/.test(c))} con classifiche appena pubblicate, ${conta(c => c === 'G')} con risultati a fine torneo, ${conta(c => c === 'C')} senza punteggi.</p><table><thead><tr><th>Disciplina</th><th>Che cosa vedi</th><th>Ritardo</th><th>Prossimo evento</th></tr></thead><tbody>${SPORT.filter(s => !S.sport || s.n === S.sport).map(s => { const p = calendario.find(e => e.sport === s.n && e.a >= iso(oggi())); return `<tr><td><a href="${s.u}" target="_blank" rel="noopener">${s.n}</a></td><td>${T(cod(s))[0]}</td><td>${T(cod(s))[1]}</td><td>${p ? esc(p.n) + ', ' + quandoEv(p) : ''}</td></tr>`; }).join('')}</tbody></table></section>
     ${Object.keys(p0?.sonde || {}).length ? `<section><h2>Sport senza punteggi: ultimo tentativo</h2><p>Ogni 12 ore l'app riprova le fonti che non rispondono.</p><table><tbody>${Object.entries(p0.sonde).map(([k, v]) => `<tr><td>${esc(k)}</td><td${v.ok ? '' : ' class="err"'}>${esc(v.nota[0].toUpperCase() + v.nota.slice(1))}</td><td>${esc(new Date(v.t).toLocaleString('it-IT', {dateStyle: 'short', timeStyle: 'short'}))}</td></tr>`).join('')}</tbody></table></section>` : ''}

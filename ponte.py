@@ -327,6 +327,7 @@ def main():
     errori, continua = {}, file.parent.parent / "continua"
     dati["sonde"] = altre.sonda(dati.get("sonde", {}))
     if not dati["sonde"].get("Athletics", {}).get("ok"): fonti.pop("Atletica", None)      # si attiva da sola quando il sito torna leggibile
+    if not dati["sonde"].get("Boxing", {}).get("ok"): fonti.pop("Boxe", None)
 
     def calendario(k):
         try: x = fonti[k][0].calendario(); print(f"{k}: {len(x)} gare in calendario"); return x

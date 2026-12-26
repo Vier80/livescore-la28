@@ -91,7 +91,6 @@ def vela():
 def arrampicata():
     import raccogli
     m = raccogli.modulo("climbing", DRY_RUN="true", DATA_INIZIO=OGGI.isoformat()); sito = m.Sito(); fuori = []
-    if hasattr(sito, "apri_sessione"): sito.apri_sessione()
     for a in (OGGI.year, OGGI.year + 1):
         sid = m.codice_stagione(sito, a); d = sito.json(f"/api/v1/seasons/{sid}") or {} if sid else {}
         leghe = {l["url"].rsplit("/", 1)[-1]: l["name"] for l in d.get("leagues", [])}
@@ -144,10 +143,15 @@ def calcio(giorni=200):
 
 
 def cricket(giorni=200):
-    partite = {}
+    partite, persi = {}, 0
     for n in range(giorni):
         g = OGGI + timedelta(days=n)
-        for s in json_di("https://site.web.api.espn.com/apis/v2/scoreboard/header", sport="cricket", dates=f"{g:%Y%m%d}").get("sports") or []:
+        try: d = json_di("https://site.web.api.espn.com/apis/v2/scoreboard/header", sport="cricket", dates=f"{g:%Y%m%d}")
+        except requests.RequestException:      # un giorno illeggibile non fa perdere gli altri
+            persi += 1
+            if persi > 20: raise
+            print(f"     cricket {g}: giorno non letto"); continue
+        for s in d.get("sports") or []:
             for l in s.get("leagues") or []:
                 for e in l.get("events") or []:
                     if int((e.get("class") or {}).get("internationalClassId") or 0): partite.setdefault(("Cricket", pulisci(l["name"]), "https://www.espncricinfo.com/live-cricket-match-schedule-fixtures"), set()).update({e["date"][:10], (e.get("endDate") or e["date"])[:10]})
