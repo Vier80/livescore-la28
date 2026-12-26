@@ -172,15 +172,29 @@ STILI = {"fs": "Freestyle", "gr": "Greco-Roman", "ww": "Women's Wrestling"}
 EVENTO = re.compile(r'"title":"((?:[^"\\]|\\.)*)","slug":"([^"]+)"(?:(?!"type":"node--event").)*?"start":"\$D([\d-]{10})[^"]*","end":"\$D([\d-]{10})[^"]*"(?:(?!"type":"node--event").)*?"age":\[([^\]]*)\],"sport":\[([^\]]*)\]', re.S)
 
 
+GIOVANI_UWW = re.compile(r"\bU-?\d\d\b|cadet|junior", re.I)
+
+
+def nome_uww(t):
+    """«U17, U20, Senior African Championships» -> «Wrestling African Championships»; None se non e' un torneo senior."""
+    if re.search(r"postponed|cancel|beach|masters|veteran", t, re.I) or GIOVANI_UWW.search(t) and not re.search("senior", t, re.I): return None
+    t = re.sub(r"^.*?\bSenior\s+", "", pulisci(t.replace("\\u0026", "&")), flags=re.I)
+    t = re.sub(r"^(\d)(st|nd|rd|th) Ranking Series", r"UWW Ranking Series \1", t)
+    return t if re.search("wrestling|uww", t, re.I) else "Wrestling " + t
+
+
 def calendario_uww(html=None):
     testo = (html if html is not None else scarica(UWW + "/events").text).replace('\\"', '"')
     fuori = {}
     for t, slug, da, a, eta, sport in EVENTO.findall(testo):
-        if '"senior"' not in eta or not re.search(r'"(fs|gr|ww)"', sport) or re.search(r"postponed|cancel|beach|masters|veteran|\bU-?\d\d\b", t, re.I): continue
-        fuori[slug] = {"slug": slug, "nome": pulisci(t.replace("\\u0026", "&")), "da": da, "a": a}
-    for m in re.finditer(r'"@type":"SportsEvent".{0,200}?/events/([^"/]+)".{0,300}?"name":"([^"]+)".{0,700}?"startDate":"(\d{4}-\d\d-\d\d)[^"]*","endDate":"(\d{4}-\d\d-\d\d)', re.sub(r'\\+"', '"', testo), re.S):
-        slug, t, da, a = m.groups()
-        if slug not in fuori and not re.search(r"cancel|beach|masters|veteran|\bU-?\d\d\b|cadet|junior", t, re.I): fuori[slug] = {"slug": slug, "nome": pulisci(t.replace("\\u0026", "&")), "da": da, "a": a}
+        nome = nome_uww(t)
+        if nome and '"senior"' in eta and re.search(r'"(fs|gr|ww)"', sport): fuori[slug] = {"slug": slug, "nome": nome, "da": da, "a": a}
+    for p in re.sub(r'\\+"', '"', testo).split('"@type":"SportsEvent"')[1:]:      # i prossimi eventi, dai dati strutturati della pagina
+        p = p.split('"@type":"SportsEvent"')[0]
+        v = [re.search(x, p) for x in (r'/events/([^"/]+)"', r'"name":"([^"]+)"', r'"startDate":"(\d{4}-\d\d-\d\d)', r'"endDate":"(\d{4}-\d\d-\d\d)')]
+        if not all(v) or not (nome := nome_uww(v[1][1])): continue
+        l = re.search(r'"@type":"Place","name":"([^"]+)"', p)
+        fuori[v[0][1]] = {"slug": v[0][1], "nome": nome, "da": v[2][1], "a": v[3][1], "sede": pulisci(l[1]) if l else ""}
     return list(fuori.values())
 
 
@@ -198,6 +212,7 @@ def incontro_uww(ev, f):
         n = ((e or {}).get("athlete") or {}).get("name") or {}
         return pulisci(f"{n.get('lastname', '')} {n.get('firstname', '')}"), (((e or {}).get("team") or {}).get("country") or {}).get("ioc_code") or ((e or {}).get("team") or {}).get("code") or ""
     peso = ((f.get("sub_event") or {}).get("weight_category")) or {}
+    if GIOVANI_UWW.search(json.dumps(f.get("sub_event") or {})): return None      # tornei con piu' fasce d'eta': solo i senior
     if not peso.get("is_olympic") or peso.get("sport") not in STILI: return None
     (n1, c1), (n2, c2) = chi(f.get("entry1")), chi(f.get("entry2"))
     if not n1 or not n2: return None
@@ -301,7 +316,7 @@ def eventi_fie(cal):
     return list(nuovi.values())
 
 
-def eventi_semplici(sport, u): return lambda cal: [{"sport": sport, "n": e["nome"], "da": e["da"], "a": e["a"], "sede": "", "noc": "", "url": u.format(e["slug"])} for e in cal]
+def eventi_semplici(sport, u): return lambda cal: [{"sport": sport, "n": e["nome"], "da": e["da"], "a": e["a"], "sede": e.get("sede", ""), "noc": "", "url": u.format(e["slug"])} for e in cal]
 def eventi_altre(cal): return [{k: e[k] for k in ("sport", "n", "da", "a", "sede", "noc", "url")} for e in cal]
 
 
