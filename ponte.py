@@ -302,6 +302,16 @@ def eventi_semplici(sport, u): return lambda cal: [{"sport": sport, "n": e["nome
 def eventi_altre(cal): return [{k: e[k] for k in ("sport", "n", "da", "a", "sede", "noc", "url")} for e in cal]
 
 
+def presto(e, ore=9):
+    """Il torneo comincia entro poche ore: GitHub puo' saltare i lanci programmati, meglio aspettare accesi."""
+    ora = datetime.now(timezone.utc); poi = ora + timedelta(hours=ore)
+    if "orari" in e: return any(ora < datetime.fromisoformat(t.replace("Z", "+00:00")) <= poi for t in e["orari"])
+    g = (adesso() + timedelta(hours=ore)).date().isoformat()
+    if "giorni" in e: return g in e["giorni"]
+    da = (e.get("startDate") or e["da"])[:10]
+    return da <= g <= (e.get("endDate") or e.get("startDate") or e["a"])[:10]
+
+
 def main():
     import altre
     ap = argparse.ArgumentParser(); ap.add_argument("--uscita", default="ponte.json"); ap.add_argument("--dopo"); ap.add_argument("--una", action="store_true")
@@ -311,7 +321,9 @@ def main():
     lotta = Lotta()
     fonti = {"Scherma": (Semplice(calendario_fie, leggi_scherma, eventi_fie), 45), "Taekwondo": (Semplice(calendario_wt, leggi_taekwondo, eventi_semplici("Taekwondo", WT + "/competitions/{}/results")), 40),
              "Lotta": (Semplice(calendario_uww, lotta.leggi, eventi_semplici("Wrestling", UWW + "/events/{}")), 45), **{k: (c(), s) for k, (c, s) in altre.FONTI.items()}}
-    errori = {}
+    errori, continua = {}, file.parent.parent / "continua"
+    dati["sonde"] = altre.sonda(dati.get("sonde", {}))
+    if not dati["sonde"].get("Athletics", {}).get("ok"): fonti.pop("Atletica", None)      # si attiva da sola quando il sito torna leggibile
 
     def calendario(k):
         try: x = fonti[k][0].calendario(); print(f"{k}: {len(x)} gare in calendario"); return x
@@ -324,7 +336,7 @@ def main():
 
     with ThreadPoolExecutor(8) as ex: cal = dict(zip(fonti, ex.map(calendario, fonti)))
     eventi = {k: getattr(fonti[k][0], "eventi", eventi_altre)(c) for k, c in cal.items() if c is not None}
-    vecchi = [e for e in dati.get("eventi", []) if e.get("f") not in eventi]
+    vecchi = [e for e in dati.get("eventi", []) if e.get("f") not in eventi and not altre.GIOVANI.search(e["n"])]
     dati["eventi"] = sorted(vecchi + [{**e, "f": k} for k, l in eventi.items() for e in l], key=lambda e: e["da"])
     # il sito WBSC a volte rifiuta il calendario: valgono i tornei gia' letti nei lanci precedenti
     if cal.get("Softball e baseball") is None: cal["Softball e baseball"] = [e for e in dati["eventi"] if e.get("f") == "Softball e baseball"]
@@ -362,8 +374,12 @@ def main():
                 fatto = pubblica(); sporco = not fatto; uscito = fatto or uscito
             nuovi_vivi = {k: v for k, c in cal.items() if (v := fonti[k][0].attive(c))}
             if vivi and not nuovi_vivi and not in_volo: vivi = {}; pubblica()
-            if chiudi or not nuovi_vivi: break
-            vivi = nuovi_vivi; sys.stdout.flush(); time.sleep(2)
+            attesa = not nuovi_vivi and any(presto(e) for c in cal.values() for e in c)
+            if chiudi:
+                if not arg.una and (nuovi_vivi or attesa): continua.touch()      # il workflow si rilancia: niente buchi tra un turno e l'altro
+                break
+            if not nuovi_vivi and not attesa: break
+            vivi = nuovi_vivi; sys.stdout.flush(); time.sleep(2 if vivi else 60)
     if lotta.browser: lotta.browser.close(); lotta.pw.stop()
 
 

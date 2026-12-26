@@ -132,7 +132,7 @@ Golf||D|https://www.igfgolf.org
 Handball||P|https://www.ihf.info
 Hockey||P|https://www.fih.hockey
 Judo||DG|https://www.ijf.org
-Lacrosse||D|https://worldlacrosse.sport
+Lacrosse||P|https://worldlacrosse.sport
 Modern Pentathlon||G|https://www.uipmworld.org
 Mountain Bike||UG|https://www.uci.org
 Open Water Swimming||PG|https://www.worldaquatics.com
@@ -317,10 +317,11 @@ const viste = {
     return senzaDati || (l.length ? `<section><h2>Ultimi tornei di ogni sport</h2>${l.map(([s, t]) => torneo(s, t)).join('')}</section>` : '<div class="vuoto"><b>Nessun torneo per questa scelta.</b><p>La raccolta dai siti ufficiali gira due volte al giorno.</p></div>');
   },
   copertura() {
-    const T = c => c.includes('D') ? ['In diretta', '15–45 secondi'] : c.includes('P') ? ['In diretta dal sito ufficiale', '1–2 minuti'] : c.includes('M') ? ['Mondiali in diretta, altre gare a fine torneo', '1–2 minuti'] : c.includes('U') ? ['Classifiche appena pubblicate', 'fine gara'] : c === 'G' ? ['Risultati a fine torneo', 'due volte al giorno'] : ['Solo calendario e sito ufficiale', '–'];
-    const ora = t => t ? ore(t) : '', p0 = FONTI.statoPonte();
-    const conta = f => SPORT.filter(s => f(s.c)).length;
-    return `<section><h2>Le ${SPORT.length} discipline</h2><p>${conta(c => /[DPM]/.test(c))} con punteggi in diretta, ${conta(c => /U/.test(c))} con classifiche appena pubblicate, ${conta(c => c === 'G')} con risultati a fine torneo, ${conta(c => c === 'C')} senza punteggi.</p><table><thead><tr><th>Disciplina</th><th>Che cosa vedi</th><th>Ritardo</th><th>Prossimo evento</th></tr></thead><tbody>${SPORT.filter(s => !S.sport || s.n === S.sport).map(s => { const p = calendario.find(e => e.sport === s.n && e.a >= iso(oggi())); return `<tr><td><a href="${s.u}" target="_blank" rel="noopener">${s.n}</a></td><td>${T(s.c)[0]}</td><td>${T(s.c)[1]}</td><td>${p ? esc(p.n) + ', ' + quandoEv(p) : ''}</td></tr>`; }).join('')}</tbody></table></section>
+    const T = c => c.includes('D') ? ['In diretta', '15–45 secondi'] : c.includes('P') ? ['In diretta dal sito ufficiale', '1–2 minuti'] : c.includes('M') ? ['Mondiali in diretta, altre gare a fine torneo', '1–2 minuti'] : c === 'A' ? ['Risultati ufficiali prova per prova', 'appena pubblicati'] : c.includes('U') ? ['Classifiche appena pubblicate', 'fine gara'] : c === 'G' ? ['Risultati a fine torneo', 'due volte al giorno'] : ['Solo calendario e sito ufficiale', '–'];
+    const ora = t => t ? ore(t) : '', p0 = FONTI.statoPonte(), cod = s => s.n === 'Athletics' && p0?.sonde?.Athletics?.ok ? 'A' : s.c;
+    const conta = f => SPORT.filter(s => f(cod(s))).length;
+    return `<section><h2>Le ${SPORT.length} discipline</h2><p>${conta(c => /[DPM]/.test(c))} con punteggi in diretta, ${conta(c => /[AU]/.test(c))} con classifiche appena pubblicate, ${conta(c => c === 'G')} con risultati a fine torneo, ${conta(c => c === 'C')} senza punteggi.</p><table><thead><tr><th>Disciplina</th><th>Che cosa vedi</th><th>Ritardo</th><th>Prossimo evento</th></tr></thead><tbody>${SPORT.filter(s => !S.sport || s.n === S.sport).map(s => { const p = calendario.find(e => e.sport === s.n && e.a >= iso(oggi())); return `<tr><td><a href="${s.u}" target="_blank" rel="noopener">${s.n}</a></td><td>${T(cod(s))[0]}</td><td>${T(cod(s))[1]}</td><td>${p ? esc(p.n) + ', ' + quandoEv(p) : ''}</td></tr>`; }).join('')}</tbody></table></section>
+    ${Object.keys(p0?.sonde || {}).length ? `<section><h2>Sport senza punteggi: ultimo tentativo</h2><p>Ogni 12 ore l'app riprova le fonti che non rispondono.</p><table><tbody>${Object.entries(p0.sonde).map(([k, v]) => `<tr><td>${esc(k)}</td><td${v.ok ? '' : ' class="err"'}>${esc(v.nota[0].toUpperCase() + v.nota.slice(1))}</td><td>${esc(new Date(v.t).toLocaleString('it-IT', {dateStyle: 'short', timeStyle: 'short'}))}</td></tr>`).join('')}</tbody></table></section>` : ''}
     <section><h2>Stato delle fonti</h2><table><tbody>${Object.entries(salute).map(([k, v]) => `<tr><td>${esc(k)}</td><td${v.ok ? '' : ' class="err"'}>${v.ok ? 'Funziona' : 'Non risponde: ' + esc(v.e)}</td><td>${v.n ?? ''} ${v.ok ? 'voci, ' : ''}${ora(v.t)}</td></tr>`).join('')}</tbody></table>${p0 ? `<p>Ponte: ultima pubblicazione ${esc(new Date(p0.t).toLocaleString('it-IT', {dateStyle: 'medium', timeStyle: 'medium'}))}${p0.vivo ? ', sta seguendo gare adesso' : ', nessuna gara da seguire'}${p0.errori.length ? '. Siti che non rispondono: ' + esc(p0.errori.join('; ')) : ''}.</p>` : ''}<p>Risultati raccolti dai siti ufficiali: ${esc(aggiornatoRis ? new Date(aggiornatoRis).toLocaleString('it-IT', {dateStyle: 'medium', timeStyle: 'short'}) : 'file non letto')}</p></section>`;
   },
 };

@@ -14,7 +14,7 @@ const FONTI = (() => {
   /* ---------- ESPN: calcio, basket, baseball, lacrosse, golf, cricket ---------- */
   const E = 'https://site.api.espn.com/apis/site/v2/sports/';
   // competizioni di calcio seguite: numero ESPN -> nome
-  const CALCIO = {606:'FIFA World Cup',795:"FIFA Women's World Cup",5501:'FIFA Club World Cup',3924:'Giochi Olimpici (uomini)',3925:'Giochi Olimpici (donne)',3922:'Amichevoli nazionali',3923:'Amichevoli nazionali femminili',5694:'FIFA U20 World Cup',786:'Qualificazioni Mondiali UEFA',21211:"Women's World Cup Playoff",775:'UEFA Champions League',776:'UEFA Europa League',20296:'UEFA Conference League',19483:"UEFA Women's Champions League",2395:'UEFA Nations League',781:'UEFA EURO',3947:'Qualificazioni EURO',17915:"UEFA Women's EURO",23088:"UEFA Women's Nations League",5693:'UEFA Euro U21',20114:'Qualificazioni Euro U21',3908:'Africa Cup of Nations',8315:"Qualificazioni Coppa d'Africa",23523:"Women's Africa Cup of Nations",780:'Copa América',20703:'Copa América Femenina',783:'Copa Libertadores',5454:'Copa Sudamericana',4004:'Concacaf Gold Cup',19267:'Concacaf Nations League',22060:'Concacaf W Gold Cup',18969:'Concacaf W Championship',5699:'Concacaf Champions Cup',20219:'AFC Asian Cup',3902:'AFC Champions League Elite',23537:"AFC Women's Asian Cup",730:'Serie A',3956:'Coppa Italia',8103:'Supercoppa italiana',700:'Premier League',740:'LaLiga',720:'Bundesliga',710:'Ligue 1',8097:"Women's Super League",20956:'Liga F',20955:'Première Ligue femminile',8301:'NWSL',770:'MLS',725:'Eredivisie',715:'Primeira Liga',630:'Brasileirão',745:'Liga Profesional Argentina',5462:'UEFA Super Cup',2391:'CAF Champions League'};
+  const CALCIO = {606:'FIFA World Cup',795:"FIFA Women's World Cup",3924:'Giochi Olimpici (uomini)',3925:'Giochi Olimpici (donne)',3922:'Amichevoli nazionali',3923:'Amichevoli nazionali femminili',5694:'FIFA U20 World Cup',786:'Qualificazioni Mondiali UEFA',21211:"Women's World Cup Playoff",2395:'UEFA Nations League',781:'UEFA EURO',3947:'Qualificazioni EURO',17915:"UEFA Women's EURO",23088:"UEFA Women's Nations League",5693:'UEFA Euro U21',20114:'Qualificazioni Euro U21',3908:'Africa Cup of Nations',8315:"Qualificazioni Coppa d'Africa",23523:"Women's Africa Cup of Nations",780:'Copa América',20703:'Copa América Femenina',4004:'Concacaf Gold Cup',19267:'Concacaf Nations League',22060:'Concacaf W Gold Cup',18969:'Concacaf W Championship',20219:'AFC Asian Cup',23537:"AFC Women's Asian Cup"};
   // competizioni che qualificano ai Giochi (o sono i Giochi)
   const CALCIO_Q = new Set(['5693', '23088', '3924', '3925']);
   const statoE = s => ({in: 'live', post: 'post'})[s?.type?.state] || 'pre';
@@ -56,13 +56,12 @@ const FONTI = (() => {
         righe: g.slice(0, 10).map(p => [p.order, p.athlete?.displayName || p.team?.displayName || '', p.athlete?.flag?.alt || '', String(p.score?.displayValue ?? p.score ?? '')]), url: linkE(e)};
     }));
   }
-  const CRICKET_SI = /ICC|World Cup|T20I|Asia Cup|Champions Trophy|Big Bash|Indian Premier|Premier League|International League T20|SA20|Hundred|Olympic|tour of/i;
   async function cricket(d) {
     const due = await Promise.all([piu(d, -1), d].map(x => J('https://site.web.api.espn.com/apis/v2/scoreboard/header?sport=cricket&dates=' + iso(x).replaceAll('-', ''))));
     const visti = new Map();
     for (const l of due.flatMap(j => (j.sports || []).flatMap(s => s.leagues || []))) {
-      if (!CRICKET_SI.test(l.name) || /under-?19|division|street|bcb/i.test(l.name)) continue;
       for (const e of l.events || []) {
+        if (!+(e.class?.internationalClassId || 0)) continue;      // solo partite internazionali tra nazionali
         const da = Date.parse(e.date), a = Date.parse(e.endDate || e.date), test = /test|first/i.test(e.class?.generalClassCard || e.eventType || '');
         if (test ? !(da < +piu(d, 1) && a >= +d) : !delGiorno(da, d)) continue;
         const [A, B] = e.competitors || []; if (!A || !B) continue;
@@ -92,7 +91,9 @@ const FONTI = (() => {
   }
   const nodi = (x, n) => [...x.getElementsByTagName(n)].map(e => k => e.getAttribute(k) || '');
   const periodo = (a, b) => `<Filter FirstDate="${a}" LastDate="${b}"/>`;
-  const VOLLEY_SI = /Lega Pallavolo|FIVB|Nations League|World|Olympic|European Champ|EuroVolley|Asian|African|NORCECA|South American|Pan.?Am|Games|Coppa Italia|SuperLega|Champions League|CEV/i;
+  const VOLLEY_SI = /FIVB|Nations League|World|Olympic|European Champ|EuroVolley|Asian|African|NORCECA|South American|Pan.?Am|Games|CEV|AVC/i;
+  const CLUB = /\bclubs?\b|champions league|cev cup|challenge cup|super ?cup|cava women.s league/i;
+  const nazionali = g => g('OrganizerType') !== '5' && VOLLEY_SI.test(g('Name')) && !CLUB.test(g('Name')) && !giovani.test(g('Name'));      // 5 = campionati nazionali di club
   const setV = [1, 2, 3, 4, 5];
   function incontroV(g, d, beach, torneo) {
     const t = Date.parse(g(beach ? 'BeginDateTimeUtc' : 'DateTimeUtc')) || Date.parse(g(beach ? 'LocalDate' : 'DateLocal') + 'T' + (g(beach ? 'LocalTime' : 'TimeLocal') || '12:00:00'));
@@ -107,9 +108,9 @@ const FONTI = (() => {
   const campiSet = setV.map(i => `PointsTeamASet${i} PointsTeamBSet${i}`).join(' ');
   async function volley(d) {
     const f = periodo(iso(piu(d, -1)), iso(piu(d, 1)));
-    const x = await vis(`<Request Type="GetVolleyMatchList" Fields="No NoTournament DateLocal TimeLocal DateTimeUtc TeamNameA TeamNameB TeamCodeA TeamCodeB MatchPointsA MatchPointsB Status City ${campiSet}">${f}</Request><Request Type="GetVolleyTournamentList" Fields="No Name Gender">${periodo(iso(piu(d, -240)), iso(piu(d, 60)))}</Request>`);
-    const T = new Map(nodi(x, 'VolleyballTournament').map(g => [g('No'), g('Name')]));
-    return nodi(x, 'VolleyballMatch').map(g => { const n = T.get(g('NoTournament')) || ''; return VOLLEY_SI.test(n) && !giovani.test(n) ? incontroV(g, d, false, n) : null; }).filter(Boolean);
+    const x = await vis(`<Request Type="GetVolleyMatchList" Fields="No NoTournament DateLocal TimeLocal DateTimeUtc TeamNameA TeamNameB TeamCodeA TeamCodeB MatchPointsA MatchPointsB Status City ${campiSet}">${f}</Request><Request Type="GetVolleyTournamentList" Fields="No Name Gender OrganizerType">${periodo(iso(piu(d, -240)), iso(piu(d, 60)))}</Request>`);
+    const T = new Map(nodi(x, 'VolleyballTournament').filter(nazionali).map(g => [g('No'), g('Name')]));
+    return nodi(x, 'VolleyballMatch').map(g => { const n = T.get(g('NoTournament')); return n ? incontroV(g, d, false, n) : null; }).filter(Boolean);
   }
   async function beach(d) {
     const f = periodo(iso(piu(d, -1)), iso(piu(d, 1)));
@@ -294,7 +295,7 @@ const FONTI = (() => {
   const leggiPonte = () => corso ||= aggiornaPonte().finally(() => { corso = null; });
   // se il ponte tace da 10 minuti una gara «in corso» non e' piu' credibile
   const ponte = async d => (await leggiPonte()).gare.map(e => ({...e, ...(e.stato === 'live' && Date.now() - Date.parse(stato.t) > 6e5 ? {stato: 'oggi', dett: ''} : {}), t: e.t ? Date.parse(e.t) : e.tl ? Date.parse(e.tl) : null, oraSede: !!e.tl, molti: true})).filter(e => e.t && !e.oraSede ? delGiorno(e.t, d) : e.g === iso(d));
-  const statoPonte = () => stato && {t: Date.parse(stato.t), vivo: stato.vivo, errori: stato.errori || []};
+  const statoPonte = () => stato && {t: Date.parse(stato.t), vivo: stato.vivo, errori: stato.errori || [], sonde: stato.sonde || {}};
 
   /* ---------- Tornei dell'anno, per il calendario ---------- */
   const ev = (sport, n, da, a, sede, noc, url) => ({sport, n, da, a, sede: sede || '', noc: noc || '', url: url || ''});
@@ -309,8 +310,8 @@ const FONTI = (() => {
     ciclismo: async a => (await gareUci(a + '-01-01', a + '-12-31')).map(c => ev(UCI_SPORT[c.disciplineCode], c.name, c.startDate, c.endDate, c.venue, c.countryCode, `https://uci-competition.tech.uci.ch/competitions/${c.id}`)),
     volley: async a => {
       const f = periodo(a + '-01-01', a + '-12-31');
-      const x = await vis(`<Request Type="GetVolleyTournamentList" Fields="No Name StartDate EndDate">${f}</Request><Request Type="GetBeachTournamentList" Fields="No Name Type Gender StartDateMainDraw EndDateMainDraw CountryCode">${f}</Request>`);
-      const v = nodi(x, 'VolleyballTournament').filter(g => VOLLEY_SI.test(g('Name')) && !giovani.test(g('Name'))).map(g => ev('Volleyball', g('Name'), g('StartDate'), g('EndDate')));
+      const x = await vis(`<Request Type="GetVolleyTournamentList" Fields="No Name OrganizerType StartDate EndDate">${f}</Request><Request Type="GetBeachTournamentList" Fields="No Name Type Gender StartDateMainDraw EndDateMainDraw CountryCode">${f}</Request>`);
+      const v = nodi(x, 'VolleyballTournament').filter(nazionali).map(g => ev('Volleyball', g('Name'), g('StartDate'), g('EndDate')));
       const b = nodi(x, 'BeachTournament').filter(g => BEACH_TIPI.has(g('Type')) && !giovani.test(g('Name'))).map(g => ev('Beach Volleyball', g('Name').trim(), g('StartDateMainDraw'), g('EndDateMainDraw')));
       return [...new Map([...v, ...b].filter(e => e.da.startsWith(a)).map(e => [e.sport + e.n + e.da, e])).values()];
     },
@@ -322,8 +323,7 @@ const FONTI = (() => {
   return {iso, piu, J, anni, ritmo, statoPonte, giorno: {
     'Calcio (ESPN)': calcio,
     'Basket FIBA (ESPN)': semplice('basketball/fiba', 'Basketball', 'FIBA World Cup', true),
-    'World Baseball Classic (ESPN)': semplice('baseball/world-baseball-classic', 'Baseball', 'World Baseball Classic', true), 'MLB (ESPN)': semplice('baseball/mlb', 'Baseball', 'MLB'),
-    'Lacrosse PLL (ESPN)': semplice('lacrosse/pll', 'Lacrosse', 'Premier Lacrosse League'), 'Lacrosse NLL (ESPN)': semplice('lacrosse/nll', 'Lacrosse', 'National Lacrosse League'),
+    'World Baseball Classic (ESPN)': semplice('baseball/world-baseball-classic', 'Baseball', 'World Baseball Classic', true),
     'Golf (ESPN)': golf, 'Cricket (ESPN)': cricket, 'Rugby a 7 (World Rugby)': rugby7, 'Pallavolo (FIVB)': volley, 'Beach volley (FIVB)': beach,
     'Judo (IJF)': judo, "Tiro con l'arco (World Archery)": arco, 'Canottaggio (World Rowing)': remo, 'Ciclismo (UCI)': ciclismo,
     'Badminton (BWF)': badminton, 'Tennistavolo (WTT)': tennistavolo, 'Squash (PSA)': squash, 'Siti ufficiali via ponte': ponte}};

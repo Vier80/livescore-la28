@@ -1,6 +1,6 @@
 name: Ponte live
 
-# Ogni mezz'ora controlla se ci sono gare. Se non ce ne sono finisce in un minuto; se ce ne sono,
+# Controlla se ci sono gare (GitHub può saltare diversi lanci: se una gara comincia entro 9 ore resta acceso ad aspettarla). Se non ce ne sono finisce in un minuto; se ce ne sono,
 # resta acceso e rilegge ogni sito ogni 30-60 secondi. Pubblica ponte.json nel ramo «live».
 on:
   workflow_dispatch:
@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: write
+  actions: write        # per rilanciarsi da solo quando le gare continuano
 
 concurrency:            # mai due ponti insieme: il secondo aspetta
   group: ponte
@@ -36,3 +37,8 @@ jobs:
           fi
       - name: Leggi le gare
         run: python -u ponte.py --uscita live/ponte.json --dopo pubblica.sh
+      - name: Continua se le gare non sono finite
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: if [ -f continua ]; then gh workflow run ponte.yml --ref main -R "$GITHUB_REPOSITORY"; fi

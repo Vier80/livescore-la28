@@ -1,4 +1,4 @@
-"""Fonti ufficiali aggiunte al ponte: World Aquatics, FIH, IHF, WBSC, World Gymnastics.
+"""Fonti ufficiali aggiunte al ponte: World Aquatics, FIH, IHF, WBSC, World Gymnastics, World Lacrosse, World Athletics.
 
 Ogni fonte e' una classe con tre cose:
   calendario()      -> tornei [{sport, n, da, a, sede, noc, url, ...}] (letti una volta per lancio)
@@ -12,7 +12,7 @@ from zoneinfo import ZoneInfo
 import ponte
 from ponte import adesso, attivo, gara, lato, pulisci, scarica
 
-GIOVANI = re.compile(r"\bU-?\d\d\b|under[- ]?\d\d|junior|youth|cadet|masters|\bpara\b|wheelchair|beach|\b4x4\b|\b5s\b|indoor", re.I)
+GIOVANI = re.compile(r"\bU-?\d\d\b|under[- ]?\d\d|junior|youth|cadet|masters|\bpara\b|wheelchair|beach|\b4x4\b|\b5s\b|indoor|\bclubs?\b|champions league", re.I)
 utc = lambda s: s and re.sub(r"(\.\d+)?Z?$", "Z", s)
 oggi = lambda: adesso().date()
 
@@ -306,5 +306,188 @@ class Ginnastica:
         return [classifica(f"g{e['id']}-{link.split('=')[-1]}", sport, e["n"], chi + titolo, righe, st, self.LIVE + link, finale="Final" in titolo, g=giorno)]
 
 
+# ------------------------------------------------------------------ World Athletics: risultati ufficiali prova per prova
+class Atletica:
+    SITO = "https://www.worldathletics.org/en"
+    CATEGORIE = {4: "OW", 11: "DF", 5: "GW", 6: "GL", 1: "A"}      # Mondiali e Giochi, finali, Diamond League, maratone major, meeting Gold
+
+    def __init__(self): self.azione = None; self.chiuse = {}
+
+    def calendario(self):
+        fuori = {}
+        for k in self.CATEGORIE:
+            salto = 0
+            while salto < 300:
+                j = scarica(self.SITO + "/api/competitions", params={"toggle": "all", "today": oggi().isoformat(), "from": (oggi() - timedelta(days=5)).isoformat(), "to": f"{oggi().year + 1}-12-31", "top": 50, "skip": salto, "rankingCategoryId": k}).json()
+                for c in j.get("documents") or []:
+                    v = c.get("Venue") or {}
+                    if GIOVANI.sub("", c["Name"]) != c["Name"] and not re.search(r"indoor", c["Name"], re.I): continue
+                    fuori[c["Id"]] = {"sport": "Athletics", "n": pulisci(c["Name"]), "da": c["ISOStartDate"], "a": c["ISOEndDate"], "sede": pulisci(v.get("Name")).split(",")[-1].strip(), "noc": v.get("CountryCode") or "", "url": f"{self.SITO}/competitions/calendar-results/results/{c['Id']}", "id": c["Id"], "cat": k}
+                salto += 50
+                if salto >= (j.get("count") or 0): break
+                time.sleep(.5)
+        return list(fuori.values())
+
+    def attive(self, ev):
+        """Oggi, piu' ieri: i risultati ufficiali possono arrivare dopo."""
+        ieri = (oggi() - timedelta(days=1)).isoformat()
+        return [e for e in ev if e["da"] <= oggi().isoformat() and e["a"] >= ieri and self.chiuse.get(e["id"], 0) < 6 and (e["a"] >= oggi().isoformat() or adesso().hour < 12)]
+
+    @staticmethod
+    def oggetto(testo, chiave):
+        i = testo.find(chiave)
+        if i < 0: return None
+        i += len(chiave)
+        try: return json.JSONDecoder().raw_decode(testo, i)[0]
+        except ValueError: return None
+
+    @staticmethod
+    def flusso(html): return "".join(json.loads(x) for x in re.findall(r'self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)', html))
+
+    def giornata(self, e, n, html):
+        """La pagina da' solo il primo giorno: gli altri si chiedono come fa il menu «Day» del sito."""
+        import requests
+        if not self.azione:
+            for js in dict.fromkeys(re.findall(r'src="(/en/_next/[^"]+\.js[^"]*)"', html)):
+                r = scarica("https://www.worldathletics.org" + js); m = re.search(r'createServerReference\)?\("([0-9a-f]{20,})"[^()]*?"getCompetitionResultsView"', r.text if r is not None else "")
+                if m: self.azione = m[1]; break
+        if not self.azione: return None
+        r = requests.post(e["url"], data=json.dumps([int(e["id"]), n]), headers={**ponte.TESTATA, "next-action": self.azione, "accept": "text/x-component", "content-type": "text/plain;charset=UTF-8"}, timeout=30)
+        if r.status_code != 200 or '"groups"' not in r.text: self.azione = None; return None
+        r.encoding = "utf-8"
+        return self.oggetto(r.text, "\n1:")
+
+    def leggi(self, ev):
+        fuori = []
+        for e in ev:
+            r = scarica(e["url"])
+            if r is None: continue
+            vista = self.oggetto(self.flusso(r.text), '"initialView":') or {}
+            giorni = [d["value"] for d in vista.get("dayOptions") or []] or ["1"]
+            da = date.fromisoformat(e["da"])
+            for d in giorni:
+                g = (da + timedelta(days=int(d) - 1)).isoformat()
+                if abs((date.fromisoformat(g) - oggi()).days) > 1: continue
+                v = vista if d == str(vista.get("selectedDay") or "1") else self.giornata(e, int(d), r.text)
+                if v: fuori += self.prove(e, d, g, v)
+            time.sleep(.5)
+        return fuori
+
+    def prove(self, e, d, g, vista):
+        fuori = []
+        for gr in vista.get("groups") or []:
+            if not isinstance(gr, dict) or re.search(r"national|U20|U18|under|para|T\d\d|promo|B race|extra", gr.get("heading") or "", re.I): continue
+            for disc in gr.get("disciplines") or []:
+                for n, p in enumerate(disc.get("races") or []):
+                    righe = []
+                    for r in p.get("rows") or []:
+                        a = r.get("athlete") or {}; chi = pulisci(f"{a.get('lastName') or ''} {a.get('firstName') or ''}")
+                        if r.get("result"): righe.append([str(r.get("rank") or "").rstrip("."), chi, a.get("nationalityCode") or "", r["result"]])
+                    if not righe: continue
+                    batt = f" {p['heatNumber']}" if p.get("heatNumber") else ""
+                    fuori.append(classifica(f"x{e['id']}-{d}-{disc.get('id')}-{p.get('roundLabel')}{n}".replace(" ", ""), "Athletics", e["n"], p.get("disciplineName") or "", righe[:10], "post", e["url"], turno=pulisci((p.get("roundLabel") or "").capitalize() + batt), finale=(p.get("roundLabel") or "").upper() == "FINAL", g=g))
+        return fuori
+
+
+# ------------------------------------------------------------------ World Lacrosse: nazionali
+class Lacrosse:
+    SITO = "https://worldlacrosse.sport"
+
+    def calendario(self):
+        html, fuori = scarica(self.SITO + "/events/").text, []
+        for slug in sorted(set(re.findall(r'href="https://worldlacrosse\.sport/events/(20\d\d-[a-z0-9-]*championships?)/"', html))):
+            anno = int(slug[:4])
+            if anno < oggi().year or re.search(r"-u\d\d|division|box", slug): continue
+            time.sleep(10)                                              # la pausa chiesta dal sito (Crawl-delay)
+            r = scarica(f"{self.SITO}/events/{slug}/schedule/")
+            giorni = [g for g, _ in self.gruppi(r.text, anno)] if r is not None else []
+            if giorni: fuori.append({"sport": "Lacrosse", "n": slug.replace("-", " ").title().replace("Mens", "Men's").replace("Womens", "Women's"), "da": min(giorni), "a": max(giorni), "sede": "", "noc": "", "url": f"{self.SITO}/events/{slug}/schedule/", "anno": anno})
+        return fuori
+
+    def attive(self, ev): return [e for e in ev if attivo(e["da"], e["a"])]
+
+    @staticmethod
+    def gruppi(html, anno):
+        for b in zuppa(html).select(".date-group"):
+            t = pulisci(b.select_one(".date-header").get_text(" ")) if b.select_one(".date-header") else ""
+            try: yield datetime.strptime(f"{t.split(',')[-1].strip()} {anno}", "%B %d %Y").date().isoformat(), b
+            except ValueError: continue
+
+    def leggi(self, ev):
+        fuori = []
+        for n, e in enumerate(ev):
+            if n: time.sleep(10)
+            r = scarica(e["url"]); fuori += self.partite(e, r.text) if r is not None else []
+        return fuori
+
+    def partite(self, e, html):
+        fuori = []
+        for g, b in self.gruppi(html, e["anno"]):
+            if abs((date.fromisoformat(g) - oggi()).days) > 2: continue
+            for m in b.select(".game-row[data-game-id]"):
+                testo = lambda s: pulisci(m.select_one(s).get_text(" ")) if m.select_one(s) else ""
+                sq = [((x.select_one("img") or {}).get("alt") or pulisci(x.get_text(" ")), testo_noc(x)) for x in m.select(".team-section")]
+                if len(sq) < 2: continue
+                p = [pulisci(x.get_text()) for x in m.select(".team-score")]; cl = " ".join((m.select_one(".game-status") or {}).get("class") or [])
+                num = len(p) == 2 and all(x.isdigit() for x in p)
+                st = "post" if re.search(r"completed|final|official", cl + " " + testo(".status-text"), re.I) else "live" if re.search(r"live|progress|running", cl, re.I) or num and int(p[0]) + int(p[1]) > 0 else "pre"
+                a, b2 = (int(p[0]), int(p[1])) if num else (0, 0); s = lambda v: v if num and st != "pre" else ""
+                x = gara("l" + m["data-game-id"] + "-" + e["url"].split("/")[4], "Lacrosse", e["n"], testo(".round-info").capitalize(), lato(sq[0][0] or "Da definire", sq[0][1], s(a), st == "post" and a > b2), lato(sq[1][0] or "Da definire", sq[1][1], s(b2), st == "post" and b2 > a), st, e["url"], sede=testo(".venue-info"), g=g)
+                o = re.search(r"\d\d:\d\d", testo(".game-time"))
+                if o: x["tl"] = f"{g}T{o[0]}"
+                if st == "live" and testo(".status-text"): x["dett"] = testo(".status-text")
+                fuori.append(x)
+        return fuori
+
+
+def testo_noc(x):
+    t = pulisci(x.select_one(".team-name").get_text()) if x.select_one(".team-name") else ""
+    return t if re.fullmatch(r"[A-Z]{3}", t) else ""
+
+
+# ------------------------------------------------------------------ sport ancora senza punteggi: ogni 12 ore si riprova la fonte
+OGNI = 12 * 3600
+
+
+def prova_atletica():
+    r = scarica(Atletica.SITO + "/api/competitions", params={"toggle": "all", "today": oggi().isoformat(), "from": oggi().isoformat(), "to": f"{oggi().year + 1}-12-31", "top": 1, "skip": 0, "rankingCategoryId": 5})
+    return (True, "il sito risponde: i risultati si attivano da soli") if r is not None and "json" in r.headers.get("content-type", "") else (False, "il sito chiede ancora una verifica anti-bot")
+
+
+def prova_icf():
+    r = scarica("https://infoicf.mev.atos.net/webICF/searcherOneSport?page=ZZS100R_@@@@@@@@@@@@@@@@@@@@@ENG")
+    return (True, "il server dei risultati risponde") if r is not None and len(r.text) > 500 else (False, "il server dei risultati non risponde")
+
+
+def prova_boxe():
+    import requests
+    r = requests.get("https://bul.xboxing.world/", headers=ponte.TESTATA, timeout=20)
+    chiuso = r.status_code != 200 or re.search(r"just a moment|challenge|captcha", r.text[:4000], re.I)
+    return (False, f"il sito dei risultati non si lascia leggere (codice {r.status_code})") if chiuso else (True, "il sito dei risultati risponde: va scritto il lettore")
+
+
+def prova_3x3():
+    r = scarica("https://fiba3x3.com/robots.txt")
+    vieta = r is not None and re.search(r"(?im)^disallow:\s*/api", r.text)
+    return (False, "FIBA vieta la lettura automatica dei dati") if vieta or r is None else (True, "FIBA non vieta piu' la lettura: va scritto il lettore")
+
+
+SONDE = {"Athletics": prova_atletica, "Canoe Slalom": prova_icf, "Canoe Sprint": prova_icf, "Boxing": prova_boxe, "3x3 Basketball": prova_3x3}
+
+
+def sonda(prima):
+    """Un solo tentativo ogni 12 ore per ogni sport; l'esito resta in ponte.json e si legge nella pagina."""
+    fuori, fatte = {}, {}
+    for sport, f in SONDE.items():
+        v = prima.get(sport)
+        if v and time.time() - datetime.fromisoformat(v["t"]).timestamp() < OGNI: fuori[sport] = v; continue
+        if f not in fatte:
+            try: fatte[f] = f()
+            except Exception as e: fatte[f] = (False, f"il sito non risponde ({type(e).__name__})")
+        ok, nota = fatte[f]
+        fuori[sport] = {"t": datetime.now(timezone.utc).isoformat(timespec="seconds"), "ok": ok, "nota": nota}; print(f"Tentativo {sport}: {nota}")
+    return fuori
+
+
 # nome -> (lettore, ogni quanti secondi si rilegge)
-FONTI = {"Sport acquatici": (Acqua, 30), "Hockey": (Hockey, 30), "Pallamano": (Pallamano, 30), "Softball e baseball": (Diamante, 45), "Ginnastica": (Ginnastica, 60)}
+FONTI = {"Sport acquatici": (Acqua, 30), "Hockey": (Hockey, 30), "Pallamano": (Pallamano, 30), "Softball e baseball": (Diamante, 45), "Ginnastica": (Ginnastica, 60), "Lacrosse": (Lacrosse, 60), "Atletica": (Atletica, 150)}
