@@ -177,6 +177,7 @@ GIOVANI_UWW = re.compile(r"\bU-?\d\d\b|cadet|junior", re.I)
 
 def nome_uww(t):
     """«U17, U20, Senior African Championships» -> «Wrestling African Championships»; None se non e' un torneo senior."""
+    if re.fullmatch(r"U-?23 World Championships", pulisci(t), re.I): return "Wrestling U23 World Championships"      # l'unico torneo giovanile seguito
     if re.search(r"postponed|cancel|beach|masters|veteran", t, re.I) or GIOVANI_UWW.search(t) and not re.search("senior", t, re.I): return None
     t = re.sub(r"^.*?\bSenior\s+", "", pulisci(t.replace("\\u0026", "&")), flags=re.I)
     t = re.sub(r"^(\d)(st|nd|rd|th) Ranking Series", r"UWW Ranking Series \1", t)
@@ -188,7 +189,7 @@ def calendario_uww(html=None):
     fuori = {}
     for t, slug, da, a, eta, sport in EVENTO.findall(testo):
         nome = nome_uww(t)
-        if nome and '"senior"' in eta and re.search(r'"(fs|gr|ww)"', sport): fuori[slug] = {"slug": slug, "nome": nome, "da": da, "a": a}
+        if nome and ('"senior"' in eta or "U23 World" in nome) and re.search(r'"(fs|gr|ww)"', sport): fuori[slug] = {"slug": slug, "nome": nome, "da": da, "a": a}
     for p in re.sub(r'\\+"', '"', testo).split('"@type":"SportsEvent"')[1:]:      # i prossimi eventi, dai dati strutturati della pagina
         p = p.split('"@type":"SportsEvent"')[0]
         v = [re.search(x, p) for x in (r'/events/([^"/]+)"', r'"name":"([^"]+)"', r'"startDate":"(\d{4}-\d\d-\d\d)', r'"endDate":"(\d{4}-\d\d-\d\d)')]
@@ -212,7 +213,7 @@ def incontro_uww(ev, f):
         n = ((e or {}).get("athlete") or {}).get("name") or {}
         return pulisci(f"{n.get('lastname', '')} {n.get('firstname', '')}"), (((e or {}).get("team") or {}).get("country") or {}).get("ioc_code") or ((e or {}).get("team") or {}).get("code") or ""
     peso = ((f.get("sub_event") or {}).get("weight_category")) or {}
-    if GIOVANI_UWW.search(json.dumps(f.get("sub_event") or {})): return None      # tornei con piu' fasce d'eta': solo i senior
+    if "U23" not in ev["nome"] and GIOVANI_UWW.search(json.dumps(f.get("sub_event") or {})): return None      # tornei con piu' fasce d'eta': solo i senior
     if not peso.get("is_olympic") or peso.get("sport") not in STILI: return None
     (n1, c1), (n2, c2) = chi(f.get("entry1")), chi(f.get("entry2"))
     if not n1 or not n2: return None
@@ -332,11 +333,18 @@ def presto(e, ore=9):
 
 def main():
     import altre
-    ap = argparse.ArgumentParser(); ap.add_argument("--uscita", default="ponte.json"); ap.add_argument("--dopo"); ap.add_argument("--una", action="store_true")
+    ap = argparse.ArgumentParser(); ap.add_argument("--uscita", default="ponte.json"); ap.add_argument("--dopo"); ap.add_argument("--una", action="store_true"); ap.add_argument("--prova")
     arg = ap.parse_args(); file, inizio = Path(arg.uscita), time.time()
     try: dati = json.loads(file.read_text("utf-8"))
     except (OSError, ValueError): dati = {"gare": [], "eventi": []}
     lotta = Lotta()
+    if arg.prova:      # controllo del lettore della lotta su tornei gia' disputati: legge due volte e non pubblica niente
+        for slug in arg.prova.split():
+            ev = [{"slug": slug, "nome": "Wrestling U23 World Championships" if slug.startswith("u23") else slug, "da": "2026-01-01", "a": "2026-12-31"}]
+            for giro in (1, 2):
+                t0 = time.time(); x = lotta.leggi(ev); print(f"{slug} giro {giro}: {len(x)} incontri, stati {({s: sum(g['stato'] == s for g in x) for s in ('pre', 'live', 'post')})}, {time.time() - t0:.0f}s")
+            for g in x[:4]: print("   ", g["turno"], "|", g["a"]["n"], g["a"]["noc"], g["a"]["s"], "-", g["b"]["s"], g["b"]["n"], g["b"]["noc"], g.get("nota"), g.get("g"))
+        lotta.browser.close(); lotta.pw.stop(); return
     fonti = {"Scherma": (Semplice(calendario_fie, leggi_scherma, eventi_fie), 45), "Taekwondo": (Semplice(calendario_wt, leggi_taekwondo, eventi_semplici("Taekwondo", WT + "/competitions/{}/results")), 40),
              "Lotta": (Semplice(calendario_uww, lotta.leggi, eventi_semplici("Wrestling", UWW + "/events/{}")), 45), **{k: (c(), s) for k, (c, s) in altre.FONTI.items()}}
     errori, continua = {}, file.parent.parent / "continua"

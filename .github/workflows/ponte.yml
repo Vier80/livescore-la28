@@ -4,6 +4,10 @@ name: Ponte live
 # resta acceso e rilegge ogni sito ogni 30-60 secondi. Pubblica ponte.json nel ramo «live».
 on:
   workflow_dispatch:
+    inputs:
+      prova:
+        description: "Prova del lettore della lotta: uno o più tornei UWW già disputati"
+        default: ""
   schedule:
     - cron: "11,41 * * * *"
 
@@ -36,7 +40,9 @@ jobs:
             git worktree add -q --detach live && cd live && git checkout -q --orphan live && git rm -rfq .
           fi
       - name: Leggi le gare
-        run: python -u ponte.py --uscita live/ponte.json --dopo pubblica.sh
+        env:
+          PROVA: ${{ inputs.prova }}
+        run: python -u ponte.py --uscita live/ponte.json --dopo pubblica.sh ${PROVA:+--prova "$PROVA"}
       - name: Continua se le gare non sono finite
         if: always()
         env:
