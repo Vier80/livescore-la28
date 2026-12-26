@@ -217,6 +217,7 @@ const dist = (a, b) => Math.abs(Date.parse(a) - Date.parse(b)) / 864e5;
 function stessoEvento(a, b) {
   if (a.sport !== b.sport || dist(a.da, b.da) > 2 || dist(a.a, b.a) > 3) return false;
   const g = genere(a.n), h = genere(b.n); if (g && h && g !== h) return false;
+  const nudo = n => n.replace(/ · (PGA|LPGA|DP World) Tour$/, '').toLowerCase(); if (nudo(a.n) === nudo(b.n)) return true;
   const q = parole(b.n + ' ' + b.sede); if ([...parole(a.n + ' ' + a.sede)].some(p => q.has(p))) return true;
   return /world/i.test(a.n) && /world/i.test(b.n) && /champ/i.test(a.n) && /champ/i.test(b.n);
 }
