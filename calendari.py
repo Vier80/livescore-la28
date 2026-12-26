@@ -119,6 +119,30 @@ def skateboard():
     return fuori
 
 
+def taekwondo():
+    """GMS, il sistema ufficiale delle iscrizioni di World Taekwondo: grand prix, mondiali e tornei open, solo combattimento senior."""
+    BASE = "https://worldtkd.simplycompete.com"; righe = []
+
+    def elenco(x):
+        if isinstance(x, list): return x if x and isinstance(x[0], dict) and "startDate" in x[0] else None
+        if isinstance(x, dict): return next((l for v in x.values() if (l := elenco(v))), None)
+    for p in range(1, 30):
+        l = elenco(json_di(BASE + "/events/eventList", da="true", eventType="All", invitationStatus="all", isArchived="false", itemsPerPage=12, pageNumber=p)) or []
+        righe += l
+        if len(l) < 12: break
+        time.sleep(1)
+    g = lambda s: datetime.strptime(s, "%m/%d/%Y").date().isoformat(); fuori = []
+    TORNEO = "11e6eef3-fd40-4500-92b4-12f817a4f090"      # le altre voci sono corsi per arbitri
+    forme = {(re.sub(r" (Para Poomsae).*", "", e["name"]), e["startDate"]) for e in righe if "Para Poomsae" in e["name"]}      # tornei di forme senza scriverlo nel nome
+    for e in righe:
+        n = pulisci(e["name"])
+        if e.get("eventType") != TORNEO or (e["name"], e["startDate"]) in forme: continue
+        if re.search(r"postponed|cancel|poomsae|\bpara\b|parapan|youth|cadet|junior|under 21|\bclub\b|virtual|beach", n, re.I): continue
+        n = re.sub(r"^\((Kyorugi|Seniors)\)\s*", "", n); sede = pulisci(e.get("location"))
+        fuori.append(["Taekwondo", n if "taekwondo" in n.lower() else n + " (taekwondo)", g(e["startDate"]), g(e["endDate"]), "" if sede == "TBC" else re.sub(r"^City TB[CD], ", "", sede), "", f"{BASE}/eventDetails/{e['id']}/1"])
+    return fuori
+
+
 def raggruppa(partite, vuoto=5):
     """Le partite di un torneo diventano finestre: «Nations League, 24-30 marzo»."""
     fuori = []
@@ -160,7 +184,7 @@ def cricket(giorni=200):
     return raggruppa(partite, 12)
 
 
-FONTI = {"FIBA": fiba, "ISSF": issf, "UIPM": uipm, "Equitazione (Longines Timing)": equitazione, "World Sailing": vela, "World Climbing": arrampicata, "World Triathlon": triathlon, "World Skate": skateboard, "Calcio nazionali (ESPN)": calcio, "Cricket internazionale (ESPN)": cricket}
+FONTI = {"FIBA": fiba, "ISSF": issf, "UIPM": uipm, "Equitazione (Longines Timing)": equitazione, "World Sailing": vela, "World Climbing": arrampicata, "World Triathlon": triathlon, "World Skate": skateboard, "World Taekwondo": taekwondo, "Calcio nazionali (ESPN)": calcio, "Cricket internazionale (ESPN)": cricket}
 
 
 def main():

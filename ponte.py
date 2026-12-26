@@ -132,7 +132,7 @@ def calendario_wt():
         d = date_wt(celle[0].get_text(" ")) if celle else None
         slug = next((m[1] for a in riga.find_all("a", href=True) if (m := re.search(r"/competitions/([^/]+)/(?:results|live)$", a["href"]))), None)
         nome = pulisci(img.get("alt")) if img and img.get("alt") else pulisci(celle[2].get_text(" ")) if len(celle) > 2 else ""
-        if d and slug and nome and not re.search(r"under|u-?2?1\b|junior|cadet|para|poomsae|kids", nome, re.I): fuori.append({"slug": slug, "nome": nome, "da": d[0], "a": d[1]})
+        if d and slug and nome and not re.search(r"under|u-?2?1\b|junior|cadet|para|poomsae|kids|club|youth|virtual|beach", nome, re.I): fuori.append({"slug": slug, "nome": nome, "da": d[0], "a": d[1]})
     return fuori
 
 

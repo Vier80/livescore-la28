@@ -211,7 +211,7 @@ function battito() {
 const gareDi = d => Object.values(giornate[iso(d)] || {}).flatMap(x => x.gare || []);
 
 /* ---------------- dati: calendario ---------------- */
-const parole = s => new Set(senza(s).split(/[^a-z0-9]+/).filter(p => p.length > 3 && !/^(20\d\d|world|championships?|event|mens?|womens?|senior)$/.test(p)));
+const parole = s => new Set(senza(s).split(/[^a-z0-9]+/).filter(p => p.length > 3 && !/^(20\d\d|world|championships?|champs|event|mens?|womens?|senior|open|tour|series|stage|grand|prix|league|international|national|tournament|competition|trophy|round|week|final|finals|qualifiers?|qualifying|qualification|olympics?|republic|city|games|challenge|circuit|classic|continental|elite|amichevoli|nazionali|femminili|qualificazioni|taekwondo|wrestling|triathlon|boxing|judo|archery|shooting|sailing|fencing|rowing|coastal|canoe|slalom|sprint|cycling|road|track|mountain|bike|racing|freestyle|athletics|marathon|badminton|table|tennis|squash|golf|hockey|handball|rugby|sevens|volleyball|beach|basketball|cricket|football|flag|lacrosse|baseball|softball|swimming|diving|water|polo|artistic|gymnastics|rhythmic|trampoline|surfing|surf|skateboarding|climbing|weightlifting|equestrian|jumping|longines|pentathlon|modern)$/.test(p)));
 const genere = s => /women|femm|donne/i.test(s) ? 'W' : /\bmen/i.test(s) ? 'M' : '';
 const dist = (a, b) => Math.abs(Date.parse(a) - Date.parse(b)) / 864e5;
 function stessoEvento(a, b) {
@@ -221,18 +221,20 @@ function stessoEvento(a, b) {
   const q = parole(b.n + ' ' + b.sede); if ([...parole(a.n + ' ' + a.sede)].some(p => q.has(p))) return true;
   return /world/i.test(a.n) && /world/i.test(b.n) && /champ/i.test(a.n) && /champ/i.test(b.n);
 }
-function aggiungi(lista) {
+// Due voci della stessa fonte sono due eventi diversi, salvo copie identiche; solo tra fonti diverse si cercano i doppioni.
+function aggiungi(lista, fonte = '') {
   for (const e of lista) {
     if (!e.da || !e.a) { daDefinire.push(e); continue; }
-    const v = calendario.find(x => stessoEvento(x, e));
+    e.fonte = e.f || fonte;
+    const v = calendario.find(x => x.fonte === e.fonte ? x.sport === e.sport && x.n === e.n && x.da === e.da && x.sede === (e.sede || '') : stessoEvento(x, e));
     if (v) { v.q ||= e.q; v.posti ||= e.posti; v.url ||= e.url; v.sede ||= e.sede; v.noc ||= e.noc; } else calendario.push(e);
   }
   calendario.sort((a, b) => a.da.localeCompare(b.da) || a.a.localeCompare(b.a));
 }
 async function caricaCalendario() {
   const [c, m, f] = await Promise.allSettled([J('calendario.json'), J('maggiori.json'), J('federazioni.json')]);
-  if (c.value) aggiungi(c.value.eventi.filter(e => e.sport !== 'Tennis').map(e => ({sport: SPORT.find(s => s.alt === e.sport)?.n || e.sport, n: e.evento, da: e.inizio, a: e.fine || e.inizio, quando: e.anno + ', data da definire', sede: e.sede || '', noc: e.paese || '', q: true, posti: e.quota || 0, url: e.fonte_date || e.tracker || e.discussione || ''})));
-  if (m.value) aggiungi(m.value.eventi.map(([sport, n, da, a, sede, noc, quando, q, url]) => ({sport, n, da, a, sede, noc, quando, q: !!q, url})));
+  if (c.value) aggiungi(c.value.eventi.filter(e => e.sport !== 'Tennis').map(e => ({sport: SPORT.find(s => s.alt === e.sport)?.n || e.sport, n: e.evento, da: e.inizio, a: e.fine || e.inizio, quando: e.anno + ', data da definire', sede: e.sede || '', noc: e.paese || '', q: true, posti: e.quota || 0, url: e.fonte_date || e.tracker || e.discussione || ''})), 'qualificazioni');
+  if (m.value) aggiungi(m.value.eventi.map(([sport, n, da, a, sede, noc, quando, q, url]) => ({sport, n, da, a, sede, noc, quando, q: !!q, url})), 'grandi eventi');
   if (f.value) {
     aggiungi(f.value.eventi.map(e => ({...e})));
     for (const [k, v] of Object.entries(f.value.fonti)) salute[`Calendario: ${k}`] = {ok: !v.errore, t: Date.parse(v.t), n: v.n, e: v.errore};
@@ -245,7 +247,7 @@ async function caricaCalendario() {
     const chiave = 'naz-' + k + a, v = leggi(chiave, null); let l = v && !k.includes('ponte') && Date.now() - v.t < 108e5 ? v.l : null, nome = `Calendario ${a}: ${k}`;
     if (!l) try { l = await FONTI.anni[k](String(a)); salva(chiave, {t: Date.now(), l}); } catch (e) { l = v?.l || []; salute[nome] = {ok: false, t: Date.now(), e: e.message}; }
     salute[nome] ||= {ok: true, t: Date.now(), n: l.length};
-    aggiungi(l.map(e => ({...e})));
+    aggiungi(l.map(e => ({...e})), k);
   })));
   disegna();
 }
