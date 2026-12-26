@@ -32,6 +32,11 @@
 "t": "2026-12-26T19:23:45Z",
 "n": 2
 },
+"World Taekwondo": {
+"n": 0,
+"t": "2026-01-01T00:00:00Z",
+"errore": "HTTPError: 403 Client Error: Forbidden for url: https://worldtkd.simplycompete.com/events/eventList?da=true&eventType=All&invitatio"
+},
 "Calcio nazionali (ESPN)": {
 "t": "2026-12-26T19:24:36Z",
 "n": 21
