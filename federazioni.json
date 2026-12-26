@@ -1,1 +1,1698 @@
-{"fonti":{},"eventi":[]}
+{
+"fonti": {
+"FIBA": {
+"t": "2026-12-26T19:21:21Z",
+"n": 16
+},
+"ISSF": {
+"t": "2026-12-26T19:21:21Z",
+"n": 3
+},
+"UIPM": {
+"t": "2026-12-26T19:21:23Z",
+"n": 6
+},
+"Equitazione (Longines Timing)": {
+"t": "2026-12-26T19:21:23Z",
+"n": 12
+},
+"World Sailing": {
+"t": "2026-12-26T19:21:26Z",
+"n": 10
+},
+"World Climbing": {
+"n": 0,
+"t": "2026-01-01T00:00:00Z",
+"errore": "HTTPError: 400 Client Error: Bad Request for url: https://ifsc.results.info/"
+},
+"World Triathlon": {
+"t": "2026-12-26T19:23:44Z",
+"n": 95
+},
+"World Skate": {
+"t": "2026-12-26T19:23:45Z",
+"n": 2
+},
+"Calcio nazionali (ESPN)": {
+"t": "2026-12-26T19:24:36Z",
+"n": 21
+},
+"Cricket internazionale (ESPN)": {
+"n": 0,
+"t": "2026-01-01T00:00:00Z",
+"errore": "HTTPError: 502 Server Error: Bad Gateway for url: https://site.web.api.espn.com/apis/v2/scoreboard/header?sport=cricket&dates=20270"
+}
+},
+"eventi": [
+{
+"sport": "Basketball",
+"n": "FIBA Women's EuroBasket 2027 Qualifiers",
+"da": "2025-11-09",
+"a": "2027-02-17",
+"sede": "",
+"noc": "",
+"url": "https://www.fiba.basketball/en/events/fiba-womens-eurobasket-2027-qualifiers",
+"f": "FIBA"
+},
+{
+"sport": "Basketball",
+"n": "FIBA Basketball World Cup 2027 African Qualifiers",
+"da": "2025-11-24",
+"a": "2027-03-02",
+"sede": "",
+"noc": "",
+"url": "https://www.fiba.basketball/en/events/fiba-basketball-world-cup-2027-african-qualifiers",
+"f": "FIBA"
+},
+{
+"sport": "Basketball",
+"n": "FIBA Basketball World Cup 2027 Americas Qualifiers",
+"da": "2025-11-24",
+"a": "2027-03-02",
+"sede": "",
+"noc": "",
+"url": "https://www.fiba.basketball/en/events/fiba-basketball-world-cup-2027-americas-qualifiers",
+"f": "FIBA"
+},
+{
+"sport": "Basketball",
+"n": "FIBA Basketball World Cup 2027 Asian Qualifiers",
+"da": "2025-11-24",
+"a": "2027-03-02",
+"sede": "",
+"noc": "",
+"url": "https://www.fiba.basketball/en/events/fiba-basketball-world-cup-2027-asian-qualifiers",
+"f": "FIBA"
+},
+{
+"sport": "Basketball",
+"n": "FIBA Basketball World Cup 2027 European Qualifiers",
+"da": "2025-11-24",
+"a": "2027-03-02",
+"sede": "",
+"noc": "",
+"url": "https://www.fiba.basketball/en/events/fiba-basketball-world-cup-2027-european-qualifiers",
+"f": "FIBA"
+},
+{
+"sport": "Basketball",
+"n": "FIBA EuroBasket 2029 Pre-Qualifiers",
+"da": "2025-11-24",
+"a": "2027-08-21",
+"sede": "",
+"noc": "",
+"url": "https://www.fiba.basketball/en/events/fiba-eurobasket-2029-pre-qualifiers",
+"f": "FIBA"
+},
+{
+"sport": "Basketball",
+"n": "FIBA Asia Cup 2029 Pre-Qualifiers",
+"da": "2026-08-24",
+"a": "2026-12-01",
+"sede": "",
+"noc": "",
+"url": "https://www.fiba.basketball/en/events/fiba-asia-cup-2029-pre-qualifiers",
+"f": "FIBA"
+},
+{
+"sport": "Basketball",
+"n": "FIBA AfroCan 2027 Qualifiers",
+"da": "2026-09-01",
+"a": "2027-05-31",
+"sede": "",
+"noc": "",
+"url": "https://www.fiba.basketball/en/events/fiba-afrocan-2027-qualifiers",
+"f": "FIBA"
+},
+{
+"sport": "Basketball",
+"n": "FIBA Women's AfroBasket 2027 Qualifiers",
+"da": "2026-09-01",
+"a": "2027-05-31",
+"sede": "",
+"noc": "",
+"url": "https://www.fiba.basketball/en/events/fiba-womens-afrobasket-qualifiers-2027",
+"f": "FIBA"
+},
+{
+"sport": "Basketball",
+"n": "FIBA Women's EuroBasket 2029 Pre-Qualifiers",
+"da": "2026-11-08",
+"a": "2027-06-13",
+"sede": "",
+"noc": "",
+"url": "https://www.fiba.basketball/en/events/fiba-womens-eurobasket-2029-pre-qualifiers",
+"f": "FIBA"
+},
+{
+"sport": "Basketball",
+"n": "FIBA AmeriCup 2029 Pre-Qualifiers",
+"da": "2026-11-26",
+"a": "2026-11-29",
+"sede": "",
+"noc": "",
+"url": "https://www.fiba.basketball/en/events/fiba-americup-2029-pre-qualifiers",
+"f": "FIBA"
+},
+{
+"sport": "Equestrian",
+"n": "Mutua Madrid Horse Week · LONGINES FEI WORLD CUP™",
+"da": "2026-11-26",
+"a": "2026-11-29",
+"sede": "Madrid",
+"noc": "ESP",
+"url": "http://results.hippodata.de/2026/2724/html/en/longinestiming/index.html?v=1798312883&lang=auto&tz=Europe%2FRome",
+"f": "Equitazione (Longines Timing)"
+},
+{
+"sport": "Equestrian",
+"n": "Longines FEI Jumping World Cup™ China League Final · LONGINES FEI WORLD CUP™",
+"da": "2026-11-27",
+"a": "2026-11-29",
+"sede": "Chengdu",
+"noc": "CHN",
+"url": "http://results.hippodata.de/2026/2709/html/en/longinestiming/index.html?v=1798312883&lang=auto&tz=Europe%2FRome",
+"f": "Equitazione (Longines Timing)"
+},
+{
+"sport": "3x3 Basketball",
+"n": "FIBA 3x3 Africa Cup 2026",
+"da": "2026-12-03",
+"a": "2026-12-06",
+"sede": "",
+"noc": "",
+"url": "https://www.fiba.basketball/en/events/fiba-3x3-africa-cup-2026-bc3a3353-721a-464d-a964-6c0ed9d77950",
+"f": "FIBA"
+},
+{
+"sport": "Equestrian",
+"n": "Casas Novas - Winter Edition · LONGINES FEI WORLD CUP™",
+"da": "2026-12-04",
+"a": "2026-12-06",
+"sede": "A Coruña",
+"noc": "ESP",
+"url": "http://results.hippodata.de/2026/2725/html/en/longinestiming/index.html?v=1798312883&lang=auto&tz=Europe%2FRome",
+"f": "Equitazione (Longines Timing)"
+},
+{
+"sport": "Equestrian",
+"n": "London International Horse Show · LONGINES FEI WORLD CUP™",
+"da": "2026-12-15",
+"a": "2026-12-21",
+"sede": "London",
+"noc": "GBR",
+"url": "http://results.hippodata.de/2026/2728/html/en/longinestiming/index.html?v=1798312883&lang=auto&tz=Europe%2FRome",
+"f": "Equitazione (Longines Timing)"
+},
+{
+"sport": "Equestrian",
+"n": "Al Forsan CSI4*",
+"da": "2026-12-16",
+"a": "2026-12-20",
+"sede": "Abu Dhabi",
+"noc": "UAE",
+"url": "http://results.hippodata.de/2026/2749/html/en/longinestiming/index.html?v=1798312883&lang=auto&tz=Europe%2FRome",
+"f": "Equitazione (Longines Timing)"
+},
+{
+"sport": "Equestrian",
+"n": "Jumping Mechelen · LONGINES FEI WORLD CUP™",
+"da": "2026-12-26",
+"a": "2026-12-30",
+"sede": "Mechelen",
+"noc": "BEL",
+"url": "http://results.hippodata.de/2026/2729/html/en/longinestiming/index.html?v=1798312883&lang=auto&tz=Europe%2FRome",
+"f": "Equitazione (Longines Timing)"
+},
+{
+"sport": "Football",
+"n": "Amichevoli nazionali",
+"da": "2026-12-27",
+"a": "2026-12-27",
+"sede": "",
+"noc": "",
+"url": "https://www.espn.com/soccer/schedule",
+"f": "Calcio nazionali (ESPN)"
+},
+{
+"sport": "Football",
+"n": "Amichevoli nazionali",
+"da": "2027-01-02",
+"a": "2027-01-02",
+"sede": "",
+"noc": "",
+"url": "https://www.espn.com/soccer/schedule",
+"f": "Calcio nazionali (ESPN)"
+},
+{
+"sport": "Football",
+"n": "AFC Asian Cup",
+"da": "2027-01-07",
+"a": "2027-01-28",
+"sede": "",
+"noc": "",
+"url": "https://www.espn.com/soccer/schedule",
+"f": "Calcio nazionali (ESPN)"
+},
+{
+"sport": "Equestrian",
+"n": "Abu Dhabi CSI5*-W",
+"da": "2027-01-07",
+"a": "2027-01-10",
+"sede": "Abu Dhabi",
+"noc": "UAE",
+"url": "http://results.hippodata.de/2027/2754/html/en/longinestiming/index.html?v=1798312883&lang=auto&tz=Europe%2FRome",
+"f": "Equitazione (Longines Timing)"
+},
+{
+"sport": "Equestrian",
+"n": "Longines CHI Classics Basel · LONGINES FEI WORLD CUP™",
+"da": "2027-01-07",
+"a": "2027-01-10",
+"sede": "Basel",
+"noc": "SUI",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
+},
+{
+"sport": "Football",
+"n": "Amichevoli nazionali",
+"da": "2027-01-09",
+"a": "2027-01-10",
+"sede": "",
+"noc": "",
+"url": "https://www.espn.com/soccer/schedule",
+"f": "Calcio nazionali (ESPN)"
+},
+{
+"sport": "Football",
+"n": "Amichevoli nazionali femminili",
+"da": "2027-01-13",
+"a": "2027-01-13",
+"sede": "",
+"noc": "",
+"url": "https://www.espn.com/soccer/schedule",
+"f": "Calcio nazionali (ESPN)"
+},
+{
+"sport": "Shooting",
+"n": "ISSF Grand Prix 10m",
+"da": "2027-01-13",
+"a": "2027-01-18",
+"sede": "Ruse",
+"noc": "",
+"url": "https://www.issf-sports.org/competitions/3462",
+"f": "ISSF"
+},
+{
+"sport": "Equestrian",
+"n": "Partner Pferd Leipzig · LONGINES FEI WORLD CUP™",
+"da": "2027-01-13",
+"a": "2027-01-17",
+"sede": "Leipzig",
+"noc": "GER",
+"url": "http://results.hippodata.de/2027/2748/html/en/longinestiming/index.html?v=1798312883&lang=auto&tz=Europe%2FRome",
+"f": "Equitazione (Longines Timing)"
+},
+{
+"sport": "Equestrian",
+"n": "UAE President’s Cup",
+"da": "2027-01-13",
+"a": "2027-01-17",
+"sede": "Abu Dhabi",
+"noc": "UAE",
+"url": "http://results.hippodata.de/2027/2755/html/en/longinestiming/index.html?v=1798312883&lang=auto&tz=Europe%2FRome",
+"f": "Equitazione (Longines Timing)"
+},
+{
+"sport": "Sailing",
+"n": "World Sailing Championships - Fortaleza (Formula Kite, ILCA 6, ILCA 7, IQFOiL)",
+"da": "2027-01-15",
+"a": "2027-01-23",
+"sede": "Fortaleza",
+"noc": "",
+"url": "fortaleza2027.sailing.org",
+"f": "World Sailing"
+},
+{
+"sport": "Sailing",
+"n": "Lanzarote International Regatta (470, 49er, 49erFX, ILCA 6, ILCA 7, Nacra 17)",
+"da": "2027-01-23",
+"a": "2027-01-31",
+"sede": "Marina Rubicon",
+"noc": "",
+"url": "https://www.marinarubiconsailingcenter.com/lanzarote_international_regatta",
+"f": "World Sailing"
+},
+{
+"sport": "Equestrian",
+"n": "Longines Hong Kong International Horse Show",
+"da": "2027-01-28",
+"a": "2027-01-31",
+"sede": "Hong Kong",
+"noc": "HKG",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
+},
+{
+"sport": "Football",
+"n": "Amichevoli nazionali",
+"da": "2027-01-29",
+"a": "2027-01-31",
+"sede": "",
+"noc": "",
+"url": "https://www.espn.com/soccer/schedule",
+"f": "Calcio nazionali (ESPN)"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Asia Triathlon Cup Putrajaya",
+"da": "2027-01-30",
+"a": "2027-01-30",
+"sede": "Putrajaya",
+"noc": "MAS",
+"url": "https://triathlon.org/events/2027-asia-triathlon-cup-putrajaya",
+"f": "World Triathlon"
+},
+{
+"sport": "Equestrian",
+"n": "Jumping International de Bordeaux · LONGINES FEI WORLD CUP™",
+"da": "2027-02-04",
+"a": "2027-02-07",
+"sede": "Bordeaux",
+"noc": "FRA",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
+},
+{
+"sport": "Football",
+"n": "Women's World Cup Playoff",
+"da": "2027-02-26",
+"a": "2027-02-26",
+"sede": "",
+"noc": "",
+"url": "https://www.espn.com/soccer/schedule",
+"f": "Calcio nazionali (ESPN)"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Americas Triathlon Cup Falcon",
+"da": "2027-02-28",
+"a": "2027-02-28",
+"sede": "Falcon",
+"noc": "VEN",
+"url": "https://triathlon.org/events/2027-americas-triathlon-cup-falcon",
+"f": "World Triathlon"
+},
+{
+"sport": "Football",
+"n": "UEFA Women's Nations League",
+"da": "2027-03-02",
+"a": "2027-03-06",
+"sede": "",
+"noc": "",
+"url": "https://www.espn.com/soccer/schedule",
+"f": "Calcio nazionali (ESPN)"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Americas Triathlon Cup La Paz",
+"da": "2027-03-06",
+"a": "2027-03-06",
+"sede": "La Paz",
+"noc": "MEX",
+"url": "https://triathlon.org/events/2027-americas-triathlon-cup-la-paz",
+"f": "World Triathlon"
+},
+{
+"sport": "Shooting",
+"n": "European Championship 10m",
+"da": "2027-03-06",
+"a": "2027-03-13",
+"sede": "Granada",
+"noc": "",
+"url": "https://www.issf-sports.org/competitions/3535",
+"f": "ISSF"
+},
+{
+"sport": "Shooting",
+"n": "ISSF World Cup Shotgun",
+"da": "2027-03-11",
+"a": "2027-03-20",
+"sede": "Acapulco",
+"noc": "",
+"url": "https://www.issf-sports.org/competitions/3463",
+"f": "ISSF"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Africa Triathlon Cup Troutbeck",
+"da": "2027-03-13",
+"a": "2027-03-13",
+"sede": "Troutbeck",
+"noc": "ZIM",
+"url": "https://triathlon.org/events/2027-africa-triathlon-cup-troutbeck",
+"f": "World Triathlon"
+},
+{
+"sport": "Modern Pentathlon",
+"n": "UIPM 2027 Pentathlon World Cup",
+"da": "2027-03-17",
+"a": "2027-03-21",
+"sede": "",
+"noc": "",
+"url": "https://www.uipmworld.org/event/uipm-2027-pentathlon-world-cup",
+"f": "UIPM"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Oceania Triathlon SuperSprint Championships and Cup Runaway Bay",
+"da": "2027-03-19",
+"a": "2027-03-20",
+"sede": "Runaway Bay",
+"noc": "AUS",
+"url": "https://triathlon.org/events/2027-oceania-triathlon-super-sprint-championships-and-cup-runaway-bay",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 South American Beach Games Iquique",
+"da": "2027-03-19",
+"a": "2027-03-21",
+"sede": "Iquique",
+"noc": "CHI",
+"url": "https://triathlon.org/events/2027-south-american-beach-games-iquique",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Africa Triathlon Premium Cup Swakopmund",
+"da": "2027-03-20",
+"a": "2027-03-20",
+"sede": "Swakopmund",
+"noc": "NAM",
+"url": "https://triathlon.org/events/2027-africa-triathlon-premium-cup-swakopmund",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Asia Triathlon Cup and South Asian Championships Pokhara",
+"da": "2027-03-20",
+"a": "2027-03-20",
+"sede": "Pokhara",
+"noc": "NEP",
+"url": "https://triathlon.org/events/2027-asia-triathlon-cup-and-south-asian-championships-pokhara",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 T100 Gold Coast Championship",
+"da": "2027-03-20",
+"a": "2027-03-21",
+"sede": "Gold Coast",
+"noc": "AUS",
+"url": "https://triathlon.org/events/2027-t100-gold-coast-world-championship",
+"f": "World Triathlon"
+},
+{
+"sport": "Football",
+"n": "Qualificazioni Coppa d'Africa",
+"da": "2027-03-24",
+"a": "2027-03-28",
+"sede": "",
+"noc": "",
+"url": "https://www.espn.com/soccer/schedule",
+"f": "Calcio nazionali (ESPN)"
+},
+{
+"sport": "Football",
+"n": "Amichevoli nazionali",
+"da": "2027-03-25",
+"a": "2027-03-30",
+"sede": "",
+"noc": "",
+"url": "https://www.espn.com/soccer/schedule",
+"f": "Calcio nazionali (ESPN)"
+},
+{
+"sport": "Football",
+"n": "Concacaf Nations League",
+"da": "2027-03-25",
+"a": "2027-03-29",
+"sede": "",
+"noc": "",
+"url": "https://www.espn.com/soccer/schedule",
+"f": "Calcio nazionali (ESPN)"
+},
+{
+"sport": "Football",
+"n": "UEFA Nations League",
+"da": "2027-03-25",
+"a": "2027-03-30",
+"sede": "",
+"noc": "",
+"url": "https://www.espn.com/soccer/schedule",
+"f": "Calcio nazionali (ESPN)"
+},
+{
+"sport": "Football",
+"n": "Qualificazioni EURO",
+"da": "2027-03-26",
+"a": "2027-03-29",
+"sede": "",
+"noc": "",
+"url": "https://www.espn.com/soccer/schedule",
+"f": "Calcio nazionali (ESPN)"
+},
+{
+"sport": "Sailing",
+"n": "Trofeo S.A.R Princesa Sofia (470, 49er, 49erFX, Formula Kite, ILCA 6, ILCA 7, IQFOiL, Nacra 17)",
+"da": "2027-03-26",
+"a": "2027-04-03",
+"sede": "Palma de Mallorca",
+"noc": "",
+"url": "https://www.sailing.org/events/",
+"f": "World Sailing"
+},
+{
+"sport": "Triathlon",
+"n": "2027 T50 Abu Dhabi Championship",
+"da": "2027-03-27",
+"a": "2027-03-28",
+"sede": "Abu Dhabi",
+"noc": "UAE",
+"url": "https://triathlon.org/events/2027-t50-abu-dhabi-world-championship",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Americas Triathlon Cup Gulfport",
+"da": "2027-04-02",
+"a": "2027-04-02",
+"sede": "Gulfport",
+"noc": "USA",
+"url": "https://triathlon.org/events/2027-americas-triathlon-cup-gulfport",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Africa Triathlon Cup Ebotse",
+"da": "2027-04-04",
+"a": "2027-04-04",
+"sede": "Ebotse",
+"noc": "RSA",
+"url": "https://triathlon.org/events/2027-africa-triathlon-cup-ebotse",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Americas Triathlon Cup Anzoátegui",
+"da": "2027-04-10",
+"a": "2027-04-11",
+"sede": "Anzoátegui",
+"noc": "VEN",
+"url": "https://triathlon.org/events/2027-americas-triathlon-cup-anzoategui",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Europe Triathlon Cup Monte Gordo",
+"da": "2027-04-10",
+"a": "2027-04-10",
+"sede": "Monte Gordo",
+"noc": "POR",
+"url": "https://triathlon.org/events/2027-europe-triathlon-cup-monte-gordo",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 T100 Singapore Championship",
+"da": "2027-04-10",
+"a": "2027-04-11",
+"sede": "Singapore",
+"noc": "SGP",
+"url": "https://triathlon.org/events/2027-t100-singapore-world-championship",
+"f": "World Triathlon"
+},
+{
+"sport": "Skateboarding",
+"n": "World Skateboarding Tour Ostia Park 2027",
+"da": "2027-04-10",
+"a": "2027-04-17",
+"sede": "",
+"noc": "",
+"url": "https://www.worldskate.org/skateboarding/events-skateboarding/competitions/event/515.html",
+"f": "World Skate"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Africa Triathlon Premium Cup Mossel Bay",
+"da": "2027-04-11",
+"a": "2027-04-11",
+"sede": "Mossel Bay",
+"noc": "RSA",
+"url": "https://triathlon.org/events/2027-africa-triathlon-premium-cup-mossel-bay",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Oceania Triathlon Sprint Championships and Cup Gold Coast",
+"da": "2027-04-11",
+"a": "2027-04-11",
+"sede": "Gold Coast",
+"noc": "AUS",
+"url": "https://triathlon.org/events/2027-oceania-triathlon-sprint-championships-and-cup-gold-coast",
+"f": "World Triathlon"
+},
+{
+"sport": "Modern Pentathlon",
+"n": "UIPM 2027 Pentathlon World Cup-Guiyang I",
+"da": "2027-04-14",
+"a": "2027-04-18",
+"sede": "",
+"noc": "",
+"url": "https://www.uipmworld.org/event/uipm-2027-pentathlon-world-cup-guiyang-i",
+"f": "UIPM"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Asia Triathlon Cup Chongqing",
+"da": "2027-04-17",
+"a": "2027-04-17",
+"sede": "Chongqing",
+"noc": "CHN",
+"url": "https://triathlon.org/events/2027-asia-triathlon-cup-chongqing",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Europe Triathlon Cup Quarteira",
+"da": "2027-04-17",
+"a": "2027-04-17",
+"sede": "Quarteira",
+"noc": "POR",
+"url": "https://triathlon.org/events/2027-europe-triathlon-cup-quarteira",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Oceania Triathlon Championships Wollongong",
+"da": "2027-04-17",
+"a": "2027-04-18",
+"sede": "Wollongong",
+"noc": "AUS",
+"url": "https://triathlon.org/events/2027-oceania-triathlon-championships-wollongong",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Africa Triathlon Cup and Francophone Championship Saly",
+"da": "2027-04-18",
+"a": "2027-04-18",
+"sede": "Saly",
+"noc": "SEN",
+"url": "https://triathlon.org/events/2027-africa-triathlon-cup-and-francophone-championship-saly",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Americas Triathlon Cup Salinas",
+"da": "2027-04-18",
+"a": "2027-04-18",
+"sede": "Salinas",
+"noc": "ECU",
+"url": "https://triathlon.org/events/2027-americas-triathlon-cup-salinas",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Oceania Triathlon Elite Championships Wollongong",
+"da": "2027-04-18",
+"a": "2027-04-18",
+"sede": "Wollongong",
+"noc": "AUS",
+"url": "https://triathlon.org/events/2027-oceania-triathlon-elite-championships-wollongong",
+"f": "World Triathlon"
+},
+{
+"sport": "Football",
+"n": "Amichevoli nazionali femminili",
+"da": "2027-04-18",
+"a": "2027-04-24",
+"sede": "",
+"noc": "",
+"url": "https://www.espn.com/soccer/schedule",
+"f": "Calcio nazionali (ESPN)"
+},
+{
+"sport": "Football",
+"n": "UEFA Women's Nations League",
+"da": "2027-04-18",
+"a": "2027-04-24",
+"sede": "",
+"noc": "",
+"url": "https://www.espn.com/soccer/schedule",
+"f": "Calcio nazionali (ESPN)"
+},
+{
+"sport": "Modern Pentathlon",
+"n": "UIPM 2027 Pentathlon World Cup-Guiyang II",
+"da": "2027-04-21",
+"a": "2027-04-25",
+"sede": "",
+"noc": "",
+"url": "https://www.uipmworld.org/event/uipm-2027-pentathlon-world-cup-guiyang-ii",
+"f": "UIPM"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Africa Triathlon Elite Championships Blue Bay",
+"da": "2027-04-23",
+"a": "2027-04-25",
+"sede": "Blue Bay",
+"noc": "MRI",
+"url": "https://triathlon.org/events/2027-africa-triathlon-elite-championships-blue-bay",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 T100 Jeddah Championships",
+"da": "2027-04-23",
+"a": "2027-04-24",
+"sede": "Jeddah",
+"noc": "KSA",
+"url": "https://triathlon.org/events/2027-t100-jeddah-championship",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Europe Triathlon Cup Torremolinos",
+"da": "2027-04-24",
+"a": "2027-04-24",
+"sede": "Torremolinos",
+"noc": "ESP",
+"url": "https://triathlon.org/events/2027-europe-triathlon-cup-torremolinos",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 T50 Samarkand Championship",
+"da": "2027-04-24",
+"a": "2027-04-25",
+"sede": "Samarkand",
+"noc": "UZB",
+"url": "https://triathlon.org/events/2027-t50-samarkand-world-championship",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Americas Triathlon Cup Southeast",
+"da": "2027-04-25",
+"a": "2027-04-25",
+"sede": "TBC",
+"noc": "USA",
+"url": "https://triathlon.org/events/2027-americas-triathlon-cup-southeast",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Asia Triathlon Cup Subic Bay",
+"da": "2027-05-01",
+"a": "2027-05-01",
+"sede": "Subic Bay",
+"noc": "PHI",
+"url": "https://triathlon.org/events/2027-asia-triathlon-cup-subic-bay",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Africa Triathlon Cup El Alamein",
+"da": "2027-05-07",
+"a": "2027-05-08",
+"sede": "El Alamein",
+"noc": "EGY",
+"url": "https://triathlon.org/events/2027-africa-triathlon-cup-el-alamein",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Europe Triathlon Cup Sevilla",
+"da": "2027-05-08",
+"a": "2027-05-08",
+"sede": "Sevilla",
+"noc": "ESP",
+"url": "https://triathlon.org/events/2027-europe-triathlon-cup-sevilla",
+"f": "World Triathlon"
+},
+{
+"sport": "Modern Pentathlon",
+"n": "UIPM 2027 Pentathlon World Cup",
+"da": "2027-05-12",
+"a": "2027-05-16",
+"sede": "",
+"noc": "",
+"url": "https://www.uipmworld.org/event/uipm-2027-pentathlon-world-cup-0",
+"f": "UIPM"
+},
+{
+"sport": "Modern Pentathlon",
+"n": "2027 South American Open Senior Championships",
+"da": "2027-05-13",
+"a": "2027-05-17",
+"sede": "",
+"noc": "",
+"url": "https://www.uipmworld.org/event/2027-south-american-open-senior-championships",
+"f": "UIPM"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Africa Triathlon Cup Tipaza",
+"da": "2027-05-15",
+"a": "2027-05-15",
+"sede": "Tipaza",
+"noc": "ALG",
+"url": "https://triathlon.org/events/2027-africa-triathlon-cup-tipaza",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Americas Triathlon Cup Ixtapa",
+"da": "2027-05-15",
+"a": "2027-05-15",
+"sede": "Ixtapa",
+"noc": "MEX",
+"url": "https://triathlon.org/events/2027-americas-triathlon-cup-ixtapa",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 T100 French Riviera Championship",
+"da": "2027-05-15",
+"a": "2027-05-16",
+"sede": "Saint-Raphael",
+"noc": "FRA",
+"url": "https://triathlon.org/events/2027-t100-french-riviera-world-championship",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 T50 Yokohama Championship",
+"da": "2027-05-15",
+"a": "2027-05-15",
+"sede": "Yokohama",
+"noc": "JPN",
+"url": "https://triathlon.org/events/2027-t50-yokohama-world-championship",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Americas Triathlon Cup Hurricane",
+"da": "2027-05-21",
+"a": "2027-05-21",
+"sede": "Saint George",
+"noc": "USA",
+"url": "https://triathlon.org/events/2027-americas-triathlon-cup-hurricane",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Asia Triathlon Cup Xuzhou",
+"da": "2027-05-22",
+"a": "2027-05-22",
+"sede": "Xuzhou",
+"noc": "CHN",
+"url": "https://triathlon.org/events/2027-asia-triathlon-cup-xuzhou",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Europe Triathlon Cup Olsztyn",
+"da": "2027-05-22",
+"a": "2027-05-22",
+"sede": "Olsztyn",
+"noc": "POL",
+"url": "https://triathlon.org/events/2027-europe-triathlon-cup-olsztyn",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Asia Triathlon Championships Lianyungang",
+"da": "2027-05-28",
+"a": "2027-05-30",
+"sede": "Lianyungang",
+"noc": "CHN",
+"url": "https://triathlon.org/events/2027-asia-triathlon-championships-lianyungang",
+"f": "World Triathlon"
+},
+{
+"sport": "Modern Pentathlon",
+"n": "UIPM 2027 Pentathlon World Cup Final",
+"da": "2027-05-28",
+"a": "2027-05-30",
+"sede": "",
+"noc": "",
+"url": "https://www.uipmworld.org/event/uipm-2027-pentathlon-world-cup-final",
+"f": "UIPM"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Europe Triathlon Cup Rzeszów",
+"da": "2027-05-29",
+"a": "2027-05-29",
+"sede": "Rzeszów",
+"noc": "POL",
+"url": "https://triathlon.org/events/2027-europe-triathlon-cup-rzeszow",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Europe Triathlon Middle Distance Championships Pamplona",
+"da": "2027-05-29",
+"a": "2027-05-29",
+"sede": "Pamplona",
+"noc": "ESP",
+"url": "https://triathlon.org/events/2027-europe-triathlon-middle-distance-championships-pamplona",
+"f": "World Triathlon"
+},
+{
+"sport": "Sailing",
+"n": "Dutch Water Week (470, 49er, 49erFX, ILCA 6, ILCA 7, Nacra 17)",
+"da": "2027-05-29",
+"a": "2027-06-06",
+"sede": "Almere",
+"noc": "",
+"url": "https://www.sailing.org/events/",
+"f": "World Sailing"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Asia Triathlon Cup Osaka",
+"da": "2027-06-05",
+"a": "2027-06-06",
+"sede": "Osaka",
+"noc": "JPN",
+"url": "https://triathlon.org/events/2027-asia-triathlon-cup-osaka",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 T100 San Francisco Championship",
+"da": "2027-06-05",
+"a": "2027-06-06",
+"sede": "San Francisco",
+"noc": "USA",
+"url": "https://triathlon.org/events/2027-t100-san-francisco-world-championship",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 T50 Rome Championship",
+"da": "2027-06-05",
+"a": "2027-06-06",
+"sede": "Rome",
+"noc": "ITA",
+"url": "https://triathlon.org/events/2027-t50-rome-world-championship",
+"f": "World Triathlon"
+},
+{
+"sport": "Skateboarding",
+"n": "World Skateboarding Tour Rome Street 2027",
+"da": "2027-06-05",
+"a": "2027-06-12",
+"sede": "",
+"noc": "",
+"url": "https://www.worldskate.org/skateboarding/events-skateboarding/competitions/event/514.html",
+"f": "World Skate"
+},
+{
+"sport": "Football",
+"n": "Concacaf Nations League",
+"da": "2027-06-09",
+"a": "2027-06-09",
+"sede": "",
+"noc": "",
+"url": "https://www.espn.com/soccer/schedule",
+"f": "Calcio nazionali (ESPN)"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Europe Triathlon Championships Kitzbühel",
+"da": "2027-06-11",
+"a": "2027-06-13",
+"sede": "Kitzbühel",
+"noc": "AUT",
+"url": "https://triathlon.org/events/2027-europe-triathlon-championships-kitzbuehel",
+"f": "World Triathlon"
+},
+{
+"sport": "Football",
+"n": "Amichevoli nazionali",
+"da": "2027-06-11",
+"a": "2027-06-14",
+"sede": "",
+"noc": "",
+"url": "https://www.espn.com/soccer/schedule",
+"f": "Calcio nazionali (ESPN)"
+},
+{
+"sport": "Football",
+"n": "Qualificazioni EURO",
+"da": "2027-06-11",
+"a": "2027-06-15",
+"sede": "",
+"noc": "",
+"url": "https://www.espn.com/soccer/schedule",
+"f": "Calcio nazionali (ESPN)"
+},
+{
+"sport": "Football",
+"n": "UEFA Women's Nations League",
+"da": "2027-06-11",
+"a": "2027-06-15",
+"sede": "",
+"noc": "",
+"url": "https://www.espn.com/soccer/schedule",
+"f": "Calcio nazionali (ESPN)"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Asia Triathlon Cup Taizhou",
+"da": "2027-06-12",
+"a": "2027-06-12",
+"sede": "Taizhou",
+"noc": "CHN",
+"url": "https://triathlon.org/events/2027-asia-triathlon-cup-taizhou",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Europe Triathlon Elite Championships Kitzbühel",
+"da": "2027-06-12",
+"a": "2027-06-12",
+"sede": "Kitzbühel",
+"noc": "AUT",
+"url": "https://triathlon.org/events/2027-europe-triathlon-elite-championships-kitzbuehel",
+"f": "World Triathlon"
+},
+{
+"sport": "Basketball",
+"n": "FIBA Women's EuroBasket 2027",
+"da": "2027-06-16",
+"a": "2027-06-27",
+"sede": "",
+"noc": "",
+"url": "https://www.fiba.basketball/en/events/fiba-womens-eurobasket-2027",
+"f": "FIBA"
+},
+{
+"sport": "Football",
+"n": "UEFA Euro U21",
+"da": "2027-06-16",
+"a": "2027-07-03",
+"sede": "",
+"noc": "",
+"url": "https://www.espn.com/soccer/schedule",
+"f": "Calcio nazionali (ESPN)"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Africa Triathlon Mixed Relay Championships Yasmine Hammamet",
+"da": "2027-06-18",
+"a": "2027-06-20",
+"sede": "Yasmine Hammamet",
+"noc": "TUN",
+"url": "https://triathlon.org/events/2027-africa-triathlon-mixed-relay-championships-yasmine-hammamet",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Africa Triathlon Sprint Championships Yasmine Hammamet",
+"da": "2027-06-18",
+"a": "2027-06-20",
+"sede": "Yasmine Hammamet",
+"noc": "TUN",
+"url": "https://triathlon.org/events/2027-africa-triathlon-sprint-championships-yasmine-hammamet",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Americas Triathlon Cup Beaver Falls",
+"da": "2027-06-18",
+"a": "2027-06-18",
+"sede": "Beaver Falls",
+"noc": "USA",
+"url": "https://triathlon.org/events/2027-americas-triathlon-cup-beaver-falls",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Americas Triathlon Cup Santa Marta",
+"da": "2027-06-18",
+"a": "2027-06-18",
+"sede": "Santa Marta",
+"noc": "COL",
+"url": "https://triathlon.org/events/2027-americas-triathlon-cup-santa-marta",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Asia Triathlon Cup Gamagori",
+"da": "2027-06-19",
+"a": "2027-06-20",
+"sede": "Gamagori",
+"noc": "JPN",
+"url": "https://triathlon.org/events/2027-asia-triathlon-cup-gamagori",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Europe Triathlon Cup Wels",
+"da": "2027-06-19",
+"a": "2027-06-19",
+"sede": "Wels",
+"noc": "AUT",
+"url": "https://triathlon.org/events/2027-europe-triathlon-cup-wels",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 T50 Quiberon Championship",
+"da": "2027-06-19",
+"a": "2027-06-20",
+"sede": "Quiberon",
+"noc": "FRA",
+"url": "https://triathlon.org/events/2027-t50-quiberon-world-championship",
+"f": "World Triathlon"
+},
+{
+"sport": "Sailing",
+"n": "Kieler Woche (470, 49er, 49erFX, ILCA 6, ILCA 7, IQFOiL, Nacra 17)",
+"da": "2027-06-19",
+"a": "2027-06-27",
+"sede": "Kiel-Schilksee",
+"noc": "",
+"url": "https://www.sailing.org/events/",
+"f": "World Sailing"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Istanbul European Games",
+"da": "2027-06-23",
+"a": "2027-06-26",
+"sede": "Istanbul",
+"noc": "TUR",
+"url": "https://triathlon.org/events/2027-istanbul-european-games",
+"f": "World Triathlon"
+},
+{
+"sport": "Football",
+"n": "FIFA Women's World Cup",
+"da": "2027-06-24",
+"a": "2027-07-13",
+"sede": "",
+"noc": "",
+"url": "https://www.espn.com/soccer/schedule",
+"f": "Calcio nazionali (ESPN)"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Americas Triathlon Cup Montreal",
+"da": "2027-06-26",
+"a": "2027-06-26",
+"sede": "Montreal",
+"noc": "CAN",
+"url": "https://triathlon.org/events/2027-americas-triathlon-cup-montreal",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Asia Triathlon Cup Astana",
+"da": "2027-06-26",
+"a": "2027-06-26",
+"sede": "Astana",
+"noc": "KAZ",
+"url": "https://triathlon.org/events/2027-asia-triathlon-cup-astana",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Americas Triathlon Championships Antofagasta",
+"da": "2027-07-03",
+"a": "2027-07-04",
+"sede": "Antofagasta",
+"noc": "CHI",
+"url": "https://triathlon.org/events/2027-americas-triathlon-championships-antofagasta",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Americas Triathlon Elite Championships Antofagasta",
+"da": "2027-07-03",
+"a": "2027-07-04",
+"sede": "Antofagasta",
+"noc": "CHI",
+"url": "https://triathlon.org/events/2027-americas-triathlon-elite-championships-antofagasta",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Europe Triathlon Premium Cup Holten",
+"da": "2027-07-03",
+"a": "2027-07-03",
+"sede": "Holten",
+"noc": "NED",
+"url": "https://triathlon.org/events/2027-europe-triathlon-premium-cup-holten",
+"f": "World Triathlon"
+},
+{
+"sport": "Basketball",
+"n": "FIBA Women's AmeriCup 2027",
+"da": "2027-07-03",
+"a": "2027-07-11",
+"sede": "",
+"noc": "",
+"url": "https://www.fiba.basketball/en/events/fiba-womens-americup-2027",
+"f": "FIBA"
+},
+{
+"sport": "Sailing",
+"n": "Warnemünde Woche (470, ILCA 6, ILCA 7)",
+"da": "2027-07-03",
+"a": "2027-07-11",
+"sede": "Warnemunder",
+"noc": "",
+"url": "https://www.warnemuender-woche.com/",
+"f": "World Sailing"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Africa Triathlon Premium Cup Larache",
+"da": "2027-07-04",
+"a": "2027-07-04",
+"sede": "Larache",
+"noc": "MAR",
+"url": "https://triathlon.org/events/2027-africa-triathlon-premium-cup-larache",
+"f": "World Triathlon"
+},
+{
+"sport": "Basketball",
+"n": "FIBA Women's Asia Cup Division A",
+"da": "2027-07-11",
+"a": "2027-07-18",
+"sede": "",
+"noc": "",
+"url": "https://www.fiba.basketball/en/events/fiba-womens-asiacup-2027",
+"f": "FIBA"
+},
+{
+"sport": "Sailing",
+"n": "Pan American Games (49er, 49erFX, Formula Kite, ILCA 6, ILCA 7, IQFOiL, Nacra 17)",
+"da": "2027-07-16",
+"a": "2027-08-01",
+"sede": "Lima",
+"noc": "",
+"url": "https://www.sailing.org/events/",
+"f": "World Sailing"
+},
+{
+"sport": "Triathlon",
+"n": "2027 T50 Los Angeles Cup",
+"da": "2027-07-17",
+"a": "2027-07-19",
+"sede": "Los Angeles",
+"noc": "USA",
+"url": "https://triathlon.org/events/2027-t50-los-angeles-world-championship",
+"f": "World Triathlon"
+},
+{
+"sport": "Sailing",
+"n": "World Sailing Championships - Gdynia (470, 49er, 49erFX, Nacra 17)",
+"da": "2027-07-22",
+"a": "2027-08-02",
+"sede": "Gdynia",
+"noc": "",
+"url": "https://www.sailing.org/events/",
+"f": "World Sailing"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Europe Triathlon Cup Tata",
+"da": "2027-07-25",
+"a": "2027-07-25",
+"sede": "Tata",
+"noc": "HUN",
+"url": "https://triathlon.org/events/2027-europe-triathlon-cup-tata",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Pacific Games Tahiti",
+"da": "2027-07-26",
+"a": "2027-07-29",
+"sede": "Papeete",
+"noc": "TAH",
+"url": "https://triathlon.org/events/2027-pacific-games-tahiti",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Lima Pan American Games",
+"da": "2027-08-05",
+"a": "2027-08-07",
+"sede": "Lima",
+"noc": "PER",
+"url": "https://triathlon.org/events/2027-lima-pan-american-games",
+"f": "World Triathlon"
+},
+{
+"sport": "Sailing",
+"n": "ILCA 6 Men's World Championship (ILCA 6)",
+"da": "2027-08-13",
+"a": "2027-08-20",
+"sede": "Volos",
+"noc": "",
+"url": "https://www.sailing.org/events/",
+"f": "World Sailing"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Africa Triathlon Cup Lake Kivu Serena",
+"da": "2027-08-14",
+"a": "2027-08-14",
+"sede": "Kigali",
+"noc": "RWA",
+"url": "https://triathlon.org/events/2027-africa-triathlon-cup-lake-kivu-serena",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 T100 Vancouver Championship",
+"da": "2027-08-14",
+"a": "2027-08-15",
+"sede": "Vancouver",
+"noc": "CAN",
+"url": "https://triathlon.org/events/2027-t100-vancouver-world-championship",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Americas Triathlon Cup Iquique",
+"da": "2027-08-21",
+"a": "2027-08-21",
+"sede": "Iquique",
+"noc": "CHI",
+"url": "https://triathlon.org/events/2027-americas-triathlon-cup-iquique",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 T50 London Championship",
+"da": "2027-08-21",
+"a": "2027-08-22",
+"sede": "London",
+"noc": "GBR",
+"url": "https://triathlon.org/events/2027-t50-london-world-championship",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 African Games Cairo",
+"da": "2027-08-26",
+"a": "2027-08-28",
+"sede": "Cairo",
+"noc": "EGY",
+"url": "https://triathlon.org/events/2027-african-games-cairo",
+"f": "World Triathlon"
+},
+{
+"sport": "Sailing",
+"n": "2027 San Pedro International Regatta (470, 49er, 49erFX, ILCA 6, ILCA 7, Nacra 17)",
+"da": "2027-08-26",
+"a": "2027-09-04",
+"sede": "Long Beach, California",
+"noc": "",
+"url": "https://www.sailing.org/events/",
+"f": "World Sailing"
+},
+{
+"sport": "Basketball",
+"n": "FIBA Basketball World Cup 2027",
+"da": "2027-08-27",
+"a": "2027-09-12",
+"sede": "",
+"noc": "",
+"url": "https://www.fiba.basketball/en/events/fiba-basketball-world-cup-2027",
+"f": "FIBA"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Americas Triathlon Cup Brasília",
+"da": "2027-08-28",
+"a": "2027-08-29",
+"sede": "Brasília",
+"noc": "BRA",
+"url": "https://triathlon.org/events/2027-americas-triathlon-cup-brasilia",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Asia Triathlon Cup Aomori",
+"da": "2027-08-28",
+"a": "2027-08-29",
+"sede": "Aomori",
+"noc": "JPN",
+"url": "https://triathlon.org/events/2027-asia-triathlon-cup-aomori",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Europe Triathlon Cup Cottbus",
+"da": "2027-08-28",
+"a": "2027-08-28",
+"sede": "Cottbus",
+"noc": "GER",
+"url": "https://triathlon.org/events/2027-europe-triathlon-cup-cottbus",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Asia Triathlon Cup Turkestan",
+"da": "2027-09-04",
+"a": "2027-09-04",
+"sede": "Turkestan",
+"noc": "KAZ",
+"url": "https://triathlon.org/events/2027-asia-triathlon-cup-turkestan",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Africa Triathlon Cup Monastir",
+"da": "2027-09-05",
+"a": "2027-09-05",
+"sede": "Monastir",
+"noc": "TUN",
+"url": "https://triathlon.org/events/2027-africa-triathlon-cup-monastir",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 T100 Marbella Championship",
+"da": "2027-09-18",
+"a": "2027-09-19",
+"sede": "Marbella",
+"noc": "ESP",
+"url": "https://triathlon.org/events/2027-t100-marbella-world-championship",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Europe Triathlon Cup Coimbra",
+"da": "2027-09-19",
+"a": "2027-09-19",
+"sede": "Coimbra",
+"noc": "POR",
+"url": "https://triathlon.org/events/2027-europe-triathlon-cup-coimbra",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Americas Triathlon Cup Galápagos",
+"da": "2027-09-20",
+"a": "2027-09-20",
+"sede": "Galápagos",
+"noc": "ECU",
+"url": "https://triathlon.org/events/2027-americas-triathlon-cup-galapagos",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Asia Triathlon Cup New Taipei",
+"da": "2027-09-25",
+"a": "2027-09-26",
+"sede": "New Taipei",
+"noc": "TPE",
+"url": "https://triathlon.org/events/2027-asia-triathlon-cup-new-taipei",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 T50 Weihai Championship",
+"da": "2027-09-25",
+"a": "2027-09-26",
+"sede": "Weihai",
+"noc": "CHN",
+"url": "https://triathlon.org/events/2027-t50-weihai-world-championship",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Africa Triathlon Cup Oran",
+"da": "2027-10-02",
+"a": "2027-10-02",
+"sede": "Oran",
+"noc": "ALG",
+"url": "https://triathlon.org/events/2027-africa-triathlon-cup-oran",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Europe Triathlon Sprint and Mixed Relay Championships Ceuta",
+"da": "2027-10-02",
+"a": "2027-10-03",
+"sede": "Ceuta",
+"noc": "ESP",
+"url": "https://triathlon.org/events/2027-europe-triathlon-sprint-and-mixed-relay-championships-ceuta",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Americas Triathlon Premium Cup Quillón",
+"da": "2027-10-10",
+"a": "2027-10-10",
+"sede": "Quillón",
+"noc": "CHI",
+"url": "https://triathlon.org/events/2027-americas-triathlon-premium-cup-quillon",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Europe Triathlon Cup Santa Cruz-Tenerife",
+"da": "2027-10-10",
+"a": "2027-10-10",
+"sede": "Santa Cruz de Tenerife",
+"noc": "ESP",
+"url": "https://triathlon.org/events/2027-europe-triathlon-cup-santa-cruz-tenerife",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Europe Triathlon Cup Alanya",
+"da": "2027-10-23",
+"a": "2027-10-24",
+"sede": "Alanya",
+"noc": "TUR",
+"url": "https://triathlon.org/events/2027-europe-triathlon-cup-alanya",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Europe Triathlon Cup Santa Eulària des Riu-Ibiza",
+"da": "2027-10-30",
+"a": "2027-10-31",
+"sede": "Santa Eulària des Riu",
+"noc": "ESP",
+"url": "https://triathlon.org/events/2027-europe-triathlon-cup-santa-eularia-des-riu-ibiza",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 T100 Jeddah Championship",
+"da": "2027-11-12",
+"a": "2027-11-14",
+"sede": "Jeddah",
+"noc": "KSA",
+"url": "https://triathlon.org/events/2027-t100-jeddah-championship-nov",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 T50 Tauranga Championship",
+"da": "2027-11-13",
+"a": "2027-11-14",
+"sede": "Tauranga",
+"noc": "NZL",
+"url": "https://triathlon.org/events/2027-t50-tauranga-world-championship",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Asia Triathlon Super Sprint Championships Doha",
+"da": "2027-11-20",
+"a": "2027-11-21",
+"sede": "Doha",
+"noc": "QAT",
+"url": "https://triathlon.org/events/2027-asia-triathlon-super-sprint-championships-doha",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Americas Triathlon Cup Manta",
+"da": "2027-11-22",
+"a": "2027-11-22",
+"sede": "Manta",
+"noc": "ECU",
+"url": "https://triathlon.org/events/2027-americas-triathlon-cup-manta",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Asia Triathlon Sprint Championships Aqaba",
+"da": "2027-11-26",
+"a": "2027-11-27",
+"sede": "Aqaba",
+"noc": "JOR",
+"url": "https://triathlon.org/events/2027-asia-triathlon-sprint-championships-aqaba",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 T50 Qatar Championship Final",
+"da": "2027-11-26",
+"a": "2027-11-27",
+"sede": "Doha",
+"noc": "QAT",
+"url": "https://triathlon.org/events/2027-t50-qatar-championship-final",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Africa Triathlon Cup Kilifi",
+"da": "2027-11-28",
+"a": "2027-11-28",
+"sede": "Kilifi",
+"noc": "KEN",
+"url": "https://triathlon.org/events/2027-africa-triathlon-cup-kilifi",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 T100 Qatar World Championships",
+"da": "2027-12-03",
+"a": "2027-12-04",
+"sede": "Doha",
+"noc": "QAT",
+"url": "https://triathlon.org/events/2027-t100-qatar-world-championship",
+"f": "World Triathlon"
+},
+{
+"sport": "Triathlon",
+"n": "2027 Africa Triathlon Cup Hurghada",
+"da": "2027-12-04",
+"a": "2027-12-05",
+"sede": "Hurghada",
+"noc": "EGY",
+"url": "https://triathlon.org/events/2027-africa-triathlon-cup-hurghada",
+"f": "World Triathlon"
+}
+]
+}
