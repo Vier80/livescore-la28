@@ -237,7 +237,7 @@ async function caricaCalendario() {
   disegna();
   const a0 = new Date().getFullYear();
   await Promise.all([a0, a0 + 1].flatMap(a => Object.keys(FONTI.anni).map(async k => {
-    const chiave = 'anno-' + k + a, v = leggi(chiave, null); let l = v && Date.now() - v.t < 432e5 ? v.l : null, nome = `Calendario ${a}: ${k}`;
+    const chiave = 'naz-' + k + a, v = leggi(chiave, null); let l = v && Date.now() - v.t < 432e5 ? v.l : null, nome = `Calendario ${a}: ${k}`;
     if (!l) try { l = await FONTI.anni[k](String(a)); salva(chiave, {t: Date.now(), l}); } catch (e) { l = v?.l || []; salute[nome] = {ok: false, t: Date.now(), e: e.message}; }
     salute[nome] ||= {ok: true, t: Date.now(), n: l.length};
     aggiungi(l.map(e => ({...e})));
