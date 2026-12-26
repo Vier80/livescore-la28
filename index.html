@@ -4,94 +4,132 @@
 <meta charset="utf-8">
 <title>LA28 Livescore</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#ff6a3d">
+<meta name="theme-color" content="#0a1a40">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="LA28 Livescore">
 <link rel="icon" type="image/png" sizes="64x64" href="icone/favicon-64.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icone/icona-512.png">
 <link rel="apple-touch-icon" href="icone/apple-touch-icon.png">
 <link rel="manifest" href="app.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="preload" href="caratteri/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1310);--piano:light-dark(#fff3ec,#281c17);--ink:light-dark(#241510,#fbeee7);--soft:light-dark(#75594d,#c3a598);--line:light-dark(#f1dcd0,#3d2c25);--sole:#ff6a3d;--su-sole:#241510;--live:light-dark(#c4003f,#ff6f95);--q:light-dark(#1d3fc4,#a5b7ff);--q-bg:light-dark(#e6ebff,#232d5c)}
+@font-face{font-family:Archivo;src:url(caratteri/archivo-latin-ext-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB}
+@font-face{font-family:Archivo;src:url(caratteri/archivo-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
+/* notte = regia, oro = Giochi, rosso = diretta; il colore della barra dice la famiglia dello sport */
+:root{color-scheme:light dark;--notte:#0a1a40;--notte2:#132a5e;--oro:#f5b82e;--bg:light-dark(#e9edf5,#070e20);--piano:light-dark(#fff,#111c38);--riga:light-dark(#f3f6fb,#18264a);--ink:light-dark(#0a1a40,#eef2fb);--soft:light-dark(#53607d,#a3b0cd);--line:light-dark(#d9e0ec,#25345c);--blu:light-dark(#1449c9,#8fb0ff);--live:light-dark(#d3002d,#ff6480);
+--acqua:light-dark(#0083c9,#3db4f2);--palla:light-dark(#e2571a,#ff8a4f);--racchetta:light-dark(#1b8f4b,#4fc884);--lotta:light-dark(#7440c4,#b18cff);--forza:light-dark(#c4267f,#ff74bd);--strada:light-dark(#c98a00,#f5b82e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;font-stretch:112%;line-height:1.08;margin:0;letter-spacing:-.01em}
 button,select,input{font:inherit;color:inherit}button{cursor:pointer}
-a{color:inherit}:focus-visible{outline:3px solid var(--q);outline-offset:2px}
-.w{max-width:1240px;margin:auto;padding-inline:max(16px,env(safe-area-inset-left,0px))}
+a{color:inherit;text-underline-offset:3px}:focus-visible{outline:3px solid var(--blu);outline-offset:2px}
+.w{max-width:1280px;margin:auto;padding-inline:max(16px,env(safe-area-inset-left,0px))}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-header{background:var(--sole);color:var(--su-sole)}
-.testa{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:end;padding-block:18px 10px}
-.testa h1{font-size:clamp(34px,5vw,50px)}
-.testa p{margin:0;font-weight:500}.testa .conto{margin-left:auto;text-align:right}
-.testa .conto b{font:700 28px/1 "Barlow Condensed",sans-serif}
-nav{display:flex;gap:4px;overflow-x:auto}
-nav button{flex:none;border:0;background:none;padding:10px 16px;min-height:44px;font-weight:600;border-radius:10px 10px 0 0}
-nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+header{background:var(--notte);color:#fff;padding-top:env(safe-area-inset-top,0px)}
+header :focus-visible,.primo :focus-visible{outline-color:var(--oro)}
+.testa{display:flex;align-items:center;gap:8px 32px;min-height:72px}
+.testa h1{font-size:25px;font-weight:900;font-stretch:118%;white-space:nowrap}.testa h1 a{text-decoration:none}
+nav{display:flex;align-self:stretch}
+nav button{border:0;background:none;color:#c9d4ee;padding:0 16px;font-weight:650;border-bottom:4px solid transparent;border-top:4px solid transparent}
+nav button:hover{color:#fff}nav button[aria-selected=true]{color:#fff;border-bottom-color:var(--oro)}
+nav svg{display:none}
+.conto{margin:0 0 0 auto;text-align:right;font-size:14px;line-height:1.2;color:#c9d4ee}.conto b{display:block;font-size:22px;font-weight:800;color:var(--oro);font-variant-numeric:tabular-nums}
 
-.corpo{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;padding-block:18px 48px}
-aside{position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);overflow-y:auto}
-aside button{display:flex;width:100%;gap:8px;align-items:center;border:0;background:none;text-align:left;padding:6px 10px;border-radius:8px;min-height:34px}
-aside button:hover{background:var(--piano)}aside button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
-aside i{margin-left:auto;font-style:normal;font-size:14px;color:var(--soft)}aside i.l{color:var(--live);font-weight:700}aside [aria-pressed=true] i{color:inherit}
+/* striscia dei punteggi */
+.fascia{background:var(--notte2);color:#fff}
+.striscia{display:flex;gap:1px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#46609f transparent;overscroll-behavior-x:contain}
+.striscia button{flex:0 0 216px;border:0;color:#fff;background:var(--notte2);text-align:left;padding:10px 14px 11px;border-right:1px solid #2b4684;display:flex;flex-direction:column;gap:3px;font-size:15px;line-height:1.3}
+.striscia button:hover{background:#1b377a}
+.striscia .su{display:flex;gap:8px;justify-content:space-between;font-size:13px;color:#b9c7ea;margin-bottom:2px}
+.striscia .su span:first-child,.striscia .t span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.striscia .su span:last-child{flex:none}
+.striscia .t{display:flex;justify-content:space-between;gap:8px}.striscia .t b{font-variant-numeric:tabular-nums;font-weight:800}.striscia .t.v{font-weight:750}
+.striscia .due{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:600}
+.dir{background:#e0002f;color:#fff;font-weight:750;padding:0 6px;border-radius:2px}
+#polso{margin:0;padding-block:7px;font-size:14px;color:#c9d4ee}
+
+.corpo{display:grid;grid-template-columns:236px minmax(0,1fr);gap:24px;padding-block:20px 48px}
+aside{position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);overflow-y:auto;background:var(--piano);scrollbar-width:thin}
+aside button{display:flex;width:100%;gap:8px;align-items:center;border:0;border-left:4px solid var(--c,transparent);background:none;text-align:left;padding:7px 12px 7px 11px;min-height:36px;font-size:15px}
+aside button+button{border-top:1px solid var(--line)}
+aside button:hover{background:var(--riga)}aside button[aria-pressed=true]{background:var(--notte);color:#fff;font-weight:700}
+aside i{margin-left:auto;font-style:normal;font-size:14px;color:var(--soft)}aside i.l{background:#e0002f;color:#fff;font-weight:750;padding:0 6px;border-radius:2px}aside [aria-pressed=true] i:not(.l){color:inherit}
 #scegli{display:none}
-.barra{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-.barra select,.barra input,.barra button{border:1px solid var(--line);background:var(--bg);border-radius:10px;min-height:44px;padding:8px 14px}
-.barra input[type=search]{flex:1 1 170px}
-.barra button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.giorni{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;padding-bottom:4px}
-.giorni button,.giorni label{flex:none;border:0;background:var(--piano);border-radius:10px;padding:6px 12px;min-height:52px;text-align:center;line-height:1.2;font-size:15px}
-.giorni b{display:block;font:700 20px/1 "Barlow Condensed",sans-serif}
-.giorni button[aria-pressed=true]{background:var(--sole);color:var(--su-sole)}
-.giorni input{border:0;background:none;min-height:40px;font-size:16px}
+.barra{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.barra select,.barra input,.barra button{border:1px solid var(--line);background:var(--piano);border-radius:4px;min-height:44px;padding:8px 14px}
+.barra input[type=search]{flex:1 1 170px}.barra button{font-weight:600}
+.barra button[aria-pressed=true]{background:var(--blu);color:light-dark(#fff,#071024);border-color:transparent}
+.giorni{display:flex;overflow-x:auto;margin-bottom:18px;background:var(--piano);border-radius:4px}
+.giorni button,.giorni label{flex:1 0 auto;border:0;background:none;padding:8px 14px 6px;min-height:58px;text-align:center;line-height:1.2;font-size:14px;color:var(--soft);border-bottom:4px solid transparent}
+.giorni button:hover{background:var(--riga)}
+.giorni b{display:block;font-size:19px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.giorni button[aria-pressed=true],.giorni label.su{border-bottom-color:var(--oro);color:var(--ink);font-weight:700;background:var(--riga)}
+.giorni label{border-left:1px solid var(--line)}.giorni input{border:0;background:none;min-height:40px;font-size:16px;color:var(--ink)}
 
-section{margin-bottom:26px}
-section>h2{font-size:27px;padding-bottom:6px;border-bottom:3px solid var(--ink)}
-.comp{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;background:var(--piano);padding:7px 10px;font-weight:600;font-size:15px}
-.q{background:var(--q-bg);color:var(--q);border-radius:6px;padding:1px 8px;font-size:14px;font-weight:700;white-space:nowrap}
-.r{border-bottom:1px solid var(--line);display:grid;grid-template-columns:36px 62px minmax(0,1fr);align-items:center;gap:6px;padding:7px 4px}
-.r .st{width:36px;height:44px;border:0;background:none;font-size:20px;color:var(--soft);padding:0}.r .st[aria-pressed=true]{color:var(--sole)}
-.quando{font-size:14px;color:var(--soft);line-height:1.2}
-.live .quando{color:var(--live);font-weight:700}
+/* in primo piano */
+.primo{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);background:var(--notte);color:#fff;border-radius:4px;overflow:hidden;margin-bottom:22px}
+.primo .g{padding:24px 26px 26px;border-left:10px solid var(--c);display:flex;flex-direction:column;gap:10px;justify-content:center;background:var(--notte2)}
+.primo p{margin:0}.primo .g h2{font-size:clamp(25px,3.3vw,38px);font-weight:900;text-wrap:balance}.primo .g h2 a{text-decoration:none}.primo .g h2 a:hover{text-decoration:underline}
+.primo .meta{color:#d3dcf3}.primo .fra{font-weight:750;color:var(--oro)}
+.primo ul{list-style:none;margin:0;padding:8px 20px}.primo li{padding:11px 0;border-bottom:1px solid #2b4684;line-height:1.3}.primo li:last-child{border:0}
+.primo li a{font-weight:650;text-decoration:none}.primo li a:hover{text-decoration:underline}.primo li p{font-size:14px;color:#c1cdeb}
+
+section{margin-bottom:22px;background:var(--piano);border-radius:4px;overflow:hidden}
+section>h2{font-size:21px;padding:13px 16px 12px;border-left:6px solid var(--c,var(--blu));border-bottom:1px solid var(--line)}
+section>p{padding-inline:16px}
+.comp{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;background:var(--riga);padding:8px 16px;font-weight:700;font-size:15px}
+.q{background:var(--oro);color:#0a1a40;border-radius:2px;padding:1px 8px;font-size:13.5px;font-weight:750;white-space:nowrap}
+.r{border-bottom:1px solid var(--line);display:grid;grid-template-columns:36px 74px minmax(0,1fr);align-items:center;gap:6px;padding:9px 16px 9px 8px}.r:last-child,.ev:last-child{border-bottom:0}
+.r.live{box-shadow:inset 4px 0 0 #e0002f}
+.r .st{width:36px;height:44px;border:0;background:none;font-size:20px;color:var(--soft);padding:0}.r .st[aria-pressed=true]{color:var(--strada)}
+.quando{font-size:14px;color:var(--soft);line-height:1.25}
+.live .quando{color:var(--live);font-weight:750}
 .apri{border:0;background:none;text-align:left;padding:0;width:100%;min-height:44px;display:block}
-.sq{display:flex;gap:8px;align-items:baseline}.sq .n{flex:1;overflow-wrap:anywhere}.sq.v .n,.sq.v b{font-weight:700}
+.sq{display:flex;gap:10px;align-items:baseline;padding-block:1px}.sq .n{flex:1;overflow-wrap:anywhere;font-weight:500}.sq.v .n{font-weight:750}
 .sq small{color:var(--soft);font-size:14px;font-variant-numeric:tabular-nums}.sq small span{display:inline-block;min-width:1.7em;text-align:right}
-.sq b{min-width:1.9em;text-align:right;font-weight:600;font-size:17px;font-variant-numeric:tabular-nums}
-.live .sq b{color:var(--live)}
+.sq b{min-width:1.9em;text-align:right;font-weight:600;font-size:19px;line-height:1.25;font-variant-numeric:tabular-nums}.sq.v b{font-weight:850}
+.live .sq b{color:var(--live);font-weight:850}.sq .n b{font-size:16px;font-weight:700;color:var(--ink)!important}
 .turno{font-size:14px;color:var(--soft)}
-.flash{animation:f 2.4s}@keyframes f{0%,60%{background:color-mix(in srgb,var(--live) 22%,transparent)}}
+.flash{animation:f 2.4s}@keyframes f{0%,60%{background:color-mix(in srgb,var(--live) 20%,transparent)}}
 .dett{grid-column:3;padding:4px 0 8px;font-size:15px}.dett p{margin:4px 0}
 ol.cl{list-style:none;margin:4px 0;padding:0}
-ol.cl li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:8px;padding:4px 0;border-bottom:1px solid var(--line)}ol.cl li:last-child{border:0}
-ol.cl li:first-child{font-weight:700}ol.cl span:last-child{font-variant-numeric:tabular-nums}
-.tutti{border:0;background:none;text-decoration:underline;min-height:44px;padding:4px 10px;font-weight:600}
-.ev{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:10px;padding:9px 4px;border-bottom:1px solid var(--line);align-items:center}
-.ev time{font-weight:600;font-size:15px}.ev p{margin:0}.ev p+p{font-size:14px;color:var(--soft)}
-.ev.ora time{color:var(--live)}
-details{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:10px 4px;min-height:44px;font-weight:600}
+ol.cl li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:8px;padding:5px 0;border-bottom:1px solid var(--line)}ol.cl li:last-child{border:0}
+ol.cl span:first-child{font-weight:800}ol.cl span:last-child{font-variant-numeric:tabular-nums}
+.tutti{border:0;background:none;color:var(--blu);min-height:48px;padding:4px 16px;font-weight:700;width:100%;text-align:left}.tutti:hover{background:var(--riga)}
+.ev{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:14px;padding:10px 16px 10px 12px;border-bottom:1px solid var(--line);align-items:center;border-left:4px solid var(--c,transparent)}
+.ev time{font-size:14px;line-height:1.2;color:var(--soft)}.ev time b{display:block;font-size:19px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ev p{margin:0}.ev p:first-child{font-weight:650}.ev a{text-decoration:none}.ev a:hover{text-decoration:underline}.ev p+p{font-size:14px;color:var(--soft)}
+.ev.ora time,.ev.ora time b{color:var(--live)}
+details{border-bottom:1px solid var(--line)}details:last-child{border:0}summary{cursor:pointer;padding:12px 16px;min-height:44px;font-weight:650}summary:hover{background:var(--riga)}
 summary small{color:var(--soft);font-weight:400;font-size:14px;display:block}
-details h3{font-size:19px;margin:12px 0 4px}details>div{padding:0 4px 14px}
-.inc{padding:5px 0;border-bottom:1px solid var(--line)}
-.vuoto{background:var(--piano);border-radius:12px;padding:18px;margin-bottom:20px}.vuoto p{margin:4px 0 0}
-table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}td.err{overflow-wrap:anywhere}
-.err{color:var(--live)}footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
-footer .w{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding-block:16px}footer img{height:30px;background:#fff;border-radius:6px;padding:4px}
-@media(max-width:900px){.corpo{grid-template-columns:minmax(0,1fr)}aside{display:none}#scegli{display:block;flex:1 1 100%}.testa .conto{margin:0;text-align:left}.conto br{display:none}.testa .conto b{font-size:22px}#filtri{flex:1 1 100%;flex-wrap:nowrap!important;overflow-x:auto}#filtri button{flex:none}}
-@media(max-width:520px){.r{grid-template-columns:28px 50px minmax(0,1fr)}.r .st{width:28px}.dett{grid-column:1/-1}.ev{grid-template-columns:78px minmax(0,1fr)}.ev .q{grid-column:2;justify-self:start}th:nth-child(4),td:nth-child(4),table:not(:has(th)) td:nth-child(3){display:none}}
+details h3{font-size:17px;margin:14px 0 4px}details>div{padding:0 16px 14px}
+.inc{padding:6px 0;border-bottom:1px solid var(--line)}
+.vuoto{background:var(--piano);border-radius:4px;padding:18px;margin-bottom:20px}.vuoto p{margin:4px 0 0;color:var(--soft)}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}th:first-child,td:first-child{padding-left:16px}tr:last-child td{border:0}td.err{overflow-wrap:anywhere}
+.err{color:var(--live)}footer{background:var(--notte);color:#c9d4ee;font-size:14px}
+footer .w{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;padding-block:20px}footer span{flex:1 1 420px;max-width:85ch}footer img{height:30px;background:#fff;border-radius:3px;padding:4px}
+@media(max-width:900px){
+.testa{min-height:58px}.testa h1{font-size:21px}.conto b{font-size:18px}.conto{font-size:13px}
+nav{position:fixed;inset:auto 0 0;z-index:5;background:var(--notte);border-top:1px solid #2b4684;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;padding:4px 2px;font-size:13px;border-top:3px solid transparent;border-bottom:0}nav button[aria-selected=true]{border-top-color:var(--oro)}nav svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+footer{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}
+.corpo{grid-template-columns:minmax(0,1fr);padding-block:14px 28px}aside{display:none}#scegli{display:block;flex:1 1 100%}#filtri{flex:1 1 100%;flex-wrap:nowrap!important;overflow-x:auto}#filtri button{flex:none}
+.striscia button{flex-basis:186px}.primo{grid-template-columns:minmax(0,1fr)}.primo .g{padding:20px 18px 22px}}
+@media(max-width:520px){.r{grid-template-columns:28px 58px minmax(0,1fr);padding:8px 12px 8px 6px}.r .st{width:28px}.dett{grid-column:1/-1;padding-left:8px}.ev{grid-template-columns:66px minmax(0,1fr);gap:10px;padding-right:12px}.ev .q{grid-column:2;justify-self:start}.ev time b{font-size:17px}th:nth-child(4),td:nth-child(4),table:not(:has(th)) td:nth-child(3){display:none}}
 </style>
 </head>
 <body>
 <header>
-  <div class="w">
-    <div class="testa"><div><h1>LA28 Livescore</h1><p id="polso">Carico le gare di oggi…</p></div><p class="conto"><b id="mancano"></b> <br>al via dei Giochi</p></div>
+  <div class="w testa">
+    <h1>LA28 Livescore</h1>
     <nav role="tablist" id="viste">
-      <button role="tab" data-v="oggi">Gare</button><button role="tab" data-v="calendario">Calendario</button><button role="tab" data-v="risultati">Risultati</button><button role="tab" data-v="copertura">Sport e fonti</button>
+      <button role="tab" data-v="oggi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M12 5v14M7 10v4M17 10v4"/></svg>Gare</button><button role="tab" data-v="calendario"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendario</button><button role="tab" data-v="risultati"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-7h5v7M9 21V8h6v13M15 21v-9h5v9M3 21h18"/></svg>Risultati</button><button role="tab" data-v="copertura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Sport e fonti</button>
     </nav>
+    <p class="conto"><b id="mancano"></b>al via dei Giochi</p>
   </div>
+  <div class="fascia"><div class="striscia" id="striscia" aria-label="Punteggi e prossime gare" role="group"></div></div>
+  <div class="w"><p id="polso">Carico le gare di oggi…</p></div>
 </header>
 <div class="w corpo">
   <aside id="lato" aria-label="Sport"></aside>
@@ -268,6 +306,11 @@ const gareFiltrate = () => gareDi(S.giorno).filter(e => (S.filtro !== 'live' || 
 const evFiltrati = l => l.filter(e => passa([e.sport, e.n, e.sede, e.noc].join(' '), e.sport, e.q, italia(e.noc + ' ' + e.n + ' ' + e.sede), 'c:' + e.n));
 
 /* ---------------- pezzi di pagina ---------------- */
+const FAMIGLIE = {
+  acqua: /swimming|diving|water|rowing|canoe|sailing|surfing/i, racchetta: /badminton|tennis|squash|golf/i, lotta: /boxing|judo|taekwondo|wrestling|fencing/i,
+  forza: /gymnastics|trampoline|weightlifting|climbing/i, palla: /ball|hockey|rugby|cricket|lacrosse/i, strada: /./,
+};
+const colore = s => `--c:var(--${Object.keys(FAMIGLIE).find(k => FAMIGLIE[k].test(s))})`;
 const posti = e => e.q ? `<span class="q">${e.posti ? e.posti + (e.posti === 1 ? ' posto LA28' : ' posti LA28') : 'Qualifica LA28'}</span>` : '<span></span>';
 function quandoEv(e) {
   const o = {day: 'numeric', month: 'short'}; if (e.da === e.a) return fData(e.da, o);
@@ -276,7 +319,9 @@ function quandoEv(e) {
 function rigaEv(e, giorno) {
   const u = link(e.url) || SPORT.find(s => s.n === e.sport)?.u, corso = e.da && e.da <= iso(oggi()) && e.a >= iso(oggi());
   const n = giorno ? Math.round(dist(giorno, e.da)) + 1 : 0, tot = e.da ? Math.round(dist(e.a, e.da)) + 1 : 0;
-  return `<div class="ev${corso ? ' ora' : ''}"><time>${giorno ? (tot > 1 ? `Giorno ${n} di ${tot}` : 'Oggi') : e.da ? quandoEv(e) : esc(e.quando)}</time><div><p>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(e.n)}</a>` : esc(e.n)}</p><p>${esc(e.sport === 'Multisport' ? 'Più sport' : e.sport)}${e.sede || NOC[e.noc] ? ' · ' + bandiera(e.noc) + esc(e.sede && !/^TB[DC]$/.test(e.sede) ? e.sede : e.noc) : ''}</p></div>${posti(e)}</div>`;
+  const mese = d => fData(d, {month: 'short'}), g = d => +d.slice(8);
+  const data = !e.da ? esc(e.quando) : giorno && tot < 41 ? (tot > 1 ? `Giorno<b>${n} di ${tot}</b>` : 'Solo<b>oggi</b>') : corso || giorno ? (e.a === iso(oggi()) ? 'Fino a<b>oggi</b>' : `Fino al<b>${g(e.a)} ${mese(e.a)}</b>`) : e.da === e.a ? `<b>${g(e.da)}</b>${mese(e.da)}` : e.da.slice(0, 7) === e.a.slice(0, 7) ? `<b>${g(e.da)}–${g(e.a)}</b>${mese(e.a)}` : `<b>${g(e.da)} ${mese(e.da)}</b>al ${g(e.a)} ${mese(e.a)}`;
+  return `<div class="ev${corso ? ' ora' : ''}" style="${colore(e.sport)}"><time>${data}</time><div><p>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(e.n)}</a>` : esc(e.n)}</p><p>${esc(e.sport === 'Multisport' ? 'Più sport' : e.sport)}${e.sede || NOC[e.noc] ? ' · ' + bandiera(e.noc) + esc(e.sede && !/^TB[DC]$/.test(e.sede) ? e.sede : e.noc) : ''}</p></div>${posti(e)}</div>`;
 }
 const classifica = r => `<ol class="cl">${r.map(([p, n, noc, v]) => `<li><span>${esc(p)}</span><span>${conNoc(n, noc)}</span><span>${esc(v)}</span></li>`).join('')}</ol>`;
 function rigaGara(e) {
@@ -288,18 +333,36 @@ function rigaGara(e) {
   return `<div class="r${live ? ' live' : ''}${cambiati.has(e.id) ? ' flash' : ''}"><button class="st" data-pref="${esc(e.id)}" aria-pressed="${preferiti.has(e.id)}" aria-label="Preferita">${preferiti.has(e.id) ? '★' : '☆'}</button><div class="quando">${quando}</div><button class="apri" data-apri="${esc(e.id)}" aria-expanded="${ap}">${corpo}</button>${ap ? `<div class="dett">${e.righe?.length ? classifica(e.righe) : e.leggo ? '<p>Carico la classifica…</p>' : e.a ? '' : `<p>${e.vuota ? 'Classifica non ancora pubblicata.' : 'Nessuna classifica per ora.'}</p>`}${e.giorni ? '<p>Gara di un evento su più giorni: la federazione non indica il giorno esatto.</p>' : ''}${e.nota ? `<p>Punteggio: ${esc(e.nota)}</p>` : ''}${e.sede ? `<p>${esc(e.sede)}</p>` : ''}${e.oraSede ? '<p>Orario della città di gara.</p>' : ''}${link(e.url) ? `<p><a href="${esc(e.url)}" target="_blank" rel="noopener">Apri sul sito della fonte</a></p>` : ''}</div>` : ''}</div>`;
 }
 const ordine = {live: 0, oggi: 1, pre: 2, post: 3};
+const fraQuanto = d => { const n = Math.round(dist(d, iso(oggi()))); return n < 1 ? 'In corso' : n === 1 ? 'Domani' : `Tra ${n} giorni`; };
+const titoloEv = e => { const u = link(e.url); return u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(e.n)}</a>` : esc(e.n); };
+/* La prossima qualificazione olimpica, con le tre che seguono */
+function primoPiano() {
+  const o = iso(oggi()), l = calendario.filter(e => e.q && e.a >= o).slice(0, 4); if (!l.length) return '';
+  const [e, ...altri] = l, dove = x => x.sede && !/^TB[DC]$/.test(x.sede) ? bandiera(x.noc) + esc(x.sede) : '';
+  return `<div class="primo"><div class="g" style="${colore(e.sport)}"><p class="fra">${fraQuanto(e.da) === 'In corso' ? 'Qualificazione per LA28 in corso' : 'Prossima qualificazione per LA28: ' + fraQuanto(e.da).toLowerCase()}</p><h2>${titoloEv(e)}</h2><p class="meta">${[quandoEv(e), dove(e), e.posti ? `${e.posti} ${e.posti === 1 ? 'posto' : 'posti'} in palio` : ''].filter(Boolean).join(', ')}</p></div>${altri.length ? `<ul>${altri.map(x => `<li>${titoloEv(x)}<p>${[quandoEv(x), dove(x)].filter(Boolean).join(', ')}</p></li>`).join('')}</ul>` : ''}</div>`;
+}
+/* La striscia in alto: prima le gare in diretta, poi le prossime di oggi, i risultati appena arrivati, infine i tornei in arrivo */
+function striscia() {
+  const g = gareDi(oggi()), o = iso(oggi()), per = (s, n, f) => g.filter(e => e.stato === s).sort(f).slice(0, n);
+  const l = [...per('live', 12, () => 0), ...per('pre', 6, (a, b) => a.t - b.t), ...per('post', 6, (a, b) => (b.finale ? 1 : 0) - (a.finale ? 1 : 0) || b.t - a.t)];
+  const squadra = x => `<span class="t${x.w ? ' v' : ''}"><span>${conNoc(x.n, x.noc)}</span><b>${esc(x.s)}</b></span>`;
+  const gare = l.map(e => `<button data-vedi="${esc(e.id)}"><span class="su"><span>${esc(e.sport)}</span>${e.stato === 'live' ? `<span class="dir">${esc(e.dett && e.dett.length < 12 ? e.dett : 'Live')}</span>` : `<span>${e.stato === 'post' ? 'Finita' : e.t && !e.senzaOra && !e.piuGiorni ? ore(e.t) : 'Oggi'}</span>`}</span>${e.a ? squadra(e.a) + squadra(e.b) : `<span class="t v"><span>${esc(e.nome)}</span></span><span class="t"><span>${e.righe?.[0] ? conNoc(e.righe[0][1], e.righe[0][2]) : esc(e.comp)}</span><b>${esc(e.righe?.[0]?.[3] ?? '')}</b></span>`}</button>`);
+  const arrivo = calendario.filter(e => e.a >= o && e.sport !== 'Multisport' && dist(e.a, e.da) < 32).slice(0, Math.max(0, 10 - l.length)).map(e => `<button data-torneo="${esc(e.sport)}"><span class="su"><span>${esc(e.sport)}</span><span>${e.da <= o ? 'In corso' : quandoEv(e)}</span></span><span class="due">${esc(e.n)}</span></button>`);
+  const x = $('striscia').scrollLeft; $('striscia').innerHTML = gare.join('') + arrivo.join(''); $('striscia').scrollLeft = x;
+}
 
 /* ---------------- viste ---------------- */
 const viste = {
   oggi() {
     const g = iso(S.giorno), gare = gareFiltrate(), corso = evFiltrati(calendario.filter(e => e.da <= g && e.a >= g));
     const attesa = Object.keys(FONTI.giorno).some(k => !giornate[g]?.[k]?.t);
-    let h = '';
+    const vetrina = g === iso(oggi()) && !S.sport && !S.testo && S.filtro === 'tutte' ? primoPiano() : '', inDiretta = gare.some(e => e.stato === 'live');
+    let h = inDiretta ? '' : vetrina;
     const gruppi = Map.groupBy ? Map.groupBy(gare, e => e.sport) : gare.reduce((m, e) => m.set(e.sport, [...(m.get(e.sport) || []), e]), new Map());
     const viva = l => l.some(e => e.stato === 'live') ? 0 : 1;
     for (const [sport, l] of [...gruppi].sort((a, b) => viva(a[1]) - viva(b[1]) || a[0].localeCompare(b[0]))) {
       const comp = new Map(); l.forEach(e => comp.set(e.comp, [...(comp.get(e.comp) || []), e]));
-      h += `<section><h2>${esc(sport)}</h2>`;
+      h += `<section style="${colore(sport)}"><h2>${esc(sport)}</h2>`;
       for (const [c, x] of [...comp].sort((a, b) => viva(a[1]) - viva(b[1]) || a[0].localeCompare(b[0]))) {
         x.sort((a, b) => ordine[a.stato] - ordine[b.stato] || (a.stato === 'post' && a.molti ? !!b.finale - !!a.finale : 0) || (a.stato === 'post' && a.molti ? b.t - a.t : a.t - b.t));
         const chiave = sport + c, tanti = x.length > 14 && x.some(e => e.molti) && !S.interi.has(chiave) && !S.testo;
@@ -310,6 +373,7 @@ const viste = {
       h += '</section>';
     }
     if (!gare.length) h += `<div class="vuoto"><b>${attesa ? 'Sto leggendo le fonti…' : S.filtro === 'live' ? 'Nessuna gara in diretta in questo momento.' : 'Nessuna gara con punteggio per questa scelta.'}</b>${attesa ? '' : '<p>Cambia giorno o sport, oppure guarda i prossimi appuntamenti qui sotto.</p>'}</div>`;
+    if (inDiretta) h += vetrina;
     if (corso.length && S.filtro !== 'live') h += `<section><h2>Tornei in corso</h2>${corso.map(e => rigaEv(e, g)).join('')}</section>`;
     if (gare.length < 6 || S.sport) { const p = evFiltrati(calendario.filter(e => e.da > g)).slice(0, 8); if (p.length) h += `<section><h2>Prossimi appuntamenti</h2>${p.map(e => rigaEv(e)).join('')}</section>`; }
     if (S.sport && risultati[S.sport]?.length) h += `<section><h2>Ultimi risultati</h2>${risultati[S.sport].slice(0, 2).map(t => torneo(S.sport, t)).join('')}</section>`;
@@ -349,10 +413,10 @@ function polso() {
   $('mancano').textContent = Math.max(0, Math.ceil((Date.parse('2028-07-15T00:00Z') - Date.now()) / 864e5)) + ' giorni';
 }
 function disegna() {
-  polso();
+  polso(); striscia();
   document.querySelectorAll('#viste button').forEach(b => b.setAttribute('aria-selected', b.dataset.v === S.vista));
   const g = gareDi(S.giorno), n = s => g.filter(e => (!s || e.sport === s) && e.stato === 'live').length, tot = s => g.filter(e => !s || e.sport === s).length;
-  const voce = (s, t) => { const l = n(s), k = tot(s); return `<button data-s="${s}" aria-pressed="${S.sport === s}">${t}${l ? `<i class="l">${l} live</i>` : k ? `<i>${k}</i>` : ''}</button>`; };
+  const voce = (s, t) => { const l = n(s), k = tot(s); return `<button${s ? ` style="${colore(s)}"` : ''} data-s="${s}" aria-pressed="${S.sport === s}">${t}${l ? `<i class="l">${l} live</i>` : k ? `<i>${k}</i>` : ''}</button>`; };
   const alto = $('lato').scrollTop; $('lato').innerHTML = voce('', 'Tutti gli sport') + SPORT.map(s => voce(s.n, s.n)).join(''); $('lato').scrollTop = alto;
   if (document.activeElement !== $('scegli')) $('scegli').innerHTML = `<option value="">Tutti gli sport</option>` + SPORT.map(s => `<option${S.sport === s.n ? ' selected' : ''} value="${s.n}">${s.n}${n(s.n) ? ' · ' + n(s.n) + ' live' : tot(s.n) ? ' · ' + tot(s.n) : ''}</option>`).join('');
   const F = [['tutte', 'Tutto'], ...(S.vista === 'oggi' ? [['live', 'In diretta']] : []), ['q', 'Qualifica LA28'], ['ita', 'Italia'], ...(S.vista === 'oggi' ? [['pref', '★']] : [])];
@@ -361,7 +425,7 @@ function disegna() {
   $('cerca').hidden = S.vista === 'copertura'; $('giorni').hidden = S.vista !== 'oggi'; $('giorni').style.display = S.vista === 'oggi' ? '' : 'none';
   if (S.vista === 'oggi' && document.activeElement?.id !== 'quale') {
     const s = $('giorni').scrollLeft, gg = [-3, -2, -1, 0, 1, 2, 3].map(i => piu(oggi(), i)), fuori = !gg.some(d => +d === +S.giorno);
-    $('giorni').innerHTML = gg.map((d, i) => `<button data-g="${iso(d)}" aria-pressed="${+d === +S.giorno}">${i === 3 ? 'Oggi' : d.toLocaleDateString('it-IT', {weekday: 'short'})}<b>${d.getDate()}/${d.getMonth() + 1}</b></button>`).join('') + `<label style="${fuori ? 'background:var(--sole);color:var(--su-sole)' : ''}"><input type="date" id="quale" aria-label="Scegli un giorno" value="${iso(S.giorno)}"></label>`;
+    $('giorni').innerHTML = gg.map((d, i) => `<button data-g="${iso(d)}" aria-pressed="${+d === +S.giorno}">${i === 3 ? 'Oggi' : d.toLocaleDateString('it-IT', {weekday: 'short'})}<b>${d.getDate()}/${d.getMonth() + 1}</b></button>`).join('') + `<label${fuori ? ' class="su"' : ''}><input type="date" id="quale" aria-label="Scegli un giorno" value="${iso(S.giorno)}"></label>`;
     $('giorni').scrollLeft = s;
   }
   const fuoco = document.activeElement?.dataset?.apri || document.activeElement?.dataset?.pref;
@@ -375,6 +439,8 @@ function vai(v) { S.vista = viste[v] ? v : 'oggi'; history.replaceState(null, ''
 document.addEventListener('click', async ev => {
   const b = ev.target.closest('button'); if (!b) return; const d = b.dataset;
   if (d.v) vai(d.v);
+  else if (d.vedi) { S.giorno = oggi(); S.sport = ''; S.filtro = 'tutte'; S.testo = $('cerca').value = ''; S.interi.add((x => x.sport + x.comp)(gareDi(S.giorno).find(x => x.id === d.vedi) || {})); S.aperti.add(d.vedi); vai('oggi'); $('vista').querySelector(`[data-apri="${CSS.escape(d.vedi)}"]`)?.closest('.r').scrollIntoView({block: 'center'}); }
+  else if (d.torneo) { S.sport = d.torneo; S.filtro = 'tutte'; S.testo = $('cerca').value = ''; vai('calendario'); }
   else if ('s' in d) { S.sport = d.s; salva('sport', d.s); disegna(); scrollTo(0, 0); }
   else if (d.f) { S.filtro = d.f; disegna(); }
   else if (d.g) { const [a, m, g] = d.g.split('-'); S.giorno = new Date(a, m - 1, g); caricaGiorno(S.giorno); disegna(); }
