@@ -21,9 +21,8 @@
 "n": 10
 },
 "World Climbing": {
-"n": 0,
-"t": "2026-01-01T00:00:00Z",
-"errore": "HTTPError: 400 Client Error: Bad Request for url: https://ifsc.results.info/"
+"t": "2026-12-26T19:27:34Z",
+"n": 29
 },
 "World Triathlon": {
 "t": "2026-12-26T19:23:44Z",
@@ -38,9 +37,8 @@
 "n": 21
 },
 "Cricket internazionale (ESPN)": {
-"n": 0,
-"t": "2026-01-01T00:00:00Z",
-"errore": "HTTPError: 502 Server Error: Bad Gateway for url: https://site.web.api.espn.com/apis/v2/scoreboard/header?sport=cricket&dates=20270"
+"t": "2026-12-26T19:32:34Z",
+"n": 20
 }
 },
 "eventi": [
@@ -215,6 +213,36 @@
 "f": "Equitazione (Longines Timing)"
 },
 {
+"sport": "Cricket",
+"n": "New Zealand tour of Australia 2026/27",
+"da": "2026-12-25",
+"a": "2027-01-08",
+"sede": "",
+"noc": "",
+"url": "https://www.espncricinfo.com/live-cricket-match-schedule-fixtures",
+"f": "Cricket internazionale (ESPN)"
+},
+{
+"sport": "Cricket",
+"n": "England tour of South Africa 2026/27",
+"da": "2026-12-26",
+"a": "2027-01-16",
+"sede": "",
+"noc": "",
+"url": "https://www.espncricinfo.com/live-cricket-match-schedule-fixtures",
+"f": "Cricket internazionale (ESPN)"
+},
+{
+"sport": "Cricket",
+"n": "India Women tour of South Africa 2026/27",
+"da": "2026-12-26",
+"a": "2027-01-01",
+"sede": "",
+"noc": "",
+"url": "https://www.espncricinfo.com/live-cricket-match-schedule-fixtures",
+"f": "Cricket internazionale (ESPN)"
+},
+{
 "sport": "Equestrian",
 "n": "Jumping Mechelen · LONGINES FEI WORLD CUP™",
 "da": "2026-12-26",
@@ -235,6 +263,26 @@
 "f": "Calcio nazionali (ESPN)"
 },
 {
+"sport": "Cricket",
+"n": "Sri Lanka tour of India 2026/27",
+"da": "2026-12-27",
+"a": "2026-12-28",
+"sede": "",
+"noc": "",
+"url": "https://www.espncricinfo.com/live-cricket-match-schedule-fixtures",
+"f": "Cricket internazionale (ESPN)"
+},
+{
+"sport": "Cricket",
+"n": "Philippines Women tour Indonesia 2026/27",
+"da": "2026-12-29",
+"a": "2027-01-01",
+"sede": "",
+"noc": "",
+"url": "https://www.espncricinfo.com/live-cricket-match-schedule-fixtures",
+"f": "Cricket internazionale (ESPN)"
+},
+{
 "sport": "Football",
 "n": "Amichevoli nazionali",
 "da": "2027-01-02",
@@ -243,6 +291,16 @@
 "noc": "",
 "url": "https://www.espn.com/soccer/schedule",
 "f": "Calcio nazionali (ESPN)"
+},
+{
+"sport": "Cricket",
+"n": "Zimbabwe tour of India 2026/27",
+"da": "2027-01-03",
+"a": "2027-01-10",
+"sede": "",
+"noc": "",
+"url": "https://www.espncricinfo.com/live-cricket-match-schedule-fixtures",
+"f": "Cricket internazionale (ESPN)"
 },
 {
 "sport": "Football",
@@ -325,6 +383,16 @@
 "f": "Equitazione (Longines Timing)"
 },
 {
+"sport": "Cricket",
+"n": "Sri Lanka tour of New Zealand 2026/27",
+"da": "2027-01-15",
+"a": "2027-02-16",
+"sede": "",
+"noc": "",
+"url": "https://www.espncricinfo.com/live-cricket-match-schedule-fixtures",
+"f": "Cricket internazionale (ESPN)"
+},
+{
 "sport": "Sailing",
 "n": "World Sailing Championships - Fortaleza (Formula Kite, ILCA 6, ILCA 7, IQFOiL)",
 "da": "2027-01-15",
@@ -333,6 +401,26 @@
 "noc": "",
 "url": "fortaleza2027.sailing.org",
 "f": "World Sailing"
+},
+{
+"sport": "Cricket",
+"n": "Ireland tour of Pakistan 2026/27",
+"da": "2027-01-20",
+"a": "2027-01-25",
+"sede": "",
+"noc": "",
+"url": "https://www.espncricinfo.com/live-cricket-match-schedule-fixtures",
+"f": "Cricket internazionale (ESPN)"
+},
+{
+"sport": "Cricket",
+"n": "Australia tour of India 2026/27",
+"da": "2027-01-21",
+"a": "2027-03-04",
+"sede": "",
+"noc": "",
+"url": "https://www.espncricinfo.com/live-cricket-match-schedule-fixtures",
+"f": "Cricket internazionale (ESPN)"
 },
 {
 "sport": "Sailing",
@@ -385,6 +473,26 @@
 "f": "Equitazione (Longines Timing)"
 },
 {
+"sport": "Cricket",
+"n": "ICC Women's Champions Trophy 2026/27",
+"da": "2027-02-14",
+"a": "2027-02-27",
+"sede": "",
+"noc": "",
+"url": "https://www.espncricinfo.com/live-cricket-match-schedule-fixtures",
+"f": "Cricket internazionale (ESPN)"
+},
+{
+"sport": "Cricket",
+"n": "ICC World Test Championship",
+"da": "2027-02-14",
+"a": "2027-02-27",
+"sede": "",
+"noc": "",
+"url": "https://www.espncricinfo.com/live-cricket-match-schedule-fixtures",
+"f": "Cricket internazionale (ESPN)"
+},
+{
 "sport": "Football",
 "n": "Women's World Cup Playoff",
 "da": "2027-02-26",
@@ -433,6 +541,26 @@
 "noc": "",
 "url": "https://www.issf-sports.org/competitions/3535",
 "f": "ISSF"
+},
+{
+"sport": "Cricket",
+"n": "New Zealand Women tour of Australia 2026/27",
+"da": "2027-03-06",
+"a": "2027-03-11",
+"sede": "",
+"noc": "",
+"url": "https://www.espncricinfo.com/live-cricket-match-schedule-fixtures",
+"f": "Cricket internazionale (ESPN)"
+},
+{
+"sport": "Cricket",
+"n": "England tour of Australia [Mar 2027] 2026/27",
+"da": "2027-03-11",
+"a": "2027-03-16",
+"sede": "",
+"noc": "",
+"url": "https://www.espncricinfo.com/live-cricket-match-schedule-fixtures",
+"f": "Cricket internazionale (ESPN)"
 },
 {
 "sport": "Shooting",
@@ -515,6 +643,16 @@
 "f": "World Triathlon"
 },
 {
+"sport": "Cricket",
+"n": "Australia Women tour of South Africa 2026/27",
+"da": "2027-03-24",
+"a": "2027-04-19",
+"sede": "",
+"noc": "",
+"url": "https://www.espncricinfo.com/live-cricket-match-schedule-fixtures",
+"f": "Cricket internazionale (ESPN)"
+},
+{
 "sport": "Football",
 "n": "Qualificazioni Coppa d'Africa",
 "da": "2027-03-24",
@@ -553,6 +691,16 @@
 "noc": "",
 "url": "https://www.espn.com/soccer/schedule",
 "f": "Calcio nazionali (ESPN)"
+},
+{
+"sport": "Cricket",
+"n": "Bangladesh tour of Nepal 2026/27",
+"da": "2027-03-26",
+"a": "2027-03-31",
+"sede": "",
+"noc": "",
+"url": "https://www.espncricinfo.com/live-cricket-match-schedule-fixtures",
+"f": "Cricket internazionale (ESPN)"
 },
 {
 "sport": "Football",
@@ -603,6 +751,16 @@
 "noc": "RSA",
 "url": "https://triathlon.org/events/2027-africa-triathlon-cup-ebotse",
 "f": "World Triathlon"
+},
+{
+"sport": "Sport Climbing",
+"n": "World Climbing Series Tokyo 2027",
+"da": "2027-04-09",
+"a": "2027-04-11",
+"sede": "Tokyo",
+"noc": "JPN",
+"url": "https://ifsc.results.info/event/1544",
+"f": "World Climbing"
 },
 {
 "sport": "Triathlon",
@@ -673,6 +831,16 @@
 "noc": "",
 "url": "https://www.uipmworld.org/event/uipm-2027-pentathlon-world-cup-guiyang-i",
 "f": "UIPM"
+},
+{
+"sport": "Sport Climbing",
+"n": "World Climbing Series Keqiao 2027",
+"da": "2027-04-16",
+"a": "2027-04-18",
+"sede": "Keqiao",
+"noc": "CHN",
+"url": "https://ifsc.results.info/event/1545",
+"f": "World Climbing"
 },
 {
 "sport": "Triathlon",
@@ -785,6 +953,16 @@
 "f": "World Triathlon"
 },
 {
+"sport": "Sport Climbing",
+"n": "World Climbing Series Shanghai 2027",
+"da": "2027-04-23",
+"a": "2027-04-25",
+"sede": "Shanghai",
+"noc": "CHN",
+"url": "https://ifsc.results.info/event/1546",
+"f": "World Climbing"
+},
+{
 "sport": "Triathlon",
 "n": "2027 Europe Triathlon Cup Torremolinos",
 "da": "2027-04-24",
@@ -815,6 +993,26 @@
 "f": "World Triathlon"
 },
 {
+"sport": "Sport Climbing",
+"n": "World Climbing Europe Series Mezzolombardo 2027",
+"da": "2027-04-25",
+"a": "2027-04-25",
+"sede": "Mezzolombardo",
+"noc": "ITA",
+"url": "https://ifsc.results.info/event/1575",
+"f": "World Climbing"
+},
+{
+"sport": "Sport Climbing",
+"n": "World Climbing Series Wujiang 2027",
+"da": "2027-04-30",
+"a": "2027-05-02",
+"sede": "Wujiang",
+"noc": "CHN",
+"url": "https://ifsc.results.info/event/1547",
+"f": "World Climbing"
+},
+{
 "sport": "Triathlon",
 "n": "2027 Asia Triathlon Cup Subic Bay",
 "da": "2027-05-01",
@@ -823,6 +1021,16 @@
 "noc": "PHI",
 "url": "https://triathlon.org/events/2027-asia-triathlon-cup-subic-bay",
 "f": "World Triathlon"
+},
+{
+"sport": "Sport Climbing",
+"n": "World Climbing Europe Series Gothenburg 2027",
+"da": "2027-05-01",
+"a": "2027-05-02",
+"sede": "Gothenburg",
+"noc": "SWE",
+"url": "https://ifsc.results.info/event/1576",
+"f": "World Climbing"
 },
 {
 "sport": "Triathlon",
@@ -835,6 +1043,16 @@
 "f": "World Triathlon"
 },
 {
+"sport": "Sport Climbing",
+"n": "World Climbing Series Gunsan 2027",
+"da": "2027-05-07",
+"a": "2027-05-09",
+"sede": "Gunsan",
+"noc": "KOR",
+"url": "https://ifsc.results.info/event/1548",
+"f": "World Climbing"
+},
+{
 "sport": "Triathlon",
 "n": "2027 Europe Triathlon Cup Sevilla",
 "da": "2027-05-08",
@@ -843,6 +1061,16 @@
 "noc": "ESP",
 "url": "https://triathlon.org/events/2027-europe-triathlon-cup-sevilla",
 "f": "World Triathlon"
+},
+{
+"sport": "Sport Climbing",
+"n": "World Climbing Europe Series Nieuwegein 2027",
+"da": "2027-05-08",
+"a": "2027-05-09",
+"sede": "Nieuwegein",
+"noc": "NED",
+"url": "https://ifsc.results.info/event/1577",
+"f": "World Climbing"
 },
 {
 "sport": "Modern Pentathlon",
@@ -905,6 +1133,26 @@
 "f": "World Triathlon"
 },
 {
+"sport": "Cricket",
+"n": "Pakistan tour of England 2027",
+"da": "2027-05-15",
+"a": "2027-05-28",
+"sede": "",
+"noc": "",
+"url": "https://www.espncricinfo.com/live-cricket-match-schedule-fixtures",
+"f": "Cricket internazionale (ESPN)"
+},
+{
+"sport": "Sport Climbing",
+"n": "World Climbing Europe Series Graz 2027",
+"da": "2027-05-15",
+"a": "2027-05-16",
+"sede": "Graz",
+"noc": "AUT",
+"url": "https://ifsc.results.info/event/1579",
+"f": "World Climbing"
+},
+{
 "sport": "Triathlon",
 "n": "2027 Americas Triathlon Cup Hurricane",
 "da": "2027-05-21",
@@ -935,6 +1183,16 @@
 "f": "World Triathlon"
 },
 {
+"sport": "Sport Climbing",
+"n": "World Climbing Europe Series Žilina 2027",
+"da": "2027-05-22",
+"a": "2027-05-23",
+"sede": "Žilina",
+"noc": "SVK",
+"url": "https://ifsc.results.info/event/1580",
+"f": "World Climbing"
+},
+{
 "sport": "Triathlon",
 "n": "2027 Asia Triathlon Championships Lianyungang",
 "da": "2027-05-28",
@@ -945,6 +1203,16 @@
 "f": "World Triathlon"
 },
 {
+"sport": "Cricket",
+"n": "Bangladesh tour of England 2027",
+"da": "2027-05-28",
+"a": "2027-06-02",
+"sede": "",
+"noc": "",
+"url": "https://www.espncricinfo.com/live-cricket-match-schedule-fixtures",
+"f": "Cricket internazionale (ESPN)"
+},
+{
 "sport": "Modern Pentathlon",
 "n": "UIPM 2027 Pentathlon World Cup Final",
 "da": "2027-05-28",
@@ -953,6 +1221,16 @@
 "noc": "",
 "url": "https://www.uipmworld.org/event/uipm-2027-pentathlon-world-cup-final",
 "f": "UIPM"
+},
+{
+"sport": "Sport Climbing",
+"n": "World Climbing Series Bern 2027",
+"da": "2027-05-28",
+"a": "2027-05-30",
+"sede": "Bern",
+"noc": "SUI",
+"url": "https://ifsc.results.info/event/1549",
+"f": "World Climbing"
 },
 {
 "sport": "Triathlon",
@@ -983,6 +1261,26 @@
 "noc": "",
 "url": "https://www.sailing.org/events/",
 "f": "World Sailing"
+},
+{
+"sport": "Sport Climbing",
+"n": "World Climbing Europe Series Duisburg 2027",
+"da": "2027-05-30",
+"a": "2027-05-30",
+"sede": "Duisburg",
+"noc": "GER",
+"url": "https://ifsc.results.info/event/1582",
+"f": "World Climbing"
+},
+{
+"sport": "Sport Climbing",
+"n": "World Climbing Series Manchester 2027",
+"da": "2027-06-04",
+"a": "2027-06-06",
+"sede": "Manchester",
+"noc": "GBR",
+"url": "https://ifsc.results.info/event/1550",
+"f": "World Climbing"
 },
 {
 "sport": "Triathlon",
@@ -1033,6 +1331,26 @@
 "noc": "",
 "url": "https://www.espn.com/soccer/schedule",
 "f": "Calcio nazionali (ESPN)"
+},
+{
+"sport": "Cricket",
+"n": "ICC World Test Championship",
+"da": "2027-06-09",
+"a": "2027-06-14",
+"sede": "",
+"noc": "",
+"url": "https://www.espncricinfo.com/live-cricket-match-schedule-fixtures",
+"f": "Cricket internazionale (ESPN)"
+},
+{
+"sport": "Sport Climbing",
+"n": "World Climbing Series Innsbruck 2027",
+"da": "2027-06-09",
+"a": "2027-06-13",
+"sede": "Innsbruck",
+"noc": "AUT",
+"url": "https://ifsc.results.info/event/1551",
+"f": "World Climbing"
 },
 {
 "sport": "Triathlon",
@@ -1155,6 +1473,16 @@
 "f": "World Triathlon"
 },
 {
+"sport": "Cricket",
+"n": "Australia tour of England 2027",
+"da": "2027-06-18",
+"a": "2027-07-13",
+"sede": "",
+"noc": "",
+"url": "https://www.espncricinfo.com/live-cricket-match-schedule-fixtures",
+"f": "Cricket internazionale (ESPN)"
+},
+{
 "sport": "Triathlon",
 "n": "2027 Asia Triathlon Cup Gamagori",
 "da": "2027-06-19",
@@ -1205,6 +1533,16 @@
 "f": "World Triathlon"
 },
 {
+"sport": "Cricket",
+"n": "Australia Women tour of England 2027",
+"da": "2027-06-24",
+"a": "2027-07-15",
+"sede": "",
+"noc": "",
+"url": "https://www.espncricinfo.com/live-cricket-match-schedule-fixtures",
+"f": "Cricket internazionale (ESPN)"
+},
+{
 "sport": "Football",
 "n": "FIFA Women's World Cup",
 "da": "2027-06-24",
@@ -1233,6 +1571,16 @@
 "noc": "KAZ",
 "url": "https://triathlon.org/events/2027-asia-triathlon-cup-astana",
 "f": "World Triathlon"
+},
+{
+"sport": "Sport Climbing",
+"n": "World Climbing Europe Series Vendespace 2027",
+"da": "2027-07-02",
+"a": "2027-07-03",
+"sede": "Vendespace",
+"noc": "FRA",
+"url": "https://ifsc.results.info/event/1584",
+"f": "World Climbing"
 },
 {
 "sport": "Triathlon",
@@ -1295,6 +1643,16 @@
 "f": "World Triathlon"
 },
 {
+"sport": "Sport Climbing",
+"n": "World Climbing Series Chamonix 2027",
+"da": "2027-07-09",
+"a": "2027-07-11",
+"sede": "Chamonix",
+"noc": "FRA",
+"url": "https://ifsc.results.info/event/1552",
+"f": "World Climbing"
+},
+{
 "sport": "Basketball",
 "n": "FIBA Women's Asia Cup Division A",
 "da": "2027-07-11",
@@ -1313,6 +1671,26 @@
 "noc": "",
 "url": "https://www.sailing.org/events/",
 "f": "World Sailing"
+},
+{
+"sport": "Sport Climbing",
+"n": "World Climbing Europe Series Bytom 2027",
+"da": "2027-07-16",
+"a": "2027-07-18",
+"sede": "Bytom",
+"noc": "POL",
+"url": "https://ifsc.results.info/event/1585",
+"f": "World Climbing"
+},
+{
+"sport": "Sport Climbing",
+"n": "World Climbing Series Comunidad De Madrid 2027",
+"da": "2027-07-16",
+"a": "2027-07-17",
+"sede": "Alcobendas",
+"noc": "ESP",
+"url": "https://ifsc.results.info/event/1553",
+"f": "World Climbing"
 },
 {
 "sport": "Triathlon",
@@ -1365,6 +1743,16 @@
 "f": "World Triathlon"
 },
 {
+"sport": "Sport Climbing",
+"n": "World Climbing Europe Series Žilina 2027",
+"da": "2027-08-07",
+"a": "2027-08-08",
+"sede": "Žilina",
+"noc": "SVK",
+"url": "https://ifsc.results.info/event/1589",
+"f": "World Climbing"
+},
+{
 "sport": "Sailing",
 "n": "ILCA 6 Men's World Championship (ILCA 6)",
 "da": "2027-08-13",
@@ -1373,6 +1761,16 @@
 "noc": "",
 "url": "https://www.sailing.org/events/",
 "f": "World Sailing"
+},
+{
+"sport": "Sport Climbing",
+"n": "World Climbing Championship Brno 2027",
+"da": "2027-08-13",
+"a": "2027-08-21",
+"sede": "Brno",
+"noc": "CZE",
+"url": "https://ifsc.results.info/event/1554",
+"f": "World Climbing"
 },
 {
 "sport": "Triathlon",
@@ -1445,6 +1843,16 @@
 "f": "FIBA"
 },
 {
+"sport": "Sport Climbing",
+"n": "World Climbing Europe Series Ostermundigen 2027",
+"da": "2027-08-27",
+"a": "2027-08-28",
+"sede": "Ostermundigen",
+"noc": "SUI",
+"url": "https://ifsc.results.info/event/1590",
+"f": "World Climbing"
+},
+{
 "sport": "Triathlon",
 "n": "2027 Americas Triathlon Cup Brasília",
 "da": "2027-08-28",
@@ -1475,6 +1883,16 @@
 "f": "World Triathlon"
 },
 {
+"sport": "Sport Climbing",
+"n": "World Climbing Series Koper 2027",
+"da": "2027-09-03",
+"a": "2027-09-04",
+"sede": "Koper",
+"noc": "SLO",
+"url": "https://ifsc.results.info/event/1555",
+"f": "World Climbing"
+},
+{
 "sport": "Triathlon",
 "n": "2027 Asia Triathlon Cup Turkestan",
 "da": "2027-09-04",
@@ -1493,6 +1911,16 @@
 "noc": "TUN",
 "url": "https://triathlon.org/events/2027-africa-triathlon-cup-monastir",
 "f": "World Triathlon"
+},
+{
+"sport": "Sport Climbing",
+"n": "World Climbing Series Los Angeles 2027",
+"da": "2027-09-07",
+"a": "2027-09-12",
+"sede": "Los Angeles",
+"noc": "USA",
+"url": "https://ifsc.results.info/event/1556",
+"f": "World Climbing"
 },
 {
 "sport": "Triathlon",
@@ -1523,6 +1951,16 @@
 "noc": "ECU",
 "url": "https://triathlon.org/events/2027-americas-triathlon-cup-galapagos",
 "f": "World Triathlon"
+},
+{
+"sport": "Sport Climbing",
+"n": "World Climbing Series Paris 2027",
+"da": "2027-09-24",
+"a": "2027-09-26",
+"sede": "Paris",
+"noc": "FRA",
+"url": "https://ifsc.results.info/event/1557",
+"f": "World Climbing"
 },
 {
 "sport": "Triathlon",
@@ -1565,6 +2003,16 @@
 "f": "World Triathlon"
 },
 {
+"sport": "Sport Climbing",
+"n": "World Climbing Africa Qualifier 2027",
+"da": "2027-10-07",
+"a": "2027-10-10",
+"sede": "South Africa",
+"noc": "RSA",
+"url": "https://ifsc.results.info/event/1565",
+"f": "World Climbing"
+},
+{
 "sport": "Triathlon",
 "n": "2027 Americas Triathlon Premium Cup Quillón",
 "da": "2027-10-10",
@@ -1585,6 +2033,16 @@
 "f": "World Triathlon"
 },
 {
+"sport": "Sport Climbing",
+"n": "World Climbing Oceania Qualifier 2027",
+"da": "2027-10-14",
+"a": "2027-10-17",
+"sede": "Australia",
+"noc": "AUS",
+"url": "https://ifsc.results.info/event/1566",
+"f": "World Climbing"
+},
+{
 "sport": "Triathlon",
 "n": "2027 Europe Triathlon Cup Alanya",
 "da": "2027-10-23",
@@ -1595,6 +2053,16 @@
 "f": "World Triathlon"
 },
 {
+"sport": "Sport Climbing",
+"n": "World Climbing Oceania Qualifier Mount Maunganui 2027",
+"da": "2027-10-23",
+"a": "2027-10-24",
+"sede": "Mount Maunganui",
+"noc": "NZL",
+"url": "https://ifsc.results.info/event/1567",
+"f": "World Climbing"
+},
+{
 "sport": "Triathlon",
 "n": "2027 Europe Triathlon Cup Santa Eulària des Riu-Ibiza",
 "da": "2027-10-30",
@@ -1603,6 +2071,26 @@
 "noc": "ESP",
 "url": "https://triathlon.org/events/2027-europe-triathlon-cup-santa-eularia-des-riu-ibiza",
 "f": "World Triathlon"
+},
+{
+"sport": "Sport Climbing",
+"n": "World Climbing Europe Series Tournefeuille 2027",
+"da": "2027-10-30",
+"a": "2027-10-30",
+"sede": "Tournefeuille",
+"noc": "FRA",
+"url": "https://ifsc.results.info/event/1597",
+"f": "World Climbing"
+},
+{
+"sport": "Sport Climbing",
+"n": "World Climbing Asia Qualifier Shanghai 2027",
+"da": "2027-11-10",
+"a": "2027-11-14",
+"sede": "Shanghai",
+"noc": "CHN",
+"url": "https://ifsc.results.info/event/1568",
+"f": "World Climbing"
 },
 {
 "sport": "Triathlon",
