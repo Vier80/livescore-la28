@@ -219,6 +219,9 @@ function stessoEvento(a, b) {
   const g = genere(a.n), h = genere(b.n); if (g && h && g !== h) return false;
   const nudo = n => n.replace(/ · (PGA|LPGA|DP World) Tour$/, '').toLowerCase(); if (nudo(a.n) === nudo(b.n)) return true;
   const q = parole(b.n + ' ' + b.sede); if ([...parole(a.n + ' ' + a.sede)].some(p => q.has(p))) return true;
+  // stesse parole in altro ordine: «ISA World Surfing Games» e «Surfing ISA World Games»
+  const tutte = n => new Set(senza(nudo(n)).split(/[^a-z]+/).filter(p => p.length > 1 && p !== 'the')), u = tutte(a.n), w = tutte(b.n), com = [...u].filter(p => w.has(p)).length;
+  if (com / (u.size + w.size - com) > .5) return true;
   return /world/i.test(a.n) && /world/i.test(b.n) && /champ/i.test(a.n) && /champ/i.test(b.n);
 }
 // Due voci della stessa fonte sono due eventi diversi, salvo copie identiche; solo tra fonti diverse si cercano i doppioni.

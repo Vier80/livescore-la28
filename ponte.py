@@ -338,6 +338,12 @@ def main():
     try: dati = json.loads(file.read_text("utf-8"))
     except (OSError, ValueError): dati = {"gare": [], "eventi": []}
     lotta = Lotta()
+    if arg.prova and arg.prova.startswith("wt:"):
+        for slug in arg.prova[3:].split():
+            for giro in (1, 2):
+                t0 = time.time(); x = leggi_taekwondo([{"slug": slug, "nome": slug}]); print(f"{slug} giro {giro}: {len(x)} incontri, stati {({s: sum(g['stato'] == s for g in x) for s in ('pre', 'live', 'post')})}, {time.time() - t0:.0f}s")
+            for g in x[:4]: print("   ", g["turno"], "|", g["a"]["n"], g["a"]["noc"], g["a"]["s"], "-", g["b"]["s"], g["b"]["n"], g["b"]["noc"], g.get("nota"))
+        return
     if arg.prova:      # controllo del lettore della lotta su tornei gia' disputati: legge due volte e non pubblica niente
         for slug in arg.prova.split():
             ev = [{"slug": slug, "nome": "Wrestling U23 World Championships" if slug.startswith("u23") else slug, "da": "2026-01-01", "a": "2026-12-31"}]
