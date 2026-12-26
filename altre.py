@@ -445,6 +445,47 @@ def testo_noc(x):
     return t if re.fullmatch(r"[A-Z]{3}", t) else ""
 
 
+# ------------------------------------------------------------------ World Boxing: il servizio risultati ufficiale (xboxing.world)
+class Boxe:
+    SITO = "https://bul.xboxing.world"
+    API = SITO + "/v1/website/event/"
+
+    def voci(self, percorso, **p):
+        d = (scarica(self.API + percorso, params=p).json() or {}).get("data") or {}
+        return d.get("list") or d.get("item_list") or []
+
+    def calendario(self):
+        g = lambda t: (datetime.fromisoformat(t.replace("Z", "+00:00")) + timedelta(hours=12)).date().isoformat()      # mezzanotte della sede, scritta in UTC
+        fuori = []
+        for e in self.voci("list", page=1, page_size=100):
+            nome = pulisci(e.get("name")).replace("Word Boxing", "World Boxing")
+            if GIOVANI.search(nome) or re.search("futures", nome, re.I): continue
+            fuori.append({"sport": "Boxing", "n": nome, "da": g(e["start_time"]), "a": g(e["end_time"]), "sede": pulisci(e.get("address")), "noc": "", "url": f"{self.SITO}/schedule?matchId={e['id']}&isNationality=1", "id": e["id"]})
+        return fuori
+
+    def attive(self, ev): return [e for e in ev if attivo(e["da"], e["a"])]
+
+    def leggi(self, ev):
+        fuori, vicini = [], {(oggi() + timedelta(days=n)).isoformat() for n in (-1, 0, 1)}
+        for e in ev:
+            for s in self.voci("session/list", event_id=e["id"]):
+                if str(s.get("event_time"))[:10] in vicini: fuori += self.incontri(e, self.voci("battle/list", event_id=e["id"], session_id=s["id"]))
+        return fuori
+
+    def incontri(self, e, l):
+        fuori = []
+        for m in l:
+            if m.get("bye_status"): continue
+            r, b, w = m.get("red_reg_player_id"), m.get("blue_reg_player_id"), m.get("win_reg_player_id")
+            st = "post" if w or m.get("status") == 2 else "live" if m.get("status") == 1 else "pre"; p = lambda v: v if st != "pre" else ""
+            x = gara(f"bx{m['id']}", "Boxing", e["n"], f"{'Donne' if m.get('gender') == 'female' else 'Uomini'} · {str(m.get('weight_name') or '').replace('Kg', ' kg')}", lato(pulisci(m.get("red_player_name")).title() or "Da definire", m.get("red_boxer_country_code"), p(m.get("red_score")), bool(w) and w == r),
+                     lato(pulisci(m.get("blue_player_name")).title() or "Da definire", m.get("blue_boxer_country_code"), p(m.get("blue_score")), bool(w) and w == b), st, e["url"], sede=pulisci(m.get("ring_name")), g=str(m.get("foresee_start_time"))[:10] or oggi().isoformat())
+            if re.match(r"20\d\d-\d\d-\d\d \d\d:\d\d", str(m.get("foresee_start_time"))): x["tl"] = m["foresee_start_time"].replace(" ", "T")[:16]
+            if st == "post" and m.get("win_reason") and m["win_reason"] != "WP": x["nota"] = m["win_reason"]
+            fuori.append(x)
+        return fuori
+
+
 # ------------------------------------------------------------------ sport ancora senza punteggi: ogni 12 ore si riprova la fonte
 OGNI = 12 * 3600
 
@@ -459,20 +500,13 @@ def prova_icf():
     return (True, "il server dei risultati risponde") if r is not None and len(r.text) > 500 else (False, "il server dei risultati non risponde")
 
 
-def prova_boxe():
-    import requests
-    r = requests.get("https://bul.xboxing.world/", headers=ponte.TESTATA, timeout=20)
-    chiuso = r.status_code != 200 or re.search(r"just a moment|challenge|captcha", r.text[:4000], re.I)
-    return (False, f"il sito dei risultati non si lascia leggere (codice {r.status_code})") if chiuso else (True, "il sito dei risultati risponde: va scritto il lettore")
-
-
 def prova_3x3():
     r = scarica("https://fiba3x3.com/robots.txt")
     vieta = r is not None and re.search(r"(?im)^disallow:\s*/api", r.text)
     return (False, "FIBA vieta la lettura automatica dei dati") if vieta or r is None else (True, "FIBA non vieta piu' la lettura: va scritto il lettore")
 
 
-SONDE = {"Athletics": prova_atletica, "Canoe Slalom": prova_icf, "Canoe Sprint": prova_icf, "Boxing": prova_boxe, "3x3 Basketball": prova_3x3}
+SONDE = {"Athletics": prova_atletica, "Canoe Slalom": prova_icf, "Canoe Sprint": prova_icf, "3x3 Basketball": prova_3x3}
 
 
 def sonda(prima):
@@ -490,4 +524,4 @@ def sonda(prima):
 
 
 # nome -> (lettore, ogni quanti secondi si rilegge)
-FONTI = {"Sport acquatici": (Acqua, 30), "Hockey": (Hockey, 30), "Pallamano": (Pallamano, 30), "Softball e baseball": (Diamante, 45), "Ginnastica": (Ginnastica, 60), "Lacrosse": (Lacrosse, 60), "Atletica": (Atletica, 150)}
+FONTI = {"Sport acquatici": (Acqua, 30), "Hockey": (Hockey, 30), "Pallamano": (Pallamano, 30), "Softball e baseball": (Diamante, 45), "Ginnastica": (Ginnastica, 60), "Lacrosse": (Lacrosse, 60), "Boxe": (Boxe, 30), "Atletica": (Atletica, 150)}

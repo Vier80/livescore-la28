@@ -119,7 +119,7 @@ Basketball||D|https://www.fiba.basketball
 Beach Volleyball||DG|https://www.volleyballworld.com
 BMX Freestyle||U|https://www.uci.org
 BMX Racing||UG|https://www.uci.org
-Boxing||C|https://worldboxing.org
+Boxing||P|https://worldboxing.org
 Canoe Slalom||C|https://www.canoeicf.com
 Canoe Sprint||C|https://www.canoeicf.com
 Coastal Rowing||DG|https://worldrowing.com
@@ -229,9 +229,13 @@ function aggiungi(lista) {
   calendario.sort((a, b) => a.da.localeCompare(b.da) || a.a.localeCompare(b.a));
 }
 async function caricaCalendario() {
-  const [c, m] = await Promise.allSettled([J('calendario.json'), J('maggiori.json')]);
+  const [c, m, f] = await Promise.allSettled([J('calendario.json'), J('maggiori.json'), J('federazioni.json')]);
   if (c.value) aggiungi(c.value.eventi.filter(e => e.sport !== 'Tennis').map(e => ({sport: SPORT.find(s => s.alt === e.sport)?.n || e.sport, n: e.evento, da: e.inizio, a: e.fine || e.inizio, quando: e.anno + ', data da definire', sede: e.sede || '', noc: e.paese || '', q: true, posti: e.quota || 0, url: e.fonte_date || e.tracker || e.discussione || ''})));
   if (m.value) aggiungi(m.value.eventi.map(([sport, n, da, a, sede, noc, quando, q, url]) => ({sport, n, da, a, sede, noc, quando, q: !!q, url})));
+  if (f.value) {
+    aggiungi(f.value.eventi.map(e => ({...e})));
+    for (const [k, v] of Object.entries(f.value.fonti)) salute[`Calendario: ${k}`] = {ok: !v.errore, t: Date.parse(v.t), n: v.n, e: v.errore};
+  }
   salute['Calendario qualificazioni'] = {ok: !!c.value, t: Date.now(), n: c.value?.eventi.length, e: c.reason?.message};
   salute['Grandi eventi'] = {ok: !!m.value, t: Date.now(), n: m.value?.eventi.length, e: m.reason?.message};
   disegna();

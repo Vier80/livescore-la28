@@ -306,6 +306,14 @@ const FONTI = (() => {
     'siti ufficiali via ponte': async a => ((await leggiPonte()).eventi || []).filter(e => e.da.startsWith(a)).map(e => ev(e.sport, e.n, e.da, e.a, e.sede, e.noc, e.url)),
     judo: async a => (await gareJudo(a)).filter(c => /grand|world|masters|championships|games|olympic/i.test(c.name)).map(c => ev('Judo', c.name.replace(/\s+/g, ' '), tg(c.date_from), tg(c.date_to), c.city, c.country_short, `https://www.ijf.org/competition/${c.id_competition}`)),
     arco: async a => (await gareArco(a + '-01-01', a + '-12-31')).map(c => ev('Archery', c.Name, c.DFrom, c.DTo, c.Place, c.Country)),
+    'rugby a 7': async a => {
+      const j = await J(`https://api.wr-rims-prod.pulselive.com/rugby/v3/event?startDate=${a}-01-01&endDate=${a}-12-31&sport=mrs,wrs&pageSize=100&sort=asc`);
+      return (j.content || []).map(e => ev('Rugby Sevens', e.label.replace(/Mens/, "Men's").replace(/Womens/, "Women's"), e.start.label, e.end.label, e.abbr, '', 'https://www.svns.com'));
+    },
+    golf: async a => (await Promise.all([['pga', 'PGA Tour'], ['lpga', 'LPGA Tour'], ['eur', 'DP World Tour']].map(async ([k, n]) => {
+      const j = await J(E + 'golf/' + k + '/scoreboard?dates=' + a);
+      return (j.leagues?.[0]?.calendar || []).filter(e => e.startDate?.startsWith(a)).map(e => ev('Golf', `${e.label} · ${n}`, e.startDate.slice(0, 10), e.endDate.slice(0, 10)));
+    }))).flat(),
     remo: async a => (await gareRemo(a)).map(c => ev(/coastal|beach/i.test(c.DisplayName) ? 'Coastal Rowing' : 'Rowing', c.DisplayName, c.StartDate.slice(0, 10), c.EndDate.slice(0, 10))),
     ciclismo: async a => (await gareUci(a + '-01-01', a + '-12-31')).map(c => ev(UCI_SPORT[c.disciplineCode], c.name, c.startDate, c.endDate, c.venue, c.countryCode, `https://uci-competition.tech.uci.ch/competitions/${c.id}`)),
     volley: async a => {

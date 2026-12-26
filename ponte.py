@@ -178,6 +178,9 @@ def calendario_uww(html=None):
     for t, slug, da, a, eta, sport in EVENTO.findall(testo):
         if '"senior"' not in eta or not re.search(r'"(fs|gr|ww)"', sport) or re.search(r"postponed|cancel|beach|masters|\bU-?\d\d\b", t, re.I): continue
         fuori[slug] = {"slug": slug, "nome": pulisci(t.replace("\\u0026", "&")), "da": da, "a": a}
+    for m in re.finditer(r'"@type":"SportsEvent".{0,200}?/events/([^"/]+)".{0,300}?"name":"([^"]+)".{0,700}?"startDate":"(\d{4}-\d\d-\d\d)[^"]*","endDate":"(\d{4}-\d\d-\d\d)', testo, re.S):
+        slug, t, da, a = m.groups()
+        if slug not in fuori and not re.search(r"cancel|beach|masters|\bU-?\d\d\b|cadet|junior", t, re.I): fuori[slug] = {"slug": slug, "nome": pulisci(t.replace("\\u0026", "&")), "da": da, "a": a}
     return list(fuori.values())
 
 
