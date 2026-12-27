@@ -201,8 +201,20 @@ const NOC = Object.fromEntries('AFGAF,ALBAL,ALGDZ,ANDAD,ANGAO,ANTAG,ARGAR,ARMAM,
 const {iso, piu, J} = FONTI, $ = i => document.getElementById(i);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const link = u => /^https?:\/\//.test(u || '') ? u : '';
-const bandiera = n => { const c = NOC[n]; return c ? String.fromCodePoint(...[...c].map(x => 127397 + x.charCodeAt(0))) + ' ' : ''; };
-const conNoc = (n, noc) => bandiera(noc) + esc(n) + (noc && noc !== n && !NOC[noc] ? ` (${esc(noc)})` : '');
+const emoji = c => String.fromCodePoint(...[...c].map(x => 127397 + x.charCodeAt(0)));
+const REGNO = Object.fromEntries([['ENG', 'gbeng'], ['SCO', 'gbsct'], ['WAL', 'gbwls']].map(([n, c]) => [n, String.fromCodePoint(0x1F3F4, ...[...c].map(x => 0xE0000 + x.charCodeAt(0)), 0xE007F)]));
+const bandiera = n => REGNO[n] ? REGNO[n] + ' ' : NOC[n] ? emoji(NOC[n]) + ' ' : '';
+/* Le nazionali senza codice (calcio, cricket, basket...) si riconoscono dal nome, in inglese o in italiano */
+const pulito = s => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&/g, ' and ').replace(/\b(the|and|of|e)\b/g, ' ').replace(/[^a-z]+/g, ' ').trim();
+const PAESI = (() => {
+  const m = {}, codici = [...new Set(Object.values(NOC))];
+  for (const l of ['en', 'it']) { try { const d = new Intl.DisplayNames([l], {type: 'region'}); for (const c of codici) m[pulito(d.of(c))] = emoji(c); } catch {} }
+  for (const r of 'US:usa,united states america,stati uniti america;GB:great britain,gran bretagna,northern ireland,irlanda del nord,team gb;IE:republic ireland,ireland,irlanda;CZ:czech republic,czechia;TR:turkey,turkiye,turchia;KR:korea,korea republic,south korea,republic korea,corea del sud;KP:korea dpr,dpr korea,north korea,democratic people s republic korea,corea del nord;CN:china pr,people s republic china,china,cina;TW:chinese taipei,taiwan;HK:hong kong,hong kong china;MO:macau,macao;IR:ir iran,islamic republic iran,iran;SY:syria,syrian arab republic;RU:russia,russian federation;MD:moldova,republic moldova;MK:north macedonia,macedonia;BA:bosnia herzegovina,bosnia;CI:ivory coast,cote d ivoire,costa d avorio;CD:congo dr,dr congo,democratic republic congo,congo democratic republic;CG:congo,republic congo,congo brazzaville;CV:cape verde,cabo verde,cape verde islands;SZ:eswatini,swaziland;TL:timor leste,east timor;PS:palestine,palestina;LA:laos,lao pdr;VN:vietnam,viet nam;BN:brunei,brunei darussalam;KG:kyrgyz republic,kyrgyzstan;TZ:tanzania,united republic tanzania;GM:gambia;BS:bahamas;KN:st kitts nevis,saint kitts nevis;LC:st lucia,saint lucia;VC:st vincent grenadines,saint vincent grenadines;ST:sao tome principe;AG:antigua barbuda;TT:trinidad tobago;VI:us virgin islands,u s virgin islands;VG:british virgin islands;MM:myanmar;XK:kosovo;NL:netherlands,holland,paesi bassi,olanda;AE:uae,united arab emirates;PG:papua new guinea;SB:solomon islands;PF:tahiti,french polynesia;NC:new caledonia;GI:gibraltar;FO:faroe islands,isole faroe;GP:guadeloupe;MQ:martinique;GF:french guiana;CW:curacao;SX:sint maarten;BQ:bonaire;TC:turks caicos islands;AI:anguilla;MS:montserrat;MV:maldives;JE:jersey;GG:guernsey;IM:isle man;GL:greenland'.split(';')) { const [c, l] = r.split(':'); if (l) for (const n of l.split(',')) m[pulito(n)] = emoji(c); }
+  m.england = m.inghilterra = REGNO.ENG; m.scotland = m.scozia = REGNO.SCO; m.wales = m.galles = REGNO.WAL;
+  return m;
+})();
+const bandieraNome = n => { const p = pulito((n || '').replace(/\s+(women|men|w|m|a|b|xi|7s|sevens|u-?\d\d|under[- ]?\d\ds?|\d+)(?=\s|$)/gi, ' ')); return PAESI[p] ? PAESI[p] + ' ' : ''; };
+const conNoc = (n, noc) => { const b = bandiera(noc) || bandieraNome(n); return b + esc(n) + (noc && noc !== n && !b ? ` (${esc(noc)})` : ''); };
 const leggi = (k, d) => { try { return JSON.parse(localStorage.getItem('ls28-' + k)) ?? d; } catch { return d; } };
 const salva = (k, v) => { try { localStorage.setItem('ls28-' + k, JSON.stringify(v)); } catch {} };
 const oggi = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
