@@ -228,9 +228,9 @@
    "",
    "Yerevan",
    "ARM",
-   "settembre 2027",
+   "21 settembre - 3 ottobre 2027, da confermare",
    1,
-   "https://en.wikipedia.org/wiki/World_Weightlifting_Championships"
+   "https://sportaran.com/en/post/armeniya-poluchila-flag-chm-po-tyazhyoloj-atletike-arutyunyan-nazval-daty-turnira-v-erevane/"
   ],
   [
    "Weightlifting",
@@ -325,11 +325,11 @@
    "The Open Championship",
    "2027-07-15",
    "2027-07-18",
-   "Royal Birkdale",
+   "St Andrews",
    "GBR",
    "",
    0,
-   "https://en.wikipedia.org/wiki/2027_in_sports"
+   "https://www.skysports.com/golf/news/12040/13563739/golf-majors-in-2027-schedule-dates-venues-for-the-open-us-open-ryder-cup-and-more"
   ],
   [
    "Golf",
@@ -345,13 +345,13 @@
   [
    "Multisport",
    "African Games 2027",
-   "",
-   "",
+   "2027-08-27",
+   "2027-09-10",
    "Il Cairo",
    "EGY",
-   "2027, date da confermare",
    "",
-   "https://en.wikipedia.org/wiki/2027_in_sports"
+   0,
+   "https://obusports.org/2026/07/01/au-confirms-dates-for-2027-african-games-in-cairo/"
   ],
   [
    "Multisport",
@@ -891,6 +891,28 @@
    "",
    0,
    "https://www.worldathletics.org/en/competitions/calendar-results/results/7248683"
+  ],
+  [
+   "Athletics",
+   "European Athletics Team Championships (prima divisione)",
+   "2027-06-25",
+   "2027-06-27",
+   "Istanbul",
+   "TUR",
+   "",
+   0,
+   "https://en.wikipedia.org/wiki/2027_European_Athletics_Team_Championships"
+  ],
+  [
+   "Athletics",
+   "African Athletics Championships 2028",
+   "",
+   "",
+   "",
+   "BOT",
+   "2028, date da confermare",
+   0,
+   "https://www.mozzartsport.co.ke/athletics/news/2028-caa-africa-senior-championships-hosts-revealed/65288"
   ],
   [
    "Athletics",
@@ -1720,13 +1742,24 @@
   [
    "3x3 Basketball",
    "FIBA 3x3 World Cup 2027",
-   "",
-   "",
+   "2027-06-14",
+   "2027-06-20",
    "Singapore",
    "SGP",
-   "giugno 2027",
+   "",
    0,
    "https://en.wikipedia.org/wiki/2027_FIBA_3x3_World_Cup"
+  ],
+  [
+   "3x3 Basketball",
+   "FIBA 3x3 Asia Cup 2027",
+   "2027-03-31",
+   "2027-04-04",
+   "Ulaanbaatar",
+   "MGL",
+   "",
+   0,
+   "https://oca.asia/news/6399-mongolia-to-host-fiba-3x3-asia-cup-2027.html"
   ],
   [
    "Weightlifting",
@@ -1762,6 +1795,17 @@
    "https://weightliftinghouse.tv/"
   ],
   [
+   "Weightlifting",
+   "Weightlifting Oceania Championships 2027 (Pacific Games)",
+   "2027-07-26",
+   "2027-07-30",
+   "Pirae, Tahiti",
+   "TAH",
+   "",
+   1,
+   "https://iwf.sport/index.php"
+  ],
+  [
    "Boxing",
    "World Boxing Championships Astana 2027",
    "2027-04-10",
@@ -1769,7 +1813,7 @@
    "Astana",
    "KAZ",
    "",
-   0,
+   1,
    "https://worldboxing.org/wp-content/uploads/2026/11/World_Boxing_Championships_Astana_2027_Event_Invitation_Information_v1.pdf"
   ],
   [
@@ -1804,6 +1848,83 @@
    "dicembre 2027",
    0,
    "https://worldboxing.org/world-boxing-opens-bidding-process-for-three-year-competition-calendar-covering-19-events-from-2027-2029/"
+  ],
+  [
+   "Boxing",
+   "Qualificazione olimpica Africa",
+   "2027-07-09",
+   "2027-07-19",
+   "Accra",
+   "GHA",
+   "",
+   1,
+   "https://worldboxing.org/calendar/olympic-qualification-series-for-africa-accra-gha/"
+  ],
+  [
+   "Boxing",
+   "Qualificazione olimpica Asia",
+   "2027-09-10",
+   "2027-09-20",
+   "Guiyang",
+   "CHN",
+   "",
+   1,
+   "https://worldboxing.org/calendar/"
+  ],
+  [
+   "Boxing",
+   "Qualificazione olimpica Oceania",
+   "2027-10-23",
+   "2027-10-31",
+   "Apia",
+   "SAM",
+   "",
+   1,
+   "https://worldboxing.org/calendar/"
+  ],
+  [
+   "Boxing",
+   "Qualificazione olimpica Americhe",
+   "2027-11-04",
+   "2027-11-14",
+   "Ontario, California",
+   "USA",
+   "",
+   1,
+   "https://worldboxing.org/calendar/"
+  ],
+  [
+   "Boxing",
+   "Qualificazione olimpica mondiale 1",
+   "2028-03-05",
+   "2028-03-21",
+   "Roma",
+   "ITA",
+   "",
+   1,
+   "https://worldboxing.org/calendar/list/page/2/"
+  ],
+  [
+   "Boxing",
+   "Qualificazione olimpica mondiale 2",
+   "2028-05-11",
+   "2028-05-25",
+   "Budapest",
+   "HUN",
+   "",
+   1,
+   "https://worldboxing.org/calendar/list/page/2/"
+  ],
+  [
+   "Boxing",
+   "World Boxing Cup 2028 · Stage 2",
+   "2028-06-15",
+   "2028-06-25",
+   "Guiyang",
+   "CHN",
+   "",
+   0,
+   "https://worldboxing.org/calendar/list/page/2/"
   ],
   [
    "Taekwondo",
