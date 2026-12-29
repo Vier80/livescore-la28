@@ -1,45 +1,44 @@
 {
 "fonti": {
 "FIBA": {
-"t": "2026-12-28T10:27:44Z",
+"t": "2026-12-29T10:06:33Z",
 "n": 16
 },
 "ISSF": {
-"t": "2026-12-28T10:27:44Z",
+"t": "2026-12-29T10:06:33Z",
 "n": 3
 },
 "UIPM": {
-"t": "2026-12-28T10:27:46Z",
+"t": "2026-12-29T10:06:34Z",
 "n": 6
 },
 "Equitazione (Longines Timing)": {
-"t": "2026-12-28T10:27:47Z",
-"n": 12
+"t": "2026-12-29T10:06:36Z",
+"n": 81
 },
 "World Sailing": {
-"t": "2026-12-28T10:27:50Z",
+"t": "2026-12-29T10:06:38Z",
 "n": 10
 },
 "World Climbing": {
-"t": "2026-12-28T10:27:58Z",
+"t": "2026-12-29T10:06:45Z",
 "n": 29
 },
 "World Triathlon": {
-"t": "2026-12-28T10:30:48Z",
+"t": "2026-12-29T10:09:20Z",
 "n": 95
 },
 "World Skate": {
-"t": "2026-12-28T10:30:49Z",
+"t": "2026-12-29T10:09:21Z",
 "n": 2
 },
 "Calcio nazionali (ESPN)": {
-"t": "2026-12-28T10:31:45Z",
+"t": "2026-12-29T10:10:16Z",
 "n": 20
 },
 "Cricket internazionale (ESPN)": {
-"t": "2026-12-27T09:39:59Z",
-"n": 20,
-"errore": "HTTPError: 502 Server Error: Bad Gateway for url: https://site.web.api.espn.com/apis/v2/scoreboard/header?sport=cricket&dates=20270"
+"t": "2026-12-29T10:12:59Z",
+"n": 20
 }
 },
 "eventi": [
@@ -160,7 +159,7 @@
 "a": "2026-11-29",
 "sede": "Madrid",
 "noc": "ESP",
-"url": "http://results.hippodata.de/2026/2724/html/en/longinestiming/index.html?v=1798453666&lang=auto&tz=Europe%2FRome",
+"url": "http://results.hippodata.de/2026/2724/html/en/longinestiming/index.html?v=1798538795&lang=auto&tz=Europe%2FRome",
 "f": "Equitazione (Longines Timing)"
 },
 {
@@ -170,7 +169,7 @@
 "a": "2026-11-29",
 "sede": "Chengdu",
 "noc": "CHN",
-"url": "http://results.hippodata.de/2026/2709/html/en/longinestiming/index.html?v=1798453666&lang=auto&tz=Europe%2FRome",
+"url": "http://results.hippodata.de/2026/2709/html/en/longinestiming/index.html?v=1798538795&lang=auto&tz=Europe%2FRome",
 "f": "Equitazione (Longines Timing)"
 },
 {
@@ -190,7 +189,7 @@
 "a": "2026-12-06",
 "sede": "A Coruña",
 "noc": "ESP",
-"url": "http://results.hippodata.de/2026/2725/html/en/longinestiming/index.html?v=1798453666&lang=auto&tz=Europe%2FRome",
+"url": "http://results.hippodata.de/2026/2725/html/en/longinestiming/index.html?v=1798538795&lang=auto&tz=Europe%2FRome",
 "f": "Equitazione (Longines Timing)"
 },
 {
@@ -200,7 +199,7 @@
 "a": "2026-12-21",
 "sede": "London",
 "noc": "GBR",
-"url": "http://results.hippodata.de/2026/2728/html/en/longinestiming/index.html?v=1798453666&lang=auto&tz=Europe%2FRome",
+"url": "http://results.hippodata.de/2026/2728/html/en/longinestiming/index.html?v=1798538795&lang=auto&tz=Europe%2FRome",
 "f": "Equitazione (Longines Timing)"
 },
 {
@@ -210,7 +209,7 @@
 "a": "2026-12-20",
 "sede": "Abu Dhabi",
 "noc": "UAE",
-"url": "http://results.hippodata.de/2026/2749/html/en/longinestiming/index.html?v=1798453666&lang=auto&tz=Europe%2FRome",
+"url": "http://results.hippodata.de/2026/2749/html/en/longinestiming/index.html?v=1798538795&lang=auto&tz=Europe%2FRome",
 "f": "Equitazione (Longines Timing)"
 },
 {
@@ -240,18 +239,8 @@
 "a": "2026-12-30",
 "sede": "Mechelen",
 "noc": "BEL",
-"url": "http://results.hippodata.de/2026/2729/html/en/longinestiming/index.html?v=1798453666&lang=auto&tz=Europe%2FRome",
+"url": "http://results.hippodata.de/2026/2729/html/en/longinestiming/index.html?v=1798538795&lang=auto&tz=Europe%2FRome",
 "f": "Equitazione (Longines Timing)"
-},
-{
-"sport": "Cricket",
-"n": "Sri Lanka tour of India 2026/27",
-"da": "2026-12-27",
-"a": "2026-12-28",
-"sede": "",
-"noc": "",
-"url": "https://www.espncricinfo.com/live-cricket-match-schedule-fixtures",
-"f": "Cricket internazionale (ESPN)"
 },
 {
 "sport": "Cricket",
@@ -294,6 +283,16 @@
 "f": "Cricket internazionale (ESPN)"
 },
 {
+"sport": "Cricket",
+"n": "Falkland Islands Women tour St Helena 2026/27",
+"da": "2027-01-06",
+"a": "2027-01-12",
+"sede": "",
+"noc": "",
+"url": "https://www.espncricinfo.com/live-cricket-match-schedule-fixtures",
+"f": "Cricket internazionale (ESPN)"
+},
+{
 "sport": "Football",
 "n": "AFC Asian Cup",
 "da": "2027-01-07",
@@ -305,12 +304,12 @@
 },
 {
 "sport": "Equestrian",
-"n": "Abu Dhabi CSI5*-W",
+"n": "Abu Dhabi CSI5*-W · LONGINES FEI WORLD CUP™",
 "da": "2027-01-07",
 "a": "2027-01-10",
 "sede": "Abu Dhabi",
 "noc": "UAE",
-"url": "http://results.hippodata.de/2027/2754/html/en/longinestiming/index.html?v=1798453667&lang=auto&tz=Europe%2FRome",
+"url": "http://results.hippodata.de/2027/2754/html/en/longinestiming/index.html?v=1798538795&lang=auto&tz=Europe%2FRome",
 "f": "Equitazione (Longines Timing)"
 },
 {
@@ -320,7 +319,7 @@
 "a": "2027-01-10",
 "sede": "Basel",
 "noc": "SUI",
-"url": "https://www.longinestiming.com",
+"url": "http://results.hippodata.de/2027/2753/html/en/longinestiming/index.html?v=1798538795&lang=auto&tz=Europe%2FRome",
 "f": "Equitazione (Longines Timing)"
 },
 {
@@ -344,6 +343,16 @@
 "f": "Calcio nazionali (ESPN)"
 },
 {
+"sport": "Equestrian",
+"n": "Andalucía Pre-Sunshine Tour - Week I",
+"da": "2027-01-13",
+"a": "2027-01-17",
+"sede": "Vejer de la Frontera",
+"noc": "ESP",
+"url": "http://results.hippodata.de/2027/2757/html/en/longinestiming/index.html?v=1798538795&lang=auto&tz=Europe%2FRome",
+"f": "Equitazione (Longines Timing)"
+},
+{
 "sport": "Shooting",
 "n": "ISSF Grand Prix 10m",
 "da": "2027-01-13",
@@ -360,17 +369,27 @@
 "a": "2027-01-17",
 "sede": "Leipzig",
 "noc": "GER",
-"url": "http://results.hippodata.de/2027/2748/html/en/longinestiming/index.html?v=1798453667&lang=auto&tz=Europe%2FRome",
+"url": "http://results.hippodata.de/2027/2748/html/en/longinestiming/index.html?v=1798538795&lang=auto&tz=Europe%2FRome",
 "f": "Equitazione (Longines Timing)"
 },
 {
 "sport": "Equestrian",
-"n": "UAE President’s Cup",
+"n": "UAE President's Cup",
 "da": "2027-01-13",
 "a": "2027-01-17",
 "sede": "Abu Dhabi",
 "noc": "UAE",
-"url": "http://results.hippodata.de/2027/2755/html/en/longinestiming/index.html?v=1798453667&lang=auto&tz=Europe%2FRome",
+"url": "http://results.hippodata.de/2027/2755/html/en/longinestiming/index.html?v=1798538795&lang=auto&tz=Europe%2FRome",
+"f": "Equitazione (Longines Timing)"
+},
+{
+"sport": "Equestrian",
+"n": "Longines China Jumping Final",
+"da": "2027-01-14",
+"a": "2027-01-17",
+"sede": "Guangdong - Camelot",
+"noc": "CHN",
+"url": "https://www.longinestiming.com",
 "f": "Equitazione (Longines Timing)"
 },
 {
@@ -394,6 +413,16 @@
 "f": "World Sailing"
 },
 {
+"sport": "Equestrian",
+"n": "Andalucía Pre-Sunshine Tour - Week II",
+"da": "2027-01-20",
+"a": "2027-01-24",
+"sede": "Vejer de la Frontera",
+"noc": "ESP",
+"url": "http://results.hippodata.de/2027/2758/html/en/longinestiming/index.html?v=1798538795&lang=auto&tz=Europe%2FRome",
+"f": "Equitazione (Longines Timing)"
+},
+{
 "sport": "Cricket",
 "n": "Ireland tour of Pakistan 2026/27",
 "da": "2027-01-20",
@@ -402,6 +431,16 @@
 "noc": "",
 "url": "https://www.espncricinfo.com/live-cricket-match-schedule-fixtures",
 "f": "Cricket internazionale (ESPN)"
+},
+{
+"sport": "Equestrian",
+"n": "Abu Dhabi CSI4*-W · LONGINES FEI WORLD CUP™",
+"da": "2027-01-21",
+"a": "2027-01-24",
+"sede": "Abu Dhabi",
+"noc": "UAE",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
 },
 {
 "sport": "Cricket",
@@ -425,11 +464,31 @@
 },
 {
 "sport": "Equestrian",
+"n": "Jumping Amsterdam",
+"da": "2027-01-28",
+"a": "2027-01-31",
+"sede": "Amsterdam",
+"noc": "NED",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
+},
+{
+"sport": "Equestrian",
 "n": "Longines Hong Kong International Horse Show",
 "da": "2027-01-28",
 "a": "2027-01-31",
 "sede": "Hong Kong",
 "noc": "HKG",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
+},
+{
+"sport": "Equestrian",
+"n": "Sharjah Nations Cup",
+"da": "2027-01-28",
+"a": "2027-01-31",
+"sede": "Sharjah",
+"noc": "UAE",
 "url": "https://www.longinestiming.com",
 "f": "Equitazione (Longines Timing)"
 },
@@ -455,11 +514,51 @@
 },
 {
 "sport": "Equestrian",
+"n": "Andalucía Sunshine Tour - Week 1",
+"da": "2027-02-01",
+"a": "2027-02-07",
+"sede": "Vejer de la Frontera",
+"noc": "ESP",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
+},
+{
+"sport": "Equestrian",
+"n": "Longines FEI Jumping World Cup™ Thermal · LONGINES FEI WORLD CUP™",
+"da": "2027-02-02",
+"a": "2027-02-07",
+"sede": "Thermal",
+"noc": "USA",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
+},
+{
+"sport": "Equestrian",
 "n": "Jumping International de Bordeaux · LONGINES FEI WORLD CUP™",
 "da": "2027-02-04",
 "a": "2027-02-07",
 "sede": "Bordeaux",
 "noc": "FRA",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
+},
+{
+"sport": "Equestrian",
+"n": "Andalucía Sunshine Tour - Week 2",
+"da": "2027-02-08",
+"a": "2027-02-14",
+"sede": "Vejer de la Frontera",
+"noc": "ESP",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
+},
+{
+"sport": "Equestrian",
+"n": "Longines League of Nations™ - Abu Dhabi · LONGINES FEI NATIONS CUP™ JUMPING",
+"da": "2027-02-10",
+"a": "2027-02-14",
+"sede": "Abu Dhabi",
+"noc": "UAE",
 "url": "https://www.longinestiming.com",
 "f": "Equitazione (Longines Timing)"
 },
@@ -484,6 +583,56 @@
 "f": "Cricket internazionale (ESPN)"
 },
 {
+"sport": "Equestrian",
+"n": "Andalucía Sunshine Tour - Week 3",
+"da": "2027-02-15",
+"a": "2027-02-21",
+"sede": "Vejer de la Frontera",
+"noc": "ESP",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
+},
+{
+"sport": "Equestrian",
+"n": "Longines FEI Jumping World Cup™ Ocala · LONGINES FEI WORLD CUP™",
+"da": "2027-02-16",
+"a": "2027-02-21",
+"sede": "Ocala, FL",
+"noc": "USA",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
+},
+{
+"sport": "Equestrian",
+"n": "H.H. Sharjah Ruler Cup",
+"da": "2027-02-18",
+"a": "2027-02-21",
+"sede": "Sharjah",
+"noc": "UAE",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
+},
+{
+"sport": "Equestrian",
+"n": "Andalucía Sunshine Tour - Week 4",
+"da": "2027-02-24",
+"a": "2027-02-28",
+"sede": "Vejer de la Frontera",
+"noc": "ESP",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
+},
+{
+"sport": "Equestrian",
+"n": "CHI Al Shaqab presented by Longines",
+"da": "2027-02-24",
+"a": "2027-02-28",
+"sede": "Doha",
+"noc": "QAT",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
+},
+{
 "sport": "Football",
 "n": "Women's World Cup Playoff",
 "da": "2027-02-26",
@@ -504,6 +653,16 @@
 "f": "World Triathlon"
 },
 {
+"sport": "Equestrian",
+"n": "Andalucía Sunshine Tour - Week 5",
+"da": "2027-03-01",
+"a": "2027-03-07",
+"sede": "Vejer de la Frontera",
+"noc": "ESP",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
+},
+{
 "sport": "Football",
 "n": "UEFA Women's Nations League",
 "da": "2027-03-02",
@@ -512,6 +671,16 @@
 "noc": "",
 "url": "https://www.espn.com/soccer/schedule",
 "f": "Calcio nazionali (ESPN)"
+},
+{
+"sport": "Equestrian",
+"n": "Helsinki International Horse Show · LONGINES FEI WORLD CUP™",
+"da": "2027-03-04",
+"a": "2027-03-07",
+"sede": "Helsinki Messukeskus",
+"noc": "FIN",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
 },
 {
 "sport": "Triathlon",
@@ -544,6 +713,16 @@
 "f": "Cricket internazionale (ESPN)"
 },
 {
+"sport": "Equestrian",
+"n": "Andalucía Sunshine Tour - Week 6",
+"da": "2027-03-08",
+"a": "2027-03-14",
+"sede": "Vejer de la Frontera",
+"noc": "ESP",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
+},
+{
 "sport": "Cricket",
 "n": "England tour of Australia [Mar 2027] 2026/27",
 "da": "2027-03-11",
@@ -572,6 +751,26 @@
 "noc": "ZIM",
 "url": "https://triathlon.org/events/2027-africa-triathlon-cup-troutbeck",
 "f": "World Triathlon"
+},
+{
+"sport": "Equestrian",
+"n": "Andalucía Sunshine Tour - Week 7",
+"da": "2027-03-15",
+"a": "2027-03-21",
+"sede": "Vejer de la Frontera",
+"noc": "ESP",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
+},
+{
+"sport": "Equestrian",
+"n": "Longines League of Nations™ Ocala · LONGINES FEI NATIONS CUP™ JUMPING",
+"da": "2027-03-16",
+"a": "2027-03-21",
+"sede": "Ocala, FL",
+"noc": "USA",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
 },
 {
 "sport": "Modern Pentathlon",
@@ -632,6 +831,16 @@
 "noc": "AUS",
 "url": "https://triathlon.org/events/2027-t100-gold-coast-world-championship",
 "f": "World Triathlon"
+},
+{
+"sport": "Equestrian",
+"n": "Gothenburg Horse Show · LONGINES FEI WORLD CUP™",
+"da": "2027-03-22",
+"a": "2027-03-28",
+"sede": "Gothenburg",
+"noc": "SWE",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
 },
 {
 "sport": "Cricket",
@@ -914,6 +1123,16 @@
 "f": "Calcio nazionali (ESPN)"
 },
 {
+"sport": "Equestrian",
+"n": "Longines EEF Nations Cup Lier · LONGINES FEI NATIONS CUP™ JUMPING",
+"da": "2027-04-21",
+"a": "2027-04-25",
+"sede": "Lier",
+"noc": "BEL",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
+},
+{
 "sport": "Modern Pentathlon",
 "n": "UIPM 2027 Pentathlon World Cup-Guiyang II",
 "da": "2027-04-21",
@@ -994,6 +1213,16 @@
 "f": "World Climbing"
 },
 {
+"sport": "Equestrian",
+"n": "Longines EEF Nations Cup Mannheim · LONGINES FEI NATIONS CUP™ JUMPING",
+"da": "2027-04-28",
+"a": "2027-05-04",
+"sede": "Mannheim",
+"noc": "GER",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
+},
+{
 "sport": "Sport Climbing",
 "n": "World Climbing Series Wujiang 2027",
 "da": "2027-04-30",
@@ -1022,6 +1251,36 @@
 "noc": "SWE",
 "url": "https://ifsc.results.info/event/1576",
 "f": "World Climbing"
+},
+{
+"sport": "Equestrian",
+"n": "Longines FEI Jumping World Cup™ China League · LONGINES FEI WORLD CUP™",
+"da": "2027-05-02",
+"a": "2027-05-05",
+"sede": "Beijing – Equuleus",
+"noc": "CHN",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
+},
+{
+"sport": "Equestrian",
+"n": "Deutsches Spring- und Dressur-Derby Hamburg",
+"da": "2027-05-05",
+"a": "2027-05-09",
+"sede": "Hamburg",
+"noc": "GER",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
+},
+{
+"sport": "Equestrian",
+"n": "Longines Versilia Horse Show",
+"da": "2027-05-05",
+"a": "2027-05-09",
+"sede": "Lido di Camaiore, Versilia",
+"noc": "ITA",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
 },
 {
 "sport": "Triathlon",
@@ -1064,6 +1323,16 @@
 "f": "World Climbing"
 },
 {
+"sport": "Equestrian",
+"n": "Longines EEF Nations Cup Bedizzole · LONGINES FEI NATIONS CUP™ JUMPING",
+"da": "2027-05-12",
+"a": "2027-05-16",
+"sede": "Borgo La Caccia - Bedizzole",
+"noc": "ITA",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
+},
+{
 "sport": "Modern Pentathlon",
 "n": "UIPM 2027 Pentathlon World Cup",
 "da": "2027-05-12",
@@ -1082,6 +1351,16 @@
 "noc": "",
 "url": "https://www.uipmworld.org/event/2027-south-american-open-senior-championships",
 "f": "UIPM"
+},
+{
+"sport": "Equestrian",
+"n": "Longines PfingstTurnier Wiesbaden",
+"da": "2027-05-14",
+"a": "2027-05-17",
+"sede": "Wiesbaden",
+"noc": "GER",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
 },
 {
 "sport": "Triathlon",
@@ -1144,6 +1423,16 @@
 "f": "World Climbing"
 },
 {
+"sport": "Equestrian",
+"n": "Longines EEF Nations Cup Martofte · LONGINES FEI NATIONS CUP™ JUMPING",
+"da": "2027-05-19",
+"a": "2027-05-23",
+"sede": "Martofte",
+"noc": "DEN",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
+},
+{
 "sport": "Triathlon",
 "n": "2027 Americas Triathlon Cup Hurricane",
 "da": "2027-05-21",
@@ -1182,6 +1471,16 @@
 "noc": "SVK",
 "url": "https://ifsc.results.info/event/1580",
 "f": "World Climbing"
+},
+{
+"sport": "Equestrian",
+"n": "Longines EEF Nations Cup Deauville · LONGINES FEI NATIONS CUP™ JUMPING",
+"da": "2027-05-26",
+"a": "2027-05-30",
+"sede": "Deauville",
+"noc": "FRA",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
 },
 {
 "sport": "Triathlon",
@@ -1264,6 +1563,36 @@
 "f": "World Climbing"
 },
 {
+"sport": "Equestrian",
+"n": "Longines EEF Nations Cup Thessaloniki · LONGINES FEI NATIONS CUP™ JUMPING",
+"da": "2027-06-02",
+"a": "2027-06-06",
+"sede": "Thessaloniki",
+"noc": "GRE",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
+},
+{
+"sport": "Equestrian",
+"n": "Longines BALVE OPTIMUM",
+"da": "2027-06-03",
+"a": "2027-06-06",
+"sede": "Balve",
+"noc": "GER",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
+},
+{
+"sport": "Equestrian",
+"n": "Longines CSIO St. Gallen",
+"da": "2027-06-03",
+"a": "2027-06-06",
+"sede": "St.Gallen",
+"noc": "SUI",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
+},
+{
 "sport": "Sport Climbing",
 "n": "World Climbing Series Manchester 2027",
 "da": "2027-06-04",
@@ -1332,6 +1661,26 @@
 "noc": "",
 "url": "https://www.espncricinfo.com/live-cricket-match-schedule-fixtures",
 "f": "Cricket internazionale (ESPN)"
+},
+{
+"sport": "Equestrian",
+"n": "Longines EEF Nations Cup Drammen · LONGINES FEI NATIONS CUP™ JUMPING",
+"da": "2027-06-09",
+"a": "2027-06-13",
+"sede": "Drammen",
+"noc": "NOR",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
+},
+{
+"sport": "Equestrian",
+"n": "Longines EEF Nations Cup Samorin · LONGINES FEI NATIONS CUP™ JUMPING",
+"da": "2027-06-09",
+"a": "2027-06-13",
+"sede": "Samorin",
+"noc": "SVK",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
 },
 {
 "sport": "Sport Climbing",
@@ -1414,6 +1763,16 @@
 "f": "FIBA"
 },
 {
+"sport": "Equestrian",
+"n": "Longines Luhmühlen Horse Trials",
+"da": "2027-06-16",
+"a": "2027-06-20",
+"sede": "Luhmühlen",
+"noc": "GER",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
+},
+{
 "sport": "Football",
 "n": "UEFA Euro U21",
 "da": "2027-06-16",
@@ -1422,6 +1781,16 @@
 "noc": "",
 "url": "https://www.espn.com/soccer/schedule",
 "f": "Calcio nazionali (ESPN)"
+},
+{
+"sport": "Equestrian",
+"n": "Longines League of Nations™ Rotterdam · LONGINES FEI NATIONS CUP™ JUMPING",
+"da": "2027-06-17",
+"a": "2027-06-20",
+"sede": "Rotterdam",
+"noc": "NED",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
 },
 {
 "sport": "Triathlon",
@@ -1524,10 +1893,20 @@
 "f": "World Triathlon"
 },
 {
+"sport": "Equestrian",
+"n": "Longines EEF Nations Cup Budapest - Semi Final · LONGINES FEI NATIONS CUP™ JUMPING",
+"da": "2027-06-23",
+"a": "2027-06-27",
+"sede": "Budapest",
+"noc": "HUN",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
+},
+{
 "sport": "Cricket",
 "n": "Australia Women tour of England 2027",
 "da": "2027-06-24",
-"a": "2027-07-15",
+"a": "2027-07-18",
 "sede": "",
 "noc": "",
 "url": "https://www.espncricinfo.com/live-cricket-match-schedule-fixtures",
@@ -1537,7 +1916,7 @@
 "sport": "Football",
 "n": "FIFA Women's World Cup",
 "da": "2027-06-24",
-"a": "2027-07-13",
+"a": "2027-07-16",
 "sede": "",
 "noc": "",
 "url": "https://www.espn.com/soccer/schedule",
@@ -1654,6 +2033,26 @@
 "f": "FIBA"
 },
 {
+"sport": "Equestrian",
+"n": "Casas Novas - Summer Edition",
+"da": "2027-07-15",
+"a": "2027-07-18",
+"sede": "A Coruña",
+"noc": "ESP",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
+},
+{
+"sport": "Equestrian",
+"n": "Summer Classic",
+"da": "2027-07-15",
+"a": "2027-07-18",
+"sede": "Valkenswaard",
+"noc": "NED",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
+},
+{
 "sport": "Sailing",
 "n": "Pan American Games (49er, 49erFX, Formula Kite, ILCA 6, ILCA 7, IQFOiL, Nacra 17)",
 "da": "2027-07-16",
@@ -1724,6 +2123,46 @@
 "f": "World Triathlon"
 },
 {
+"sport": "Equestrian",
+"n": "Longines EEF Nations Cup Peelbergen - Semi Final · LONGINES FEI NATIONS CUP™ JUMPING",
+"da": "2027-07-28",
+"a": "2027-08-01",
+"sede": "Kronenberg",
+"noc": "NED",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
+},
+{
+"sport": "Equestrian",
+"n": "Longines Global Future Champions",
+"da": "2027-07-29",
+"a": "2027-08-01",
+"sede": "Valkenswaard",
+"noc": "NED",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
+},
+{
+"sport": "Equestrian",
+"n": "FEI North American Youth Championships",
+"da": "2027-08-02",
+"a": "2027-08-08",
+"sede": "Williamsburg, MI (Traverse City)",
+"noc": "USA",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
+},
+{
+"sport": "Equestrian",
+"n": "Longines Deauville Classic",
+"da": "2027-08-04",
+"a": "2027-08-08",
+"sede": "Deauville",
+"noc": "FRA",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
+},
+{
 "sport": "Triathlon",
 "n": "2027 Lima Pan American Games",
 "da": "2027-08-05",
@@ -1742,6 +2181,16 @@
 "noc": "SVK",
 "url": "https://ifsc.results.info/event/1589",
 "f": "World Climbing"
+},
+{
+"sport": "Equestrian",
+"n": "FEI Jumping European Championship",
+"da": "2027-08-11",
+"a": "2027-08-15",
+"sede": "Waregem",
+"noc": "BEL",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
 },
 {
 "sport": "Sailing",
@@ -1782,6 +2231,26 @@
 "noc": "CAN",
 "url": "https://triathlon.org/events/2027-t100-vancouver-world-championship",
 "f": "World Triathlon"
+},
+{
+"sport": "Equestrian",
+"n": "Longines EEF Nations Cup Final Avenches · LONGINES FEI NATIONS CUP™ JUMPING",
+"da": "2027-08-18",
+"a": "2027-08-22",
+"sede": "Avenches",
+"noc": "SUI",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
+},
+{
+"sport": "Equestrian",
+"n": "Summer Showcase",
+"da": "2027-08-19",
+"a": "2027-08-22",
+"sede": "Valkenswaard",
+"noc": "NED",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
 },
 {
 "sport": "Triathlon",
@@ -1874,6 +2343,16 @@
 "f": "World Triathlon"
 },
 {
+"sport": "Equestrian",
+"n": "The Hampton Classic Horse Show",
+"da": "2027-08-29",
+"a": "2027-09-05",
+"sede": "Bridgehampton, NY",
+"noc": "USA",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
+},
+{
 "sport": "Sport Climbing",
 "n": "World Climbing Series Koper 2027",
 "da": "2027-09-03",
@@ -1912,6 +2391,26 @@
 "noc": "USA",
 "url": "https://ifsc.results.info/event/1556",
 "f": "World Climbing"
+},
+{
+"sport": "Equestrian",
+"n": "Longines League of Nations™ · LONGINES FEI NATIONS CUP™ JUMPING",
+"da": "2027-09-15",
+"a": "2027-09-19",
+"sede": "St. Tropez - Gassin",
+"noc": "FRA",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
+},
+{
+"sport": "Equestrian",
+"n": "Traverse City Fall International · LONGINES FEI WORLD CUP™",
+"da": "2027-09-15",
+"a": "2027-09-19",
+"sede": "Williamsburg, MI - Traverse City",
+"noc": "USA",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
 },
 {
 "sport": "Triathlon",
@@ -1974,6 +2473,26 @@
 "f": "World Triathlon"
 },
 {
+"sport": "Equestrian",
+"n": "Longines FEI Jumping World Cup™ Puebla · LONGINES FEI WORLD CUP™",
+"da": "2027-09-28",
+"a": "2027-10-03",
+"sede": "Puebla",
+"noc": "MEX",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
+},
+{
+"sport": "Equestrian",
+"n": "Longines League of Nations™ Final · LONGINES FEI NATIONS CUP™ JUMPING",
+"da": "2027-09-30",
+"a": "2027-10-03",
+"sede": "Barcelona",
+"noc": "ESP",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
+},
+{
 "sport": "Triathlon",
 "n": "2027 Africa Triathlon Cup Oran",
 "da": "2027-10-02",
@@ -1992,6 +2511,16 @@
 "noc": "ESP",
 "url": "https://triathlon.org/events/2027-europe-triathlon-sprint-and-mixed-relay-championships-ceuta",
 "f": "World Triathlon"
+},
+{
+"sport": "Equestrian",
+"n": "Longines Beijing Masters",
+"da": "2027-10-03",
+"a": "2027-10-07",
+"sede": "Beijing, Bird's Nest",
+"noc": "CHN",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
 },
 {
 "sport": "Sport Climbing",
@@ -2024,6 +2553,16 @@
 "f": "World Triathlon"
 },
 {
+"sport": "Equestrian",
+"n": "AGRIA Oslo Horse Show · LONGINES FEI WORLD CUP™",
+"da": "2027-10-13",
+"a": "2027-10-17",
+"sede": "Oslo",
+"noc": "NOR",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
+},
+{
 "sport": "Sport Climbing",
 "n": "World Climbing Oceania Qualifier 2027",
 "da": "2027-10-14",
@@ -2032,6 +2571,16 @@
 "noc": "AUS",
 "url": "https://ifsc.results.info/event/1566",
 "f": "World Climbing"
+},
+{
+"sport": "Equestrian",
+"n": "Andalucía October Tour - Week 1",
+"da": "2027-10-20",
+"a": "2027-10-24",
+"sede": "Vejer de la Frontera",
+"noc": "ESP",
+"url": "http://results.hippodata.de/2027/2832/html/en/longinestiming/index.html?v=1798538795&lang=auto&tz=Europe%2FRome",
+"f": "Equitazione (Longines Timing)"
 },
 {
 "sport": "Triathlon",
@@ -2054,6 +2603,46 @@
 "f": "World Climbing"
 },
 {
+"sport": "Equestrian",
+"n": "Andalucía October Tour - Week 2",
+"da": "2027-10-26",
+"a": "2027-10-31",
+"sede": "Vejer de la Frontera",
+"noc": "ESP",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
+},
+{
+"sport": "Equestrian",
+"n": "Washington Int. Horse Show · LONGINES FEI WORLD CUP™",
+"da": "2027-10-26",
+"a": "2027-10-31",
+"sede": "Upper Marlboro MD",
+"noc": "USA",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
+},
+{
+"sport": "Equestrian",
+"n": "Longines EQUITA LYON - Concours Hippique International · LONGINES FEI WORLD CUP™",
+"da": "2027-10-27",
+"a": "2027-10-31",
+"sede": "Lyon",
+"noc": "FRA",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
+},
+{
+"sport": "Equestrian",
+"n": "Longines FEI Jumping World Cup™ China League · LONGINES FEI WORLD CUP™",
+"da": "2027-10-28",
+"a": "2027-10-31",
+"sede": "Hangzhou",
+"noc": "CHN",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
+},
+{
 "sport": "Triathlon",
 "n": "2027 Europe Triathlon Cup Santa Eulària des Riu-Ibiza",
 "da": "2027-10-30",
@@ -2072,6 +2661,46 @@
 "noc": "FRA",
 "url": "https://ifsc.results.info/event/1597",
 "f": "World Climbing"
+},
+{
+"sport": "Equestrian",
+"n": "Andalucía October Tour - Week 3",
+"da": "2027-11-03",
+"a": "2027-11-07",
+"sede": "Vejer de la Frontera",
+"noc": "ESP",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
+},
+{
+"sport": "Equestrian",
+"n": "Jumping Verona · LONGINES FEI WORLD CUP™",
+"da": "2027-11-04",
+"a": "2027-11-07",
+"sede": "Verona",
+"noc": "ITA",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
+},
+{
+"sport": "Equestrian",
+"n": "Royal Agricultural Winter Fair · LONGINES FEI WORLD CUP™",
+"da": "2027-11-05",
+"a": "2027-11-14",
+"sede": "Toronto",
+"noc": "CAN",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
+},
+{
+"sport": "Equestrian",
+"n": "Stuttgart German Masters · LONGINES FEI WORLD CUP™",
+"da": "2027-11-10",
+"a": "2027-11-14",
+"sede": "Stuttgart",
+"noc": "GER",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
 },
 {
 "sport": "Sport Climbing",
@@ -2104,6 +2733,16 @@
 "f": "World Triathlon"
 },
 {
+"sport": "Equestrian",
+"n": "Santa Anita CSI5*-W · LONGINES FEI WORLD CUP™",
+"da": "2027-11-17",
+"a": "2027-11-21",
+"sede": "Arcadia, CA (Los Angeles)",
+"noc": "USA",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
+},
+{
 "sport": "Triathlon",
 "n": "2027 Asia Triathlon Super Sprint Championships Doha",
 "da": "2027-11-20",
@@ -2122,6 +2761,16 @@
 "noc": "ECU",
 "url": "https://triathlon.org/events/2027-americas-triathlon-cup-manta",
 "f": "World Triathlon"
+},
+{
+"sport": "Equestrian",
+"n": "Madrid Horse Week · LONGINES FEI WORLD CUP™",
+"da": "2027-11-25",
+"a": "2027-11-28",
+"sede": "Madrid",
+"noc": "GER",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
 },
 {
 "sport": "Triathlon",
@@ -2154,6 +2803,26 @@
 "f": "World Triathlon"
 },
 {
+"sport": "Equestrian",
+"n": "Casas Novas - Winter Edition · LONGINES FEI WORLD CUP™",
+"da": "2027-12-02",
+"a": "2027-12-05",
+"sede": "A Coruña",
+"noc": "ESP",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
+},
+{
+"sport": "Equestrian",
+"n": "Longines FEI Jumping World Cup™ China League Final · LONGINES FEI WORLD CUP™",
+"da": "2027-12-02",
+"a": "2027-12-05",
+"sede": "Chengdu",
+"noc": "CHN",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
+},
+{
 "sport": "Triathlon",
 "n": "2027 T100 Qatar World Championships",
 "da": "2027-12-03",
@@ -2172,6 +2841,26 @@
 "noc": "EGY",
 "url": "https://triathlon.org/events/2027-africa-triathlon-cup-hurghada",
 "f": "World Triathlon"
+},
+{
+"sport": "Equestrian",
+"n": "London International Horse Show · LONGINES FEI WORLD CUP™",
+"da": "2027-12-15",
+"a": "2027-12-20",
+"sede": "London",
+"noc": "GBR",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
+},
+{
+"sport": "Equestrian",
+"n": "Jumping Mechelen · LONGINES FEI WORLD CUP™",
+"da": "2027-12-26",
+"a": "2027-12-30",
+"sede": "Mechelen",
+"noc": "BEL",
+"url": "https://www.longinestiming.com",
+"f": "Equitazione (Longines Timing)"
 }
 ]
 }
