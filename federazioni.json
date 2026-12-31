@@ -1,44 +1,45 @@
 {
 "fonti": {
 "FIBA": {
-"t": "2026-12-30T09:57:30Z",
+"t": "2026-12-31T09:54:19Z",
 "n": 15
 },
 "ISSF": {
-"t": "2026-12-30T09:57:30Z",
+"t": "2026-12-31T09:54:20Z",
 "n": 3
 },
 "UIPM": {
-"t": "2026-12-30T09:57:32Z",
+"t": "2026-12-31T09:54:22Z",
 "n": 6
 },
 "Equitazione (Longines Timing)": {
-"t": "2026-12-30T09:57:33Z",
+"t": "2026-12-31T09:54:23Z",
 "n": 79
 },
 "World Sailing": {
-"t": "2026-12-30T09:57:37Z",
+"t": "2026-12-31T09:54:25Z",
 "n": 10
 },
 "World Climbing": {
 "t": "2026-12-30T09:57:45Z",
-"n": 29
+"n": 29,
+"errore": "HTTPError: 401 Client Error: Unauthorized for url: https://ifsc.results.info/api/v1/seasons/38"
 },
 "World Triathlon": {
-"t": "2026-12-30T10:00:35Z",
+"t": "2026-12-31T09:57:33Z",
 "n": 95
 },
 "World Skate": {
-"t": "2026-12-30T10:00:36Z",
+"t": "2026-12-31T09:57:34Z",
 "n": 2
 },
 "Calcio nazionali (ESPN)": {
-"t": "2026-12-30T10:01:46Z",
+"t": "2026-12-31T09:58:17Z",
 "n": 20
 },
 "Cricket internazionale (ESPN)": {
-"t": "2026-12-30T10:09:28Z",
-"n": 20
+"t": "2026-12-31T10:01:29Z",
+"n": 19
 }
 },
 "eventi": [
@@ -159,7 +160,7 @@
 "a": "2026-12-06",
 "sede": "A Coruña",
 "noc": "ESP",
-"url": "http://results.hippodata.de/2026/2725/html/en/longinestiming/index.html?v=1798624652&lang=auto&tz=Europe%2FRome",
+"url": "http://results.hippodata.de/2026/2725/html/en/longinestiming/index.html?v=1798710862&lang=auto&tz=Europe%2FRome",
 "f": "Equitazione (Longines Timing)"
 },
 {
@@ -169,7 +170,7 @@
 "a": "2026-12-21",
 "sede": "London",
 "noc": "GBR",
-"url": "http://results.hippodata.de/2026/2728/html/en/longinestiming/index.html?v=1798624652&lang=auto&tz=Europe%2FRome",
+"url": "http://results.hippodata.de/2026/2728/html/en/longinestiming/index.html?v=1798710862&lang=auto&tz=Europe%2FRome",
 "f": "Equitazione (Longines Timing)"
 },
 {
@@ -179,18 +180,8 @@
 "a": "2026-12-20",
 "sede": "Abu Dhabi",
 "noc": "UAE",
-"url": "http://results.hippodata.de/2026/2749/html/en/longinestiming/index.html?v=1798624652&lang=auto&tz=Europe%2FRome",
+"url": "http://results.hippodata.de/2026/2749/html/en/longinestiming/index.html?v=1798710862&lang=auto&tz=Europe%2FRome",
 "f": "Equitazione (Longines Timing)"
-},
-{
-"sport": "Cricket",
-"n": "New Zealand tour of Australia 2026/27",
-"da": "2026-12-25",
-"a": "2027-01-08",
-"sede": "",
-"noc": "",
-"url": "https://www.espncricinfo.com/live-cricket-match-schedule-fixtures",
-"f": "Cricket internazionale (ESPN)"
 },
 {
 "sport": "Equestrian",
@@ -199,23 +190,13 @@
 "a": "2026-12-30",
 "sede": "Mechelen",
 "noc": "BEL",
-"url": "http://results.hippodata.de/2026/2729/html/en/longinestiming/index.html?v=1798624652&lang=auto&tz=Europe%2FRome",
+"url": "http://results.hippodata.de/2026/2729/html/en/longinestiming/index.html?v=1798710862&lang=auto&tz=Europe%2FRome",
 "f": "Equitazione (Longines Timing)"
 },
 {
 "sport": "Cricket",
-"n": "India Women tour of South Africa 2026/27",
-"da": "2026-12-30",
-"a": "2027-01-01",
-"sede": "",
-"noc": "",
-"url": "https://www.espncricinfo.com/live-cricket-match-schedule-fixtures",
-"f": "Cricket internazionale (ESPN)"
-},
-{
-"sport": "Cricket",
 "n": "Philippines Women tour of Indonesia 2026/27",
-"da": "2026-12-30",
+"da": "2026-12-31",
 "a": "2027-01-01",
 "sede": "",
 "noc": "",
@@ -237,6 +218,16 @@
 "n": "England tour of South Africa 2026/27",
 "da": "2027-01-03",
 "a": "2027-01-16",
+"sede": "",
+"noc": "",
+"url": "https://www.espncricinfo.com/live-cricket-match-schedule-fixtures",
+"f": "Cricket internazionale (ESPN)"
+},
+{
+"sport": "Cricket",
+"n": "New Zealand tour of Australia 2026/27",
+"da": "2027-01-03",
+"a": "2027-01-08",
 "sede": "",
 "noc": "",
 "url": "https://www.espncricinfo.com/live-cricket-match-schedule-fixtures",
@@ -279,7 +270,7 @@
 "a": "2027-01-10",
 "sede": "Abu Dhabi",
 "noc": "UAE",
-"url": "http://results.hippodata.de/2027/2754/html/en/longinestiming/index.html?v=1798624653&lang=auto&tz=Europe%2FRome",
+"url": "http://results.hippodata.de/2027/2754/html/en/longinestiming/index.html?v=1798710863&lang=auto&tz=Europe%2FRome",
 "f": "Equitazione (Longines Timing)"
 },
 {
@@ -289,7 +280,7 @@
 "a": "2027-01-10",
 "sede": "Basel",
 "noc": "SUI",
-"url": "http://results.hippodata.de/2027/2753/html/en/longinestiming/index.html?v=1798624653&lang=auto&tz=Europe%2FRome",
+"url": "http://results.hippodata.de/2027/2753/html/en/longinestiming/index.html?v=1798710863&lang=auto&tz=Europe%2FRome",
 "f": "Equitazione (Longines Timing)"
 },
 {
@@ -319,7 +310,7 @@
 "a": "2027-01-17",
 "sede": "Vejer de la Frontera",
 "noc": "ESP",
-"url": "http://results.hippodata.de/2027/2757/html/en/longinestiming/index.html?v=1798624653&lang=auto&tz=Europe%2FRome",
+"url": "http://results.hippodata.de/2027/2757/html/en/longinestiming/index.html?v=1798710863&lang=auto&tz=Europe%2FRome",
 "f": "Equitazione (Longines Timing)"
 },
 {
@@ -339,7 +330,7 @@
 "a": "2027-01-17",
 "sede": "Leipzig",
 "noc": "GER",
-"url": "http://results.hippodata.de/2027/2748/html/en/longinestiming/index.html?v=1798624653&lang=auto&tz=Europe%2FRome",
+"url": "http://results.hippodata.de/2027/2748/html/en/longinestiming/index.html?v=1798710863&lang=auto&tz=Europe%2FRome",
 "f": "Equitazione (Longines Timing)"
 },
 {
@@ -349,7 +340,7 @@
 "a": "2027-01-17",
 "sede": "Abu Dhabi",
 "noc": "UAE",
-"url": "http://results.hippodata.de/2027/2755/html/en/longinestiming/index.html?v=1798624653&lang=auto&tz=Europe%2FRome",
+"url": "http://results.hippodata.de/2027/2755/html/en/longinestiming/index.html?v=1798710863&lang=auto&tz=Europe%2FRome",
 "f": "Equitazione (Longines Timing)"
 },
 {
@@ -389,7 +380,7 @@
 "a": "2027-01-24",
 "sede": "Vejer de la Frontera",
 "noc": "ESP",
-"url": "http://results.hippodata.de/2027/2758/html/en/longinestiming/index.html?v=1798624653&lang=auto&tz=Europe%2FRome",
+"url": "http://results.hippodata.de/2027/2758/html/en/longinestiming/index.html?v=1798710863&lang=auto&tz=Europe%2FRome",
 "f": "Equitazione (Longines Timing)"
 },
 {
@@ -569,7 +560,7 @@
 "a": "2027-02-21",
 "sede": "Ocala, FL",
 "noc": "USA",
-"url": "http://results.hippodata.de/2027/2773/html/en/longinestiming/index.html?v=1798624653&lang=auto&tz=Europe%2FRome",
+"url": "http://results.hippodata.de/2027/2773/html/en/longinestiming/index.html?v=1798710863&lang=auto&tz=Europe%2FRome",
 "f": "Equitazione (Longines Timing)"
 },
 {
@@ -2549,7 +2540,7 @@
 "a": "2027-10-24",
 "sede": "Vejer de la Frontera",
 "noc": "ESP",
-"url": "http://results.hippodata.de/2027/2832/html/en/longinestiming/index.html?v=1798624653&lang=auto&tz=Europe%2FRome",
+"url": "http://results.hippodata.de/2027/2832/html/en/longinestiming/index.html?v=1798710863&lang=auto&tz=Europe%2FRome",
 "f": "Equitazione (Longines Timing)"
 },
 {
